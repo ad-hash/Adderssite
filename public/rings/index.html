@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="fire" data-mode="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rings · Adders OS</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e8e2d4;--dots:#d3cbb9;--ink:#2b2622;--tile:#f3eee3;--acc:#b8532e;--pixel:"Silkscreen","Courier New",monospace}
+[data-theme="water"]{--acc:#3e6a9e}[data-theme="grass"]{--acc:#4f7d55}[data-theme="electric"]{--acc:#b08a2c}
+[data-mode="dark"]{--paper:#141312;--dots:#2c2925;--ink:#e6dfd3;--tile:#23201d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper) radial-gradient(var(--dots) 1.2px,transparent 1.3px);background-size:18px 18px;color:var(--ink);font-family:var(--pixel)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;height:44px;padding:0 6px 0 12px;background:#1c1a18}
+.logo{background:#e9e3d6;color:#1c1a18;font-weight:700;font-size:13px;padding:3px 6px;text-decoration:none}
+.sp{flex:1}
+.tb{height:34px;min-width:52px;background:none;border:0;color:#e9e3d6;font-size:11px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+svg{width:min(440px,94vw,46vh);aspect-ratio:1;display:block}
+.time{font-size:56px;font-weight:700;line-height:1}
+.total{font-size:12px;letter-spacing:.14em;opacity:.7}
+.len{display:flex;align-items:center;justify-content:space-between;width:min(340px,90vw)}
+.len .btn{flex:0 0 64px}
+.len output{font-size:18px;font-weight:700;text-align:center}
+.lens{display:flex;flex-direction:column;gap:10px}
+.lens.off{visibility:hidden}
+.btn:disabled{opacity:.35;cursor:default}
+.btns{display:flex;gap:12px;width:min(340px,90vw)}
+.btn{flex:1;padding:13px 6px;border:3px solid var(--ink);background:var(--tile);font-weight:700;font-size:16px}
+.btn.go{background:var(--acc);color:#f6f2ea}
+.btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="Back to adders.party">AG</a><span class="sp"></span>
+  <button class="tb" id="el">FIRE</button><button class="tb" id="snd">BELL ON</button><button class="tb" id="mode">LIGHT</button>
+</header>
+<main>
+  <svg id="rings" viewBox="0 0 300 300" aria-hidden="true"></svg>
+  <div class="time" id="time" role="timer">0:00</div>
+  <div class="total" id="total"></div>
+  <div class="len"><button class="btn" id="per-less" aria-label="Fewer minutes per circle">-1</button><output id="per" aria-live="polite"></output><button class="btn" id="per-more" aria-label="More minutes per circle">+1</button></div>
+  <div class="btns"><button class="btn go" id="go">PAUSE</button><button class="btn" id="reset">RESET</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement,MIN=60000;
+const store={get(k,d){try{const v=localStorage.getItem('rings-'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('rings-'+k,JSON.stringify(v))}catch{}}};
+
+const ELS=['fire','water','grass','electric'];
+let th=store.get('theme','fire'),md=store.get('mode','paper'),on=store.get('sound',true);
+function look(){root.dataset.theme=th;root.dataset.mode=md;$('el').textContent=th.toUpperCase();$('mode').textContent=md==='dark'?'DARK':'LIGHT';$('snd').textContent=on?'BELL ON':'BELL OFF'}
+$('el').onclick=()=>{th=ELS[(ELS.indexOf(th)+1)%4];store.set('theme',th);look()};
+$('mode').onclick=()=>{md=md==='dark'?'paper':'dark';store.set('mode',md);look()};
+$('snd').onclick=()=>{on=!on;store.set('sound',on);look();audio();bell()};
+
+let ac;
+function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}}
+function bell(){if(!ac||!on)return;[[392,.25],[784,.1],[1176,.05]].forEach(([f,v])=>{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+3)})}
+let lock;
+async function wake(){try{if(!lock&&navigator.wakeLock&&document.visibilityState==='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch{}}
+document.addEventListener('visibilitychange',wake);
+
+/* elapsed time comes from the wall clock, so it stays right if the phone sleeps */
+function clamp(v,a,b){return Math.min(b,Math.max(a,Math.round(v)||a))}
+const SET=20;
+let per=clamp(store.get('per',3),1,30),BLOCK=per*MIN;
+/* runs from the moment you first open it; start time is saved, so it keeps counting while the page is closed */
+let {banked,since}=store.get('run',null)||{banked:0,since:Date.now()};
+const keep=()=>store.set('run',{banked,since});
+const elapsed=()=>banked+(since===null?0:Math.max(0,Date.now()-since));
+let rung=Math.floor(elapsed()/BLOCK);
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+/* one circle per block, centre outwards; five slots at first, shrinking to fit up to 20, then the set clears and starts again */
+function draw(){
+  const e=elapsed(),done=Math.floor(e/BLOCK),p=(e%BLOCK)/BLOCK,i0=done%SET,slots=Math.max(5,i0+1),step=140/slots,w=step*.62;
+  let h='';
+  for(let i=0;i<slots;i++){
+    const r=step*(i+.6),c=2*Math.PI*r,circle=`<circle cx="150" cy="150" r="${r}" fill="none" stroke-width="${w}"`;
+    h+=`${circle} stroke="var(--dots)"/>`;
+    if(i<i0)h+=`${circle} stroke="var(--ink)"/>`;
+    else if(i===i0&&p>0)h+=`${circle} stroke="var(--acc)" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 150 150)"/>`;
+  }
+  $('rings').innerHTML=h;
+  $('time').textContent=fmt(Math.floor(e/1000));
+  $('total').textContent=`CIRCLE ${done+1}`+(since===null?' · PAUSED':'');
+  $('per').textContent=per+' MIN EACH';$('per-less').disabled=per<=1;$('per-more').disabled=per>=30;
+  $('go').textContent=since===null?'RESUME':'PAUSE';
+  if(done>rung){rung=done;bell();if(navigator.vibrate)try{navigator.vibrate(200)}catch{}}
+}
+$('go').onclick=()=>{if(since===null)since=Date.now();else{banked=elapsed();since=null}keep();draw()};
+$('reset').onclick=()=>{banked=0;rung=0;since=Date.now();keep();draw()};
+function change(d){per=clamp(per+d,1,30);BLOCK=per*MIN;store.set('per',per);rung=Math.floor(elapsed()/BLOCK);draw()}
+$('per-less').onclick=()=>change(-1);$('per-more').onclick=()=>change(1);
+document.addEventListener('pointerdown',()=>{audio();wake()});
+setInterval(()=>{if(since!==null)draw()},200);
+keep();look();draw();wake();
+</script>
+</body>
+</html>

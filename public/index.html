@@ -507,6 +507,16 @@
       </a>
       <p class="cap">(not your usual to-do smasher. a task completion app.)</p>
     </div>
+    <div class="item">
+      <a class="winlink" href="/rings/">
+        <div class="win w-rings">
+          <div class="bar"><span class="close"></span><span class="wname">rings.exe</span><span class="ext">&#8599;</span></div>
+          <div class="pane"><canvas id="cv-rings" width="96" height="96" role="img" aria-label="Pixel concentric circles"></canvas></div>
+        </div>
+        <div class="label">Rings</div>
+      </a>
+      <p class="cap">(watch time go round. a time tracking app.)</p>
+    </div>
   </div>
 
   <!-- PUBLICATIONS -->
@@ -764,6 +774,14 @@
     }
   }
 
+  // rings: concentric circles, the outer one part filled
+  function drawRings(o, w, h){
+    var cx = w/2, cy = h/2;
+    o.lineWidth = w*.07;
+    [[.12,25],[.25,70],[.38,200]].forEach(function(r){ o.strokeStyle = 'rgb('+r[1]+','+r[1]+','+r[1]+')'; o.beginPath(); o.arc(cx, cy, w*r[0], 0, Math.PI*2); o.stroke(); });
+    o.strokeStyle = 'rgb(45,45,45)'; o.beginPath(); o.arc(cx, cy, w*.38, -Math.PI/2, Math.PI*.75); o.stroke();
+  }
+
   // rush: a lightning bolt
   function drawBolt(o, w, h){
     var P = [[13.5,2.5],[5,13.5],[11,13.5],[9.5,21.5],[18,10.5],[12,10.5]], k = w/24*1.08, ox = w/2 - 11.5*k, oy = h*.47 - 12*k;
@@ -825,6 +843,7 @@
     dither1(document.getElementById('cv-pubs'), drawPapers, ink);
     dither1(document.getElementById('cv-sit'), drawEnso, ink);
     dither1(document.getElementById('cv-rush'), drawBolt, ink);
+    dither1(document.getElementById('cv-rings'), drawRings, ink);
     buildMe();
   }
   var img = new Image();
