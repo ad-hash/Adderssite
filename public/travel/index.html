@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="fire" data-mode="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel map · Adders OS</title>
+<meta name="description" content="Colour in the countries you've been to and the ones you want to visit, then save your map with a password and share it.">
+<meta property="og:title" content="Travel map · adders.party">
+<meta property="og:description" content="Colour in where you've been and where you want to go. Save it, share it.">
+<meta property="og:image" content="https://adders.party/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e8e2d4;--dots:#d3cbb9;--ink:#2b2622;--tile:#f3eee3;--land:#cfc6b2;--sea:#f3eee3;--acc:#b8532e;--pixel:"Silkscreen","Courier New",monospace;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+[data-theme="water"]{--acc:#3e6a9e}[data-theme="grass"]{--acc:#4f7d55}[data-theme="electric"]{--acc:#b08a2c}
+[data-mode="dark"]{--paper:#141312;--dots:#2c2925;--ink:#e6dfd3;--tile:#23201d;--land:#3a3530;--sea:#1b1917}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--paper) radial-gradient(var(--dots) 1.2px,transparent 1.3px);background-size:18px 18px;color:var(--ink);font-family:var(--pixel);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;height:44px;padding:0 6px 0 12px;background:#1c1a18}
+.logo{background:#e9e3d6;color:#1c1a18;font-weight:700;font-size:13px;padding:3px 6px;text-decoration:none}
+.sp{flex:1}
+.tb{height:40px;min-width:52px;background:none;border:0;color:#e9e3d6;font-size:11px}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 40px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:4px 0 0}
+.sub{font-family:var(--mono);font-size:14px;opacity:.8;margin:0}
+.view{font-family:var(--mono);font-size:14px;background:var(--tile);border:3px solid var(--ink);padding:10px 12px}
+.view a{color:var(--acc);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--tile);border:3px solid var(--ink);padding:8px 12px;font-size:12px;display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:28px;line-height:1}
+.stat.been b{color:var(--acc)}
+.win{border:3px solid var(--ink);background:var(--tile)}
+.bar{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);font-size:11px;padding:4px 8px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 14px;border:3px solid var(--ink);background:var(--tile);font-weight:700;font-size:14px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btn.go{background:var(--acc);color:#f6f2ea}
+.btn:active{transform:scale(.97)}
+.swatch{display:inline-block;width:14px;height:14px;border:2px solid currentColor;vertical-align:-2px;margin-right:6px}
+.sw-been{background:var(--acc)}
+.sw-want{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}
+.mapbox{position:relative;background:var(--sea);touch-action:none}
+#map{display:block;width:100%;height:auto;cursor:grab}
+#map path.c,#map circle.c{stroke:var(--sea);vector-effect:non-scaling-stroke;stroke-width:.6;cursor:pointer}
+#map .been{fill:var(--acc)}
+#map .want{fill:url(#hatch)}
+#map .none{fill:var(--land)}
+#map .c:hover{opacity:.8}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border:3px solid var(--ink);background:var(--tile);font-weight:700;font-size:16px;padding:0}
+#status{font-family:var(--mono);font-size:14px;padding:8px 10px;min-height:40px;border-top:3px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+input[type=search],input[type=text],input[type=password]{font-family:var(--mono);font-size:16px;height:44px;padding:0 10px;border:3px solid var(--ink);background:var(--tile);border-radius:0;width:100%}
+.find{flex:1 1 220px}
+#hits{display:flex;flex-direction:column;gap:6px}
+.hit{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;background:var(--tile);border:3px solid var(--ink);padding:4px 4px 4px 10px}
+.hit span{flex:1}
+.hit button{min-height:36px;padding:4px 10px;border:2px solid var(--ink);background:var(--paper);font-size:11px}
+.hit button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.lists h2{font-size:14px;margin:0;padding:8px 10px;border-bottom:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px;font-family:var(--mono);font-size:14px;min-height:56px}
+.chips button{border:2px solid var(--ink);background:var(--paper);padding:3px 9px;font-size:14px;font-family:var(--mono)}
+.chips .empty{opacity:.6}
+.save{padding:12px;display:grid;gap:10px}
+.save .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.save label{font-size:11px;display:grid;gap:4px}
+.save p{font-family:var(--mono);font-size:13px;margin:0;opacity:.85}
+#msg{font-family:var(--mono);font-size:14px;min-height:20px}
+#msg.bad{color:#c2261c}[data-mode="dark"] #msg.bad{color:#ff7a6b}
+.share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:14px}
+.share code{background:var(--paper);padding:6px 8px;border:2px solid var(--ink);overflow-wrap:anywhere}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="Back to adders.party">AG</a><span class="sp"></span>
+  <button class="tb" id="el">FIRE</button><button class="tb" id="mode">LIGHT</button>
+</header>
+<main>
+  <div>
+    <h1 id="title">travel.exe</h1>
+    <p class="sub" id="sub">Tap the countries you've been to, and the ones you want to visit. Save it with a name and password, then share the link.</p>
+  </div>
+  <div class="view hide" id="viewbar"></div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="modes" id="modes" role="group" aria-label="What a tap does">
+    <button class="btn" data-m="been" aria-pressed="true"><span class="swatch sw-been"></span>BEEN</button>
+    <button class="btn" data-m="want" aria-pressed="false"><span class="swatch sw-want"></span>WANT TO GO</button>
+    <button class="btn" data-m="none" aria-pressed="false">ERASE</button>
+  </div>
+
+  <div class="win">
+    <div class="bar">world.map<span class="sp"></span><span id="hint">PINCH OR SCROLL TO ZOOM</span></div>
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="World map. Coloured countries are ones marked as been or want to go."><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--land)"/><rect width="2" height="5" fill="var(--ink)"/></pattern></defs><g id="vp"></g></svg>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">-</button><button id="zreset" aria-label="Reset zoom">O</button></div>
+    </div>
+    <div id="status" aria-live="polite">Loading map…</div>
+  </div>
+
+  <div class="row" id="tools">
+    <label class="tog"><input type="checkbox" id="states"> US BY STATE</label>
+    <input type="search" class="find" id="find" placeholder="Find a country (try Malta, Singapore)" autocomplete="off" aria-label="Find a country">
+  </div>
+  <div id="hits"></div>
+
+  <div class="lists">
+    <div class="win"><h2 id="h-been">BEEN</h2><div class="chips" id="l-been"></div></div>
+    <div class="win"><h2 id="h-want">WANT TO GO</h2><div class="chips" id="l-want"></div></div>
+  </div>
+
+  <div class="win" id="savewin">
+    <div class="bar">save.exe</div>
+    <form class="save" id="saveform">
+      <p>Pick a name and password. The same pair loads your map on any device. Anyone with your share link can view it, but only the password can change it.</p>
+      <div class="two">
+        <label>NAME<input type="text" id="name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="e.g. adnaan"></label>
+        <label>PASSWORD<input type="password" id="pass" autocomplete="current-password" maxlength="100"></label>
+      </div>
+      <div class="row"><button class="btn go" type="submit" id="bsave">SAVE</button><button class="btn" type="button" id="bload">LOAD</button><button class="btn" type="button" id="bnew">START OVER</button></div>
+      <div id="msg" aria-live="polite"></div>
+      <div class="share hide" id="share">Share: <code id="link"></code><button class="btn" type="button" id="copy">COPY</button></div>
+    </form>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('travel-'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('travel-'+k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* look: same element themes and light/dark as the rest of Adders OS */
+const ELS=['fire','water','grass','electric'];
+let th=store.get('theme','fire'),md=store.get('mode','paper');
+function look(){root.dataset.theme=th;root.dataset.mode=md;$('el').textContent=th.toUpperCase();$('mode').textContent=md==='dark'?'DARK':'LIGHT'}
+$('el').onclick=()=>{th=ELS[(ELS.indexOf(th)+1)%4];store.set('theme',th);look()};
+$('mode').onclick=()=>{md=md==='dark'?'paper':'dark';store.set('mode',md);look()};
+look();
+
+/* Adnaan's own list, loadable with ?preset=adnaan */
+const PRESETS={adnaan:{been:['566','710','504','818','032','152','604','840','826','724','380','620','276','250','756','528','616','056','203','356','458','344','156','360','792','410','784','554'],want:[],states:false}};
+
+const qs=new URLSearchParams(location.search);
+const viewing=(qs.get('u')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+let S=store.get('draft',null)||{been:[],want:[],states:false};
+if(qs.get('preset')&&PRESETS[qs.get('preset')])S=structuredClone(PRESETS[qs.get('preset')]);
+let tool='been',saved=store.get('who',null);
+const status=t=>$('status').textContent=t;
+
+/* geometry */
+let world=[],states=[],byId=new Map(),path,proj,zoom,k=1;
+const svg=d3.select('#map'),vp=d3.select('#vp');
+
+function stateOf(id){return S.been.includes(id)?'been':S.want.includes(id)?'want':'none'}
+function setState(id,s){
+  S.been=S.been.filter(x=>x!==id);S.want=S.want.filter(x=>x!==id);
+  if(s==='been')S.been.push(id);else if(s==='want')S.want.push(id);
+  if(!viewing)store.set('draft',S);
+  render();
+}
+function tap(id){
+  if(viewing){const f=byId.get(id);status(`${f.properties.n} · ${({been:'BEEN',want:'WANTS TO GO',none:'NOT YET'})[stateOf(id)]}`);return}
+  const cur=stateOf(id),next=cur===tool?'none':tool,f=byId.get(id);
+  setState(id,next);
+  status(`${f.properties.n} · ${({been:'BEEN',want:'WANT TO GO',none:'CLEARED'})[next]}`);
+}
+
+function shapes(){
+  const usOn=S.states;
+  return world.filter(f=>!(usOn&&f.id==='840')).concat(usOn?states:[]);
+}
+function draw(){
+  const w=$('map').clientWidth||800,h=Math.round(w*.52);
+  svg.attr('viewBox',`0 0 ${w} ${h}`);
+  proj=d3.geoNaturalEarth1().fitExtent([[4,4],[w-4,h-4]],{type:'FeatureCollection',features:world});
+  path=d3.geoPath(proj);
+  zoom.translateExtent([[0,0],[w,h]]).extent([[0,0],[w,h]]);
+  const fs=shapes();
+  for(const f of fs){f._d=path(f);f._a=path.area(f);f._c=path.centroid(f)}
+  vp.selectAll('path.c').data(fs,f=>f.id).join('path').attr('class','c').attr('d',f=>f._d)
+    .on('click',(e,f)=>tap(f.id)).selectAll('title').data(f=>[f]).join('title').text(f=>f.properties.n);
+  /* tiny places get a dot so they can be tapped */
+  vp.selectAll('circle.c').data(fs.filter(f=>f._a<5&&isFinite(f._c[0])),f=>f.id).join('circle').attr('class','c')
+    .attr('cx',f=>f._c[0]).attr('cy',f=>f._c[1]).on('click',(e,f)=>tap(f.id)).selectAll('title').data(f=>[f]).join('title').text(f=>f.properties.n);
+  dots();render();
+}
+function dots(){vp.selectAll('circle.c').attr('r',Math.max(.8,2.6/Math.sqrt(k)))}
+function render(){
+  vp.selectAll('.c').attr('class',f=>'c '+stateOf(f.id));
+  const isUS=id=>id.startsWith('us-');
+  const been=S.been.filter(id=>!isUS(id)),want=S.want.filter(id=>!isUS(id));
+  const sb=S.been.filter(isUS).length,sw=S.want.filter(isUS).length;
+  const usBeen=sb>0&&!been.includes('840');
+  const nBeen=been.length+(usBeen?1:0);
+  $('stats').innerHTML=`<div class="stat been"><b>${nBeen}</b>BEEN</div><div class="stat"><b>${want.length}</b>WANT TO GO</div><div class="stat"><b>${Math.round(nBeen/195*100)}%</b>OF 195 COUNTRIES</div>`+(S.states?`<div class="stat been"><b>${sb}</b>OF 50 US STATES</div>`:'');
+  const chip=id=>{const f=byId.get(id);return f?`<button data-id="${esc(id)}" ${viewing?'disabled':''} title="${viewing?'':'Tap to remove'}">${esc(f.properties.n)}</button>`:''};
+  const sort=a=>[...a].filter(id=>byId.has(id)).sort((x,y)=>byId.get(x).properties.n.localeCompare(byId.get(y).properties.n));
+  $('l-been').innerHTML=sort(S.been).map(chip).join('')||'<span class="empty">Nothing yet. Tap the map.</span>';
+  $('l-want').innerHTML=sort(S.want).map(chip).join('')||'<span class="empty">Switch to WANT TO GO and tap away.</span>';
+  $('h-been').textContent=`BEEN (${S.been.length})`;$('h-want').textContent=`WANT TO GO (${S.want.length})`;
+  $('states').checked=S.states;
+  search();
+}
+for(const l of ['l-been','l-want'])$(l).onclick=e=>{const b=e.target.closest('button');if(b&&!viewing){const f=byId.get(b.dataset.id);setState(b.dataset.id,'none');status(`${f.properties.n} · CLEARED`)}};
+
+/* modes */
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.m;for(const x of $('modes').children)x.setAttribute('aria-pressed',x===b)};
+
+/* US by state: switching on carries a whole-US mark nowhere (you pick states); switching off keeps the states saved */
+$('states').onchange=e=>{if(viewing){e.target.checked=S.states;return}S.states=e.target.checked;store.set('draft',S);draw();status(S.states?'US split into states. Tap the ones you know.':'US back to one country.')};
+
+/* search, for places too small to tap */
+function search(){
+  const q=$('find').value.trim().toLowerCase();
+  if(q.length<2){$('hits').innerHTML='';return}
+  const hits=[...byId.values()].filter(f=>f.properties.n.toLowerCase().includes(q)).slice(0,8);
+  $('hits').innerHTML=hits.map(f=>{const s=stateOf(f.id);return `<div class="hit"><span>${esc(f.properties.n)}</span>`+(viewing?`<span>${({been:'BEEN',want:'WANT',none:''})[s]}</span>`:`<button data-id="${esc(f.id)}" data-s="been" aria-pressed="${s==='been'}">BEEN</button><button data-id="${esc(f.id)}" data-s="want" aria-pressed="${s==='want'}">WANT</button>`)+`</div>`}).join('')||'<div class="hit"><span>No match</span></div>';
+}
+$('find').oninput=search;
+$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,s=stateOf(id)===b.dataset.s?'none':b.dataset.s;setState(id,s);status(`${byId.get(id).properties.n} · ${({been:'BEEN',want:'WANT TO GO',none:'CLEARED'})[s]}`)};
+
+/* zoom and pan */
+zoom=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{k=e.transform.k;vp.attr('transform',e.transform);dots()});
+svg.call(zoom).on('dblclick.zoom',null);
+$('zin').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1.8);
+$('zout').onclick=()=>svg.transition().duration(250).call(zoom.scaleBy,1/1.8);
+$('zreset').onclick=()=>svg.transition().duration(250).call(zoom.transform,d3.zoomIdentity);
+
+/* saving */
+const msg=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const shareLink=n=>`${location.origin}/travel/?u=${encodeURIComponent(n)}`;
+function showShare(n){$('link').textContent=shareLink(n);$('share').classList.remove('hide')}
+async function api(action,body){
+  const r=await fetch('/api/map/'+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch{}
+  if(!r.ok)throw new Error(j.error||'Could not reach the server.');
+  return j;
+}
+const creds=()=>({name:$('name').value.trim().toLowerCase(),password:$('pass').value});
+$('saveform').onsubmit=async e=>{
+  e.preventDefault();const c=creds();msg('Saving…');
+  try{await api('save',{...c,data:S});saved=c.name;store.set('who',saved);msg(`Saved as ${c.name}.`);showShare(c.name)}catch(err){msg(err.message,true)}
+};
+$('bload').onclick=async()=>{
+  const c=creds();msg('Loading…');
+  try{const j=await api('load',c);S=j.data;store.set('draft',S);saved=c.name;store.set('who',saved);draw();msg(`Loaded ${c.name}'s map.`);showShare(c.name)}catch(err){msg(err.message,true)}
+};
+$('bnew').onclick=()=>{
+  if($('bnew').dataset.sure!=='1'){$('bnew').dataset.sure='1';$('bnew').textContent='SURE? TAP AGAIN';setTimeout(()=>{$('bnew').dataset.sure='';$('bnew').textContent='START OVER'},3000);return}
+  S={been:[],want:[],states:false};store.set('draft',S);saved=null;store.set('who',null);$('share').classList.add('hide');$('bnew').dataset.sure='';$('bnew').textContent='START OVER';draw();msg('Blank map. Nothing saved yet.');
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('copy').textContent='COPIED'}catch{$('copy').textContent='SELECT IT ABOVE'}setTimeout(()=>$('copy').textContent='COPY',1800)};
+if(saved){$('name').value=saved;showShare(saved)}
+
+/* view-only mode for share links */
+async function openView(){
+  for(const id of ['modes','savewin'])$(id).classList.add('hide');
+  $('title').textContent=viewing+"'s map";$('sub').classList.add('hide');
+  const vb=$('viewbar');vb.classList.remove('hide');vb.textContent='Loading…';
+  try{
+    const r=await fetch('/api/map/view/'+encodeURIComponent(viewing));const j=await r.json();
+    if(!r.ok)throw new Error(j.error||'Not found');
+    S=j.data;vb.innerHTML=`Viewing <b>${esc(viewing)}</b>'s map. <a href="/travel/">Make your own</a>`;
+  }catch(err){S={been:[],want:[],states:false};vb.innerHTML=`${esc(err.message)} <a href="/travel/">Make your own</a>`}
+}
+
+/* load */
+(async()=>{
+  try{
+    const [w,u]=await Promise.all([fetch('/travel/world.json').then(r=>r.json()),fetch('/travel/states.json').then(r=>r.json())]);
+    world=topojson.feature(w,w.objects.c).features;states=topojson.feature(u,u.objects.s).features;
+    for(const f of world.concat(states))byId.set(f.id,f);
+    if(viewing)await openView();
+    const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
+    draw();status(viewing?'Tap a country to see its name.':'Tap a country to mark it.');
+  }catch(err){status('Map failed to load. Refresh to try again.')}
+})();
+}
+</script>
+</body>
+</html>

@@ -517,6 +517,16 @@
       </a>
       <p class="cap">(watch time go round. a time tracking app.)</p>
     </div>
+    <div class="item">
+      <a class="winlink" href="/travel/">
+        <div class="win w-travel">
+          <div class="bar"><span class="close"></span><span class="wname">travel.exe</span><span class="ext">&#8599;</span></div>
+          <div class="pane"><canvas id="cv-travel" width="96" height="96" role="img" aria-label="Pixel globe"></canvas></div>
+        </div>
+        <div class="label">Travel</div>
+      </a>
+      <p class="cap">(colour in where you've been. a travel map.)</p>
+    </div>
   </div>
 
   <!-- PUBLICATIONS -->
@@ -782,6 +792,20 @@
     o.strokeStyle = 'rgb(45,45,45)'; o.beginPath(); o.arc(cx, cy, w*.38, -Math.PI/2, Math.PI*.75); o.stroke();
   }
 
+  // travel: a globe with lines of latitude and longitude, lit from the top left
+  function drawGlobe(o, w, h){
+    var cx = w/2, cy = h/2, R = w*.38;
+    var g = o.createRadialGradient(cx - R*.4, cy - R*.4, R*.1, cx, cy, R); g.addColorStop(0, 'rgb(250,250,250)'); g.addColorStop(1, 'rgb(150,150,150)');
+    o.fillStyle = g; o.beginPath(); o.arc(cx, cy, R, 0, Math.PI*2); o.fill();
+    o.fillStyle = 'rgb(40,40,40)';
+    [[-.32,-.28,.34,.18,.5],[-.12,.05,.12,.2,.2],[.38,.3,.16,.36,-.25]].forEach(function(b){ o.beginPath(); o.ellipse(cx + b[0]*R, cy + b[1]*R, b[2]*R, b[3]*R, b[4], 0, Math.PI*2); o.fill(); });
+    o.strokeStyle = 'rgb(30,30,30)'; o.lineWidth = w*.03;
+    o.beginPath(); o.arc(cx, cy, R, 0, Math.PI*2); o.stroke();
+    o.lineWidth = w*.018;
+    [.4, .8].forEach(function(f){ o.beginPath(); o.ellipse(cx, cy, R*f, R, 0, 0, Math.PI*2); o.stroke(); });
+    [-.5, 0, .5].forEach(function(f){ o.beginPath(); o.ellipse(cx, cy + f*R, R*Math.sqrt(1 - f*f), R*.12, 0, 0, Math.PI*2); o.stroke(); });
+  }
+
   // rush: a lightning bolt
   function drawBolt(o, w, h){
     var P = [[13.5,2.5],[5,13.5],[11,13.5],[9.5,21.5],[18,10.5],[12,10.5]], k = w/24*1.08, ox = w/2 - 11.5*k, oy = h*.47 - 12*k;
@@ -844,6 +868,7 @@
     dither1(document.getElementById('cv-sit'), drawEnso, ink);
     dither1(document.getElementById('cv-rush'), drawBolt, ink);
     dither1(document.getElementById('cv-rings'), drawRings, ink);
+    dither1(document.getElementById('cv-travel'), drawGlobe, ink);
     buildMe();
   }
   var img = new Image();

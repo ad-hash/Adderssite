@@ -1,8 +1,15 @@
 {
-  // Static site for adders.party, served by Cloudflare Workers (no build step).
+  // adders.party on Cloudflare Workers (no build step).
+  // Files in ./public are served as-is; src/worker.js only handles /api/map/* (the /travel/ map saves).
   "name": "adderssite",
+  "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MAPS", "class_name": "Maps" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Maps"] }]
 }
