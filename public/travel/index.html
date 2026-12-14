@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#e8e2d4;--dots:#d3cbb9;--ink:#2b2622;--tile:#f3eee3;--land:#cfc6b2;--sea:#f3eee3;--acc:#b8532e;--pixel:"Silkscreen","Courier New",monospace;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+:root{--paper:#e8e2d4;--dots:#d3cbb9;--ink:#2b2622;--tile:#f3eee3;--land:#cfc6b2;--sea:#f3eee3;--acc:#b8532e;--want:#2f9e5b;--pixel:"Silkscreen","Courier New",monospace;--mono:"Space Mono",ui-monospace,Menlo,monospace}
 [data-theme="water"]{--acc:#3e6a9e}[data-theme="grass"]{--acc:#4f7d55}[data-theme="electric"]{--acc:#b08a2c}
 [data-mode="dark"]{--paper:#141312;--dots:#2c2925;--ink:#e6dfd3;--tile:#23201d;--land:#3a3530;--sea:#1b1917}
 *{box-sizing:border-box;min-width:0}
@@ -43,12 +43,12 @@ h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:4px 0 0}
 .btn:active{transform:scale(.97)}
 .swatch{display:inline-block;width:14px;height:14px;border:2px solid currentColor;vertical-align:-2px;margin-right:6px}
 .sw-been{background:var(--acc)}
-.sw-want{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}
+.sw-want{background:var(--want)}
 .mapbox{position:relative;background:var(--sea);touch-action:none}
 #map{display:block;width:100%;height:auto;cursor:grab}
 #map path.c,#map circle.c{stroke:var(--sea);vector-effect:non-scaling-stroke;stroke-width:.6;cursor:pointer}
 #map .been{fill:var(--acc)}
-#map .want{fill:url(#hatch)}
+#map .want{fill:var(--want)}
 #map .none{fill:var(--land)}
 #map .c:hover{opacity:.8}
 .zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
@@ -144,10 +144,11 @@ const store={get(k,d){try{const v=localStorage.getItem('travel-'+k);return v===n
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
 /* look: same element themes and light/dark as the rest of Adders OS */
-const ELS=['fire','water','grass','electric'];
-let th=store.get('theme','fire'),md=store.get('mode','paper');
+/* no grass theme here: green is taken by want to go */
+const ELS=['fire','water','electric'];
+let th=store.get('theme','fire'),md=store.get('mode','paper');if(!ELS.includes(th))th='fire';
 function look(){root.dataset.theme=th;root.dataset.mode=md;$('el').textContent=th.toUpperCase();$('mode').textContent=md==='dark'?'DARK':'LIGHT'}
-$('el').onclick=()=>{th=ELS[(ELS.indexOf(th)+1)%4];store.set('theme',th);look()};
+$('el').onclick=()=>{th=ELS[(ELS.indexOf(th)+1)%ELS.length];store.set('theme',th);look()};
 $('mode').onclick=()=>{md=md==='dark'?'paper':'dark';store.set('mode',md);look()};
 look();
 
@@ -206,7 +207,7 @@ function render(){
   const sb=S.been.filter(isUS).length,sw=S.want.filter(isUS).length;
   const usBeen=sb>0&&!been.includes('840');
   const nBeen=been.length+(usBeen?1:0);
-  $('stats').innerHTML=`<div class="stat been"><b>${nBeen}</b>BEEN</div><div class="stat"><b>${want.length}</b>WANT TO GO</div><div class="stat"><b>${Math.round(nBeen/195*100)}%</b>OF 195 COUNTRIES</div>`+(S.states?`<div class="stat been"><b>${sb}</b>OF 50 US STATES</div>`:'');
+  $('stats').innerHTML=`<div class="stat been"><b>${nBeen}</b>BEEN</div><div class="stat"><b style="color:var(--want)">${want.length}</b>WANT TO GO</div><div class="stat"><b>${Math.round(nBeen/195*100)}%</b>OF 195 COUNTRIES</div>`+(S.states?`<div class="stat been"><b>${sb}</b>OF 50 US STATES</div>`:'');
   const chip=id=>{const f=byId.get(id);return f?`<button data-id="${esc(id)}" ${viewing?'disabled':''} title="${viewing?'':'Tap to remove'}">${esc(f.properties.n)}</button>`:''};
   const sort=a=>[...a].filter(id=>byId.has(id)).sort((x,y)=>byId.get(x).properties.n.localeCompare(byId.get(y).properties.n));
   $('l-been').innerHTML=sort(S.been).map(chip).join('')||'<span class="empty">Nothing yet. Tap the map.</span>';

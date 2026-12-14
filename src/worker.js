@@ -17,7 +17,7 @@ export default {
       if (req.method === "GET" && action === "view") {
         const name = (parts[3] || "").toLowerCase();
         if (!NAME.test(name)) return json({ error: "No map with that name." }, 404);
-        return stub(env, name).view();
+        return stub(env, name).view(name);
       }
       if (req.method === "POST" && (action === "save" || action === "load")) {
         if (Number(req.headers.get("content-length") || 0) > 40000) return json({ error: "Too big." }, 413);
@@ -26,7 +26,7 @@ export default {
         const pass = String(b.password || "");
         if (!NAME.test(name)) return json({ error: "Name: 2 to 24 letters, numbers or dashes." }, 400);
         if (pass.length < 4 || pass.length > 100) return json({ error: "Password: at least 4 characters." }, 400);
-        if (action === "load") return stub(env, name).load(pass);
+        if (action === "load") return stub(env, name).load(name, pass);
         const data = clean(b.data);
         if (!data) return json({ error: "Bad map data." }, 400);
         return stub(env, name).save(name, pass, data);
@@ -39,6 +39,19 @@ export default {
 };
 
 const stub = (env, name) => env.MAPS.get(env.MAPS.idFromName(name));
+
+// Maps set up by hand. Only the salted password hash lives here; the map is written on first visit.
+const SEEDS = {
+  fatima: {
+    salt: "e2b5d2b7364ed7dfd3eb0f82b62784b8",
+    hash: "aa065a3011cf65c15cc8ed4ace41b3471b90edee436fb71d3c0e84276ea3c387",
+    data: {
+      been: ["710", "682", "356", "586", "792", "784", "504", "818", "300", "442", "458", "344", "us-36", "724", "380", "788", "620", "480"],
+      want: ["124", "250", "528", "756", "036", "554", "us-15", "us-06"],
+      states: true,
+    },
+  },
+};
 
 function clean(d) {
   if (!d || typeof d !== "object") return null;
@@ -56,7 +69,15 @@ const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, "0")).join("");
 const unhex = (s) => new Uint8Array(s.match(/../g).map((h) => parseInt(h, 16)));
 
 export class Maps extends DurableObject {
-  async rec() { return (await this.ctx.storage.get("rec")) || null; }
+  async rec(name) {
+    let r = (await this.ctx.storage.get("rec")) || null;
+    if (!r && SEEDS[name]) {
+      const sd = SEEDS[name];
+      r = { name, salt: sd.salt, hash: sd.hash, data: sd.data, created: Date.now(), updated: Date.now() };
+      await this.ctx.storage.put("rec", r);
+    }
+    return r;
+  }
 
   // Wrong passwords lock the map for 15 minutes after 8 tries.
   async check(r, pass) {
@@ -72,20 +93,20 @@ export class Maps extends DurableObject {
     return "Wrong password for that name.";
   }
 
-  async view() {
-    const r = await this.rec();
+  async view(name) {
+    const r = await this.rec(name);
     return r ? json({ name: r.name, data: r.data, updated: r.updated }) : json({ error: "No map with that name." }, 404);
   }
 
-  async load(pass) {
-    const r = await this.rec();
+  async load(name, pass) {
+    const r = await this.rec(name);
     if (!r) return json({ error: "No map with that name yet. Save one to claim it." }, 404);
     const err = await this.check(r, pass);
     return err ? json({ error: err }, 403) : json({ name: r.name, data: r.data, updated: r.updated });
   }
 
   async save(name, pass, data) {
-    let r = await this.rec();
+    let r = await this.rec(name);
     if (r) {
       const err = await this.check(r, pass);
       if (err) return json({ error: err.startsWith("Too many") ? err : "That name is taken, or the password is wrong." }, 403);
