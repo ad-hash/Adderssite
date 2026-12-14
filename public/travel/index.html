@@ -89,14 +89,15 @@ input[type=search],input[type=text],input[type=password]{font-family:var(--mono)
 <main>
   <div>
     <h1 id="title">travel.exe</h1>
-    <p class="sub" id="sub">Tap the countries you've been to, and the ones you want to visit. Save it with a name and password, then share the link.</p>
+    <p class="sub" id="sub">Explore the map, then pick BEEN or WANT TO GO and tap countries to colour them in. Save it with a name and password, then share the link.</p>
   </div>
   <div class="view hide" id="viewbar"></div>
 
   <div class="stats" id="stats"></div>
 
   <div class="modes" id="modes" role="group" aria-label="What a tap does">
-    <button class="btn" data-m="been" aria-pressed="true"><span class="swatch sw-been"></span>BEEN</button>
+    <button class="btn" data-m="look" aria-pressed="true">EXPLORE</button>
+    <button class="btn" data-m="been" aria-pressed="false"><span class="swatch sw-been"></span>BEEN</button>
     <button class="btn" data-m="want" aria-pressed="false"><span class="swatch sw-want"></span>WANT TO GO</button>
     <button class="btn" data-m="none" aria-pressed="false">ERASE</button>
   </div>
@@ -159,7 +160,7 @@ const qs=new URLSearchParams(location.search);
 const viewing=(qs.get('u')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
 let S=store.get('draft',null)||{been:[],want:[],states:false};
 if(qs.get('preset')&&PRESETS[qs.get('preset')])S=structuredClone(PRESETS[qs.get('preset')]);
-let tool='been',saved=store.get('who',null);
+let tool='look',saved=store.get('who',null);
 const status=t=>$('status').textContent=t;
 
 /* geometry */
@@ -174,7 +175,7 @@ function setState(id,s){
   render();
 }
 function tap(id){
-  if(viewing){const f=byId.get(id);status(`${f.properties.n} · ${({been:'BEEN',want:'WANTS TO GO',none:'NOT YET'})[stateOf(id)]}`);return}
+  if(viewing||tool==='look'){const f=byId.get(id);status(`${f.properties.n} · ${({been:'BEEN',want:viewing?'WANTS TO GO':'WANT TO GO',none:'NOT YET'})[stateOf(id)]}`);return}
   const cur=stateOf(id),next=cur===tool?'none':tool,f=byId.get(id);
   setState(id,next);
   status(`${f.properties.n} · ${({been:'BEEN',want:'WANT TO GO',none:'CLEARED'})[next]}`);
@@ -287,7 +288,7 @@ async function openView(){
     for(const f of world.concat(states))byId.set(f.id,f);
     if(viewing)await openView();
     const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
-    draw();status(viewing?'Tap a country to see its name.':'Tap a country to mark it.');
+    draw();status(viewing?'Tap a country to see its name.':'Exploring. Tap a country to see its name, or pick BEEN or WANT TO GO to start colouring.');
   }catch(err){status('Map failed to load. Refresh to try again.')}
 })();
 }
