@@ -28,7 +28,7 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 .lead span{color:#fdfcf9}
 .grubby{background-color:#fbf7ec!important;background-image:linear-gradient(171deg,transparent 28%,rgba(0,0,0,.06) 29%,rgba(255,255,255,.7) 30%,transparent 32%),linear-gradient(6deg,transparent 60%,rgba(0,0,0,.05) 61%,rgba(255,255,255,.6) 62%,transparent 64%),radial-gradient(circle at 78% 88%,rgba(150,100,40,.16) 0 26px,rgba(150,100,40,.06) 27px 30px,transparent 31px),radial-gradient(ellipse at 15% 20%,rgba(120,90,40,.08),transparent 55%)}
 .grubby .faint{opacity:.55}
-.course{position:relative;margin:0 0 54px}
+.course{position:relative;margin:0 0 40px}
 .courseTitle{margin:0 0 22px;text-align:center;font:800 20px Archivo,sans-serif;font-stretch:85%;letter-spacing:.06em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;color:#2b2b2b}
 .courseRow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px 20px}
 .card .flap a,.card a{color:inherit;text-decoration:none}.card .flap a:hover{text-decoration:underline}
@@ -80,14 +80,13 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 <filter id="stain"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter>
 </svg>
 <div class="napkin bg-napkin" id="root" style="position: relative; min-height: 100vh; overflow: hidden; font-family: 'Archivo', Arial, sans-serif; padding-bottom: 90px">
-<svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0;" data-layer="marble"><defs><filter id="marbleF" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.0032 0.0055" numOctaves="5" seed="21"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.43  0 0 0 0 0.45  -9 0 0 0 1"></feColorMatrix><feGaussianBlur stdDeviation="0.7"></feGaussianBlur></filter></defs><rect width="100%" height="100%" fill="#eeedea"></rect><rect width="100%" height="100%" filter="url(#marbleF)" opacity=".75"></rect></svg>
-<svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0;" data-layer="wood"><defs><filter id="woodF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0016 0.09" numOctaves="4" seed="8"></feTurbulence><feColorMatrix type="matrix" values="0.55 0 0 0 0.30  0.38 0 0 0 0.17  0.22 0 0 0 0.08  0 0 0 0 1"></feColorMatrix></filter><pattern id="planks" width="400" height="170" patternUnits="userSpaceOnUse"><rect width="400" height="2" fill="rgba(30,15,5,.45)"></rect><rect y="2" width="400" height="1" fill="rgba(255,220,180,.12)"></rect></pattern></defs><rect width="100%" height="100%" filter="url(#woodF)"></rect><rect width="100%" height="100%" fill="url(#planks)"></rect></svg>
+<span data-layer="marble" hidden style="display: contents"><svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none"><defs><filter id="marbleF" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.0032 0.0055" numOctaves="5" seed="21"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.43  0 0 0 0 0.45  -9 0 0 0 1"></feColorMatrix><feGaussianBlur stdDeviation="0.7"></feGaussianBlur></filter></defs><rect width="100%" height="100%" fill="#eeedea"></rect><rect width="100%" height="100%" filter="url(#marbleF)" opacity=".75"></rect></svg></span>
+<span data-layer="wood" hidden style="display: contents"><svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none"><defs><filter id="woodF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0016 0.09" numOctaves="4" seed="8"></feTurbulence><feColorMatrix type="matrix" values="0.55 0 0 0 0.30  0.38 0 0 0 0.17  0.22 0 0 0 0.08  0 0 0 0 1"></feColorMatrix></filter><pattern id="planks" width="400" height="170" patternUnits="userSpaceOnUse"><rect width="400" height="2" fill="rgba(30,15,5,.45)"></rect><rect y="2" width="400" height="1" fill="rgba(255,220,180,.12)"></rect></pattern></defs><rect width="100%" height="100%" filter="url(#woodF)"></rect><rect width="100%" height="100%" fill="url(#planks)"></rect></svg></span>
 <div class="napkinOnly" style="position: absolute; inset: 18px; border: 3px dotted rgba(0,0,0,.09); pointer-events: none" aria-hidden="true"></div>
 <div class="napkinOnly" style="position: absolute; inset: 30px; border: 2px dotted rgba(0,0,0,.06); pointer-events: none" aria-hidden="true"></div>
 <div class="creaseV napkinOnly" style="position: absolute; top: 0; bottom: 0; left: calc(50% - 8px); width: 16px; pointer-events: none" aria-hidden="true"></div>
-<div class="creaseH napkinOnly" style="position: absolute; left: 0; right: 0; top: calc(clamp(640px, 100vh, 960px) - 8px); height: 16px; pointer-events: none" aria-hidden="true"></div>
 
-<header class="mk hero" style="position: relative; color: var(--ink); text-align: center; min-height: clamp(640px, 100vh, 960px); box-sizing: border-box; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: color .5s">
+<header class="mk hero" style="position: relative; color: var(--ink); text-align: center; box-sizing: border-box; padding: 72px 24px 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: color .5s">
 <p style="margin: 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">EAT HEARTILY AT</p>
 <p style="margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: .04em">THE STICKY TABLE</p>
 <p style="margin: 6px 0 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">OF:</p>
@@ -159,7 +158,7 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 
 
 
-<section class="table" aria-label="Things on the table" style="position: relative; max-width: 1240px; margin: 30px auto 0; padding: 0 24px 40px; box-sizing: border-box">
+<section class="table" aria-label="Things on the table" style="position: relative; max-width: 1240px; margin: 10px auto 0; padding: 0 24px 10px; box-sizing: border-box">
 <svg class="ring" viewBox="0 0 260 260" style="position: absolute; left: 30%; top: 54%; width: 230px; height: 230px; pointer-events: none" aria-hidden="true"><g filter="url(#stain)"><circle cx="130" cy="130" r="100" fill="none" stroke="rgba(132,92,48,.16)" stroke-width="9"></circle><circle cx="130" cy="130" r="92" fill="none" stroke="rgba(132,92,48,.07)" stroke-width="3"></circle><path d="M40 170 q20 40 70 58" fill="none" stroke="rgba(132,92,48,.12)" stroke-width="12"></path></g></svg>
 <svg class="ring" viewBox="0 0 60 60" style="position: absolute; left: 47%; top: 43%; width: 46px; height: 46px; pointer-events: none" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#c9a63c" stroke="#8a6d1e" stroke-width="2"></circle><path d="M30 4 l3 5 l5 -3 l1 6 l6 -1 l-2 6 l6 2 l-4 4 l5 4 l-6 2 l3 5 l-6 0 l0 6 l-5 -3 l-3 5 l-3 -5 l-5 3 l0 -6 l-6 0 l3 -5 l-6 -2 l5 -4 l-4 -4 l6 -2 l-2 -6 l6 1 l1 -6 l5 3 z" fill="none" stroke="#8a6d1e" stroke-width="1.2"></path><text x="30" y="34" text-anchor="middle" style="font: 900 10px Archivo, sans-serif" fill="#5b4510">ADNAAN</text></svg>
 <svg class="ring" viewBox="0 0 80 30" style="position: absolute; left: 23%; top: 31%; width: 70px; height: 26px; pointer-events: none; transform: rotate(18deg)" aria-hidden="true"><ellipse cx="18" cy="15" rx="9" ry="6" fill="#6b4a3a"></ellipse><ellipse cx="44" cy="12" rx="8" ry="5.5" fill="#5c3f31"></ellipse><ellipse cx="66" cy="18" rx="7" ry="5" fill="#6b4a3a"></ellipse></svg>
@@ -338,49 +337,23 @@ Wilderness Medicine<br>Space Medicine<br><span style="font-size: 12px; font-styl
 
 </div>
 </section>
-<section class="thanks" aria-label="Thank you for visiting" style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 150px">
-<div style="position: relative; width: min(560px, 86%); margin: 40px 0 30px">
-
-<div class="paper" style="position: relative; padding: 44px 30px 40px; text-align: center; transform: rotate(-1deg); box-shadow: 0 12px 22px -10px rgba(0,0,0,.25)">
-<p class="mk" style="margin: 0; color: var(--ink); font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(40px, 5.6vw, 68px); line-height: .98; letter-spacing: .03em">THANK YOU<br>FOR VISITING</p>
-<p style="margin: 12px 0 0; font-family: Caveat, cursive; font-size: 28px; color: #1d3fa8; transform: rotate(-2deg)">the bill's on me</p>
+<section class="thanks" aria-label="Thank you for visiting" style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 36px 20px 110px">
+<div class="paper" style="position: relative; width: min(520px, 92%); box-sizing: border-box; padding: 40px 36px 34px; text-align: center; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 16px 30px -16px rgba(0,0,0,.3); transition: color .5s">
+<div aria-hidden="true" style="position: absolute; inset: 10px; border: 1.5px solid currentColor; opacity: .55"></div>
+<div aria-hidden="true" style="position: absolute; inset: 14px; border: .75px solid currentColor; opacity: .4"></div>
+<p style="margin: 0; font: 700 11px Archivo, sans-serif; letter-spacing: .42em">GRACIAS</p>
+<svg aria-hidden="true" viewBox="0 0 160 16" style="display: block; width: 130px; height: 14px; margin: 10px auto 12px"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 8 H62 M98 8 H156"></path><path d="M80 2 C 72 8, 72 8, 80 14 C 88 8, 88 8, 80 2 Z"></path><path d="M66 8 c4 -4 8 -4 10 0 M94 8 c-4 -4 -8 -4 -10 0"></path></g></svg>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; letter-spacing: .04em">THANK YOU<br>FOR VISITING</p>
+<p style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 18px">Do come again.</p>
+<svg aria-hidden="true" viewBox="0 0 160 16" style="display: block; width: 130px; height: 14px; margin: 14px auto 0"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 8 H62 M98 8 H156"></path><circle cx="80" cy="8" r="2.5" fill="currentColor"></circle><circle cx="70" cy="8" r="1.2" fill="currentColor"></circle><circle cx="90" cy="8" r="1.2" fill="currentColor"></circle></g></svg>
+<p style="margin: 12px 0 0; font: 600 10px Archivo, sans-serif; letter-spacing: .3em">EST. BOLTON · LONDON</p>
 </div>
-<svg aria-hidden="true" viewBox="0 0 900 560" style="position: absolute; left: -20%; top: -36%; width: 140%; height: 172%; overflow: visible; pointer-events: none"><g fill="none" stroke="#1d3fa8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
-<path d="M70 120 c-26 -50 50 -78 64 -26 c12 50 -62 62 -50 12 c10 -38 66 -30 56 8"></path>
-<path d="M80 430 c40 -40 92 24 52 52 c-40 26 -78 -38 -26 -66 c52 -26 118 12 92 52"></path>
-<path d="M800 70 l10 24 l26 3 l-20 17 l6 25 l-22 -13 l-23 13 l6 -25 l-20 -17 l26 -3 z"></path>
-<path d="M830 420 c-18 -24 -52 -6 -36 20 l36 38 l36 -38 c16 -26 -18 -44 -36 -20 z"></path>
-<path d="M20 270 q26 -26 52 0 t52 0 t52 0"></path>
-<path d="M210 40 l18 6 M222 24 l6 18 M238 40 l-18 6"></path>
-<path d="M660 40 c12 -14 40 -14 40 12 c0 24 -34 22 -32 2 c2 -14 22 -12 22 0"></path>
-<path d="M440 26 c-8 -14 8 -22 14 -10 c6 -12 22 -4 14 10 l-14 16 z"></path>
-<path d="M860 260 c14 0 20 14 8 22 c-12 8 -22 -4 -14 -12"></path>
-<path d="M120 200 q-30 10 -50 -10 M104 212 l-34 -24"></path>
-<path d="M300 520 c30 14 60 14 90 0 c30 -14 60 -14 90 0"></path>
-<path d="M560 500 l12 -30 l12 30 l-30 -18 h36 z"></path>
-<path d="M760 180 q40 -30 70 10 q-30 40 -70 -10"></path>
-<path d="M770 190 q30 6 50 0"></path>
-<path d="M150 330 c-20 -8 -20 -34 2 -36 c20 -2 22 26 4 28 c-14 2 -14 -16 -2 -16"></path>
-</g>
-<g fill="#c2366e" opacity=".85"><circle cx="190" cy="150" r="4"></circle><circle cx="720" cy="300" r="4"></circle><circle cx="360" cy="18" r="3"></circle><circle cx="610" cy="530" r="3.5"></circle><circle cx="40" cy="350" r="3"></circle></g>
-<g fill="none" stroke="#c2366e" stroke-width="2.2" stroke-linecap="round"><path d="M520 30 c-10 -16 -32 -4 -22 12 l22 24 l22 -24 c10 -16 -12 -28 -22 -12 z"></path><path d="M40 40 l14 10 M54 30 l-4 20"></path></g>
-<g fill="none" stroke="#2f9e74" stroke-width="2.2" stroke-linecap="round"><path d="M700 470 c10 -30 40 -30 40 -10 c0 16 -24 18 -26 4"></path><path d="M690 520 c30 -6 50 -26 56 -54 M738 470 l8 -6 l2 10"></path></g>
-<text x="760" y="380" transform="rotate(12 760 380)" style="font: 600 36px Caveat, cursive" fill="#1d3fa8">xx</text>
-<text x="10" y="510" transform="rotate(-8 10 510)" style="font: 600 30px Caveat, cursive" fill="#c2366e">come back soon!</text>
-<text x="600" y="25" transform="rotate(6 600 25)" style="font: 600 26px Caveat, cursive" fill="#1d3fa8">cheers!</text>
-<text x="680" y="545" transform="rotate(-6 680 545)" style="font: 600 24px Caveat, cursive" fill="#2f9e74">try the mint →</text>
-</svg>
+<div style="position: relative; display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 34px">
+<svg aria-hidden="true" viewBox="0 0 260 90" style="position: absolute; left: 50%; top: 50%; width: 270px; height: 94px; transform: translate(-50%, -50%); pointer-events: none"><ellipse cx="130" cy="47" rx="126" ry="40" fill="#fdfcf9" stroke="rgba(0,0,0,.12)" stroke-width="1.5"></ellipse><ellipse cx="130" cy="47" rx="100" ry="28" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1.2"></ellipse></svg>
+<button type="button" class="treat" id="sugarBtn" aria-label="A sugar packet" style="position: relative; width: 96px; height: 46px; background: #fff; border-left: 6px dashed #b8352f; border-right: 6px dashed #b8352f; transform: rotate(-8deg); font: 900 12px Archivo, sans-serif; letter-spacing: .14em; color: #b8352f">AZÚCAR<span style="display: block; font-size: 7px; font-weight: 700; letter-spacing: .2em">SUGAR · 6G</span></button>
+<button type="button" class="treat" id="mintBtn" aria-label="A mint. Plays a short tune." style="position: relative; width: 92px; height: 46px; background: transparent; box-shadow: none; transform: rotate(6deg)"><svg viewBox="0 0 120 58" width="92" height="46" aria-hidden="true"><path d="M18 29 L2 14 L6 29 L2 44 Z M102 29 L118 14 L114 29 L118 44 Z" fill="#eaf6f1" stroke="#7fbfa6" stroke-width="1.5"></path><circle cx="60" cy="29" r="26" fill="#fff" stroke="#7fbfa6" stroke-width="1.5"></circle><g fill="#2f9e74"><path d="M60 29 L60 3 A26 26 0 0 1 78 10 Z"></path><path d="M60 29 L86 29 A26 26 0 0 1 79 47 Z"></path><path d="M60 29 L60 55 A26 26 0 0 1 42 48 Z"></path><path d="M60 29 L34 29 A26 26 0 0 1 41 11 Z"></path></g></svg></button>
 </div>
-<div style="display: flex; gap: 40px; align-items: flex-end; justify-content: center; margin-top: 44px">
-<div style="display: flex; flex-direction: column; align-items: center">
-<button type="button" class="treat" id="sugarBtn" aria-label="A sugar packet" style="width: 112px; height: 54px; background: #fff; border-left: 7px dashed #b8352f; border-right: 7px dashed #b8352f; transform: rotate(-8deg); font: 900 14px Archivo, sans-serif; letter-spacing: .14em; color: #b8352f">AZÚCAR<span style="display: block; font-size: 8px; font-weight: 700; letter-spacing: .2em">SUGAR · 6G</span></button>
-<p class="msg" aria-live="polite" style="margin: 12px 0 0; min-height: 34px; font-family: Caveat, cursive; font-size: 26px; color: #c2366e; transform: rotate(-3deg)" id="sugarMsg"></p>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center">
-<button type="button" class="treat" id="mintBtn" aria-label="A mint. Plays a short tune." style="width: 120px; height: 58px; background: transparent; box-shadow: none; transform: rotate(6deg)"><svg viewBox="0 0 120 58" width="120" height="58" aria-hidden="true"><path d="M18 29 L2 14 L6 29 L2 44 Z M102 29 L118 14 L114 29 L118 44 Z" fill="#eaf6f1" stroke="#7fbfa6" stroke-width="1.5"></path><circle cx="60" cy="29" r="26" fill="#fff" stroke="#7fbfa6" stroke-width="1.5"></circle><g fill="#2f9e74"><path d="M60 29 L60 3 A26 26 0 0 1 78 10 Z"></path><path d="M60 29 L86 29 A26 26 0 0 1 79 47 Z"></path><path d="M60 29 L60 55 A26 26 0 0 1 42 48 Z"></path><path d="M60 29 L34 29 A26 26 0 0 1 41 11 Z"></path></g><circle cx="60" cy="29" r="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"></circle></svg></button>
-<p class="msg" aria-live="polite" style="margin: 12px 0 0; min-height: 34px; font-family: Caveat, cursive; font-size: 26px; color: #2f9e74; transform: rotate(2deg)" id="mintMsg"></p>
-</div>
-</div>
+<p class="msg" aria-live="polite" style="margin: 18px 0 0; min-height: 26px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; color: #2b2b2b" id="treatMsg"></p>
 </section>
 
 <canvas id="scribble" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; z-index: 6; pointer-events: none"></canvas>
@@ -435,7 +408,7 @@ document.querySelectorAll('[data-draw]').forEach((b) => b.addEventListener('clic
 $('wipeBtn').addEventListener('click', () => { strokes = []; redraw(); });
 function paint(s) { x.strokeStyle = s.c; x.lineWidth = 3.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(s.p[0][0], s.p[0][1]); s.p.forEach((pt) => x.lineTo(pt[0], pt[1])); if (s.p.length === 1) x.lineTo(s.p[0][0] + .1, s.p[0][1]); x.stroke(); }
 function redraw() { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.restore(); strokes.forEach(paint); }
-function fit() { const p = c.parentElement, w = p.clientWidth, h = p.scrollHeight, d = devicePixelRatio || 1; c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; x.setTransform(d, 0, 0, d, 0, 0); redraw(); }
+function fit() { const p = c.parentElement, w = p.clientWidth, h = p.scrollHeight, d = Math.min(devicePixelRatio || 1, Math.sqrt(12e6 / Math.max(1, w * h))); c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; x.setTransform(d, 0, 0, d, 0, 0); redraw(); }
 new ResizeObserver(fit).observe(c.parentElement); fit();
 const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 c.addEventListener('pointerdown', (e) => { if (!drawing) return; e.preventDefault(); c.setPointerCapture(e.pointerId); cur = { c: ink(), p: [pos(e)] }; strokes.push(cur); paint(cur); });
@@ -452,10 +425,10 @@ const BGS = ['napkin', 'marble', 'wood']; let bgi = 0;
 $('bgBtn').addEventListener('click', () => {
   bgi = (bgi + 1) % BGS.length; const b = BGS[bgi];
   $('root').className = 'napkin bg-' + b;
-  document.querySelectorAll('[data-layer]').forEach((l) => { l.style.opacity = l.dataset.layer === b ? 1 : 0; });
+  document.querySelectorAll('[data-layer]').forEach((l) => { l.hidden = l.dataset.layer !== b; });
   $('bgBtn').textContent = 'TABLE: ' + b.toUpperCase(); $('bgBtn').setAttribute('aria-label', 'Change the table surface (now ' + b + ')');
 });
-$('sugarBtn').addEventListener('click', () => { const m = $('sugarMsg'); m.textContent = m.textContent ? '' : "you're already sweet enough"; });
+$('sugarBtn').addEventListener('click', () => { const m = $('treatMsg'), t = "You're already sweet enough."; m.textContent = m.textContent === t ? '' : t; });
 let ac = null, mt = null;
 $('mintBtn').addEventListener('click', () => {
   try {
@@ -470,7 +443,7 @@ $('mintBtn').addEventListener('click', () => {
     }
     if (window.speechSynthesis) setTimeout(() => { const u = new SpeechSynthesisUtterance('Minty fresh!'); u.pitch = 1.7; u.rate = 1.05; speechSynthesis.speak(u); }, 1500);
   } catch (e) {}
-  $('mintMsg').textContent = '♪ minty fresh ♪'; clearTimeout(mt); mt = setTimeout(() => { $('mintMsg').textContent = ''; }, 3500);
+  $('treatMsg').textContent = 'Minty fresh.'; clearTimeout(mt); mt = setTimeout(() => { $('treatMsg').textContent = ''; }, 3500);
 });
 let ai = 0;
 $('aBtn').addEventListener('click', () => {
