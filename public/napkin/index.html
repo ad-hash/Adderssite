@@ -32,6 +32,8 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 .courseTitle{margin:0 0 22px;text-align:center;font:900 13px Archivo,sans-serif;letter-spacing:.3em;color:var(--inkc,#55524b)}
 .courseRow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px 20px}
 .card .flap a{color:inherit;text-decoration:none}.card .flap a:hover{text-decoration:underline}
+.hit{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:50%;padding:0}.hit:hover{background:rgba(0,0,0,.05)}.hit:focus-visible{outline:2px dashed currentColor;outline-offset:2px}
+.stampme{filter:url(#stamp)}
 .receipt{background:#fff;font-family:'Courier Prime',ui-monospace,monospace;color:#1b1b1b;padding:18px 16px 14px;font-size:11px;line-height:1.45}
 .teeth.g,.teethTop.g{--pc:#fbf7ec}
 .teeth{height:10px;background:linear-gradient(-45deg,transparent 5px,var(--pc,#fff) 0),linear-gradient(45deg,transparent 5px,var(--pc,#fff) 0);background-size:10px 10px;background-position:left bottom}
@@ -71,18 +73,23 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 <p style="margin: 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">EAT HEARTILY AT</p>
 <p style="margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: .04em">THE STICKY TABLE</p>
 <p style="margin: 6px 0 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">OF:</p>
-<svg viewBox="0 0 240 200" style="width: clamp(160px, 18vw, 260px); height: auto; margin: 10px 0 0" role="img" aria-label="A smiling crescent moon in a bow tie, surrounded by stars">
-<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M150 28 C 96 30, 64 70, 70 116 C 76 160, 118 184, 160 176 C 124 166, 100 136, 102 102 C 104 66, 126 40, 150 28 Z"></path>
-<path d="M92 92 q6 -7 12 0"></path><circle cx="98" cy="100" r="3.4" fill="currentColor"></circle>
-<path d="M88 126 q10 12 24 6"></path><path d="M80 114 q4 3 8 1"></path>
-<path d="M110 152 l-16 -10 l2 18 z M110 152 l16 -10 l-2 18 z"></path><circle cx="110" cy="152" r="3" fill="currentColor"></circle>
-<path d="M186 54 l4 10 l11 1 l-8 7 l3 11 l-10 -6 l-10 6 l3 -11 l-8 -7 l11 -1 z"></path>
-<path d="M200 120 l3 7 l7 1 l-5 5 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -5 l7 -1 z"></path>
-<path d="M44 52 l3 7 l7 1 l-5 5 l2 7 l-7 -4 l-7 4 l2 -7 l-5 -5 l7 -1 z"></path>
-<path d="M172 98 v8 M168 102 h8 M40 140 v8 M36 144 h8 M128 18 v6 M125 21 h6"></path>
+<div style="position: relative; width: clamp(170px, 17vw, 250px); aspect-ratio: 200 / 210; margin: 10px auto 0">
+<svg viewBox="0 0 200 210" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" role="img" aria-label="Logo: a capital A drawn as an arched doorway, with a table for its crossbar, a moon, a star and a drink">
+<g class="stampme" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 198 C 48 112, 72 62, 100 22 C 128 62, 152 112, 154 198" stroke-width="11"></path>
+<path d="M74 140 v40 M126 140 v40" stroke-width="5"></path>
+<path data-a="star" d="M156 32 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" stroke-width="3.2"></path>
+<path data-a="cup" d="M108 102 q8 20 16 0 z M116 112 v20 M110 132 h12" stroke-width="3.4"></path>
 </g>
+<rect class="stampme" x="38" y="132" width="124" height="9" rx="2" fill="currentColor"></rect>
+<g class="stampme" fill="currentColor"><path d="M80 141 q0 18 5 21 q5 -3 5 -21 z"></path><circle cx="85" cy="168" r="2.8"></circle><path d="M140 141 q0 9 3 11 q3 -2 3 -11 z"></path></g>
+<path class="stampme" data-a="moon" d="M104 60 C 88 62, 80 76, 84 90 C 88 102, 102 104, 112 98 C 100 98, 92 88, 94 78 C 95 70, 99 64, 104 60 Z" fill="currentColor" style="transition: d .4s"></path>
+<circle data-a="eye" cx="89" cy="80" r="2.4" fill="#fdfcf9"></circle>
 </svg>
+<button type="button" class="hit" data-cyc="moon" aria-label="Change the moon (now: crescent)" style="left: 38%; top: 26%; width: 24%; height: 24%"></button>
+<button type="button" class="hit" data-cyc="star" aria-label="Change the star (now: star)" style="left: 66%; top: 11%; width: 24%; height: 22%"></button>
+<button type="button" class="hit" data-cyc="cup" aria-label="Change the drink (now: glass of wine)" style="left: 49%; top: 44%; width: 20%; height: 20%"></button>
+</div>
 <h1 style="position: relative; margin: -10px 0 0; padding: 0 .15em; font-family: 'Mr Dafoe', 'Brush Script MT', cursive; font-weight: 400; font-size: clamp(130px, 19vw, 290px); line-height: .9; transform: rotate(-5deg)">Adnaan<svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -2%; bottom: -.14em; width: 108%; height: .32em; overflow: visible"><path d="M6 26 C 70 92, 230 90, 396 12 C 236 104, 66 104, 6 26 Z" fill="currentColor"></path></svg></h1>
 <p style="margin: 64px 0 0; font-size: clamp(13px, 1.3vw, 16px); font-weight: 700; letter-spacing: .06em">PHYSICIAN · CO-DIRECTOR, ARMoR · PHILANTHROPIC ADVISOR</p>
 <p style="margin: 18px auto 0; max-width: 560px; font-family: Arial, Helvetica, sans-serif; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5">A physician, entrepreneur and academic, cooking up work on high-impact, neglected problems. Est. Bolton. Now serving London.</p>
@@ -288,6 +295,23 @@ ICU work during the pandemic<br>GP training<br>Cardiology / gerontology clinical
 </div>
 <script>
 
+const A_MOONS = [["crescent", "104 60 C 88 62, 80 76, 84 90 C 88 102, 102 104, 112 98 C 100 98, 92 88, 94 78 C 95 70, 99 64, 104 60 Z", 89, 80], ["half", "100 62 A18 18 0 0 0 100 98 Z", 93, 78], ["gibbous", "100 62 A18 18 0 0 0 100 98 A9 18 0 0 0 100 62 Z", 94, 78], ["full", "82 80 A18 18 0 1 0 118 80 A18 18 0 1 0 82 80 Z", 95, 78]];
+const A_STARS = [["star", "156 32 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z"], ["sparkle", "156 28 Q158 42 172 44 Q158 46 156 60 Q154 46 140 44 Q154 42 156 28 Z"], ["shooting star", "164 34 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z M152 46 l-16 9 M150 41 l-14 5 M154 52 l-10 11"], ["planet", "148 44 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 M138 49 q18 -13 36 -9 q-16 11 -36 9"]];
+const A_CUPS = [["glass of wine", "108 102 q8 20 16 0 z M116 112 v20 M110 132 h12"], ["coffee", "106 116 h18 v8 q0 8 -9 8 q-9 0 -9 -8 z M124 119 q6 0 6 4 q0 4 -6 4 M111 111 q-2 -3 0 -6 q2 -3 0 -6 M118 111 q-2 -3 0 -6 q2 -3 0 -6"], ["pint", "107 102 h18 l-2 30 h-14 z M107 109 h18 M108 102 q3 -5 6 0 q3 -5 6 0 q3 -5 5 0"], ["cup of tea", "104 120 h22 q0 12 -11 12 q-11 0 -11 -12 z M126 122 q5 0 5 3 q0 3 -5 3 M116 120 l-6 -14 M106 103 h5 v5 h-5 z"]];
+const SLOTS = [['2%', 20], ['26%', 0], ['51%', 30], ['76%', 10], ['3%', 560], ['27%', 540], ['52%', 580], ['77%', 560], ['4%', 1090], ['28%', 1110], ['53%', 1080], ['77%', 1120]];
+const DEFAULT = { rings: 0, work: 1, armor: 2, travel: 3, circuit: 4, doctor: 5, papers: 6, sit: 7, rush: 8, dance: 9 };
+const ROT = { rings: -7, work: 3, armor: -4, travel: 6, circuit: 5, doctor: -3, papers: 2, sit: -6, rush: -8, dance: 4 };
+const COL = { rings: '#2a4fb0', travel: '#c4382f', circuit: '#1b1b1b', sit: '#6a3f8f', rush: '#c25a16', dance: '#c2366e' };
+const INKS = ['#2e6b3c', '#2a4fb0', '#b8352f', '#1b1b1b', '#6a3f8f', '#c25a16', '#1d6f6a', '#c2366e', '#a8641c'];
+function layoutFrom(slots, rot, cols, jitter) {
+  const out = {};
+  Object.keys(slots).forEach((k) => {
+    const s = SLOTS[slots[k]];
+    out[k] = { l: s[0], t: (s[1] + (jitter ? jitter[k] : 0)) + 'px', r: rot[k] + 'deg', c: cols[k] || '#1b1b1b' };
+  });
+  return out;
+}
+
 const $ = (id) => document.getElementById(id), email = 'adnaan.ghanchi@armoramr.org';
 let drawing = false, strokes = [], cur = null;
 const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#2e6b3c';
@@ -312,6 +336,13 @@ const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.
 c.addEventListener('pointerdown', (e) => { if (!drawing) return; e.preventDefault(); c.setPointerCapture(e.pointerId); cur = { c: ink(), p: [pos(e)] }; strokes.push(cur); paint(cur); });
 c.addEventListener('pointermove', (e) => { if (!cur) return; const a = cur.p[cur.p.length - 1], b = pos(e); cur.p.push(b); x.strokeStyle = cur.c; x.lineWidth = 3.2; x.lineCap = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => c.addEventListener(t, () => { cur = null; }));
+const AIDX = { moon: 0, star: 0, cup: 0 }, ALIST = { moon: A_MOONS, star: A_STARS, cup: A_CUPS }, AWORD = { moon: 'moon', star: 'star', cup: 'drink' };
+document.querySelectorAll('[data-cyc]').forEach((b) => b.addEventListener('click', () => {
+  const k = b.dataset.cyc, L = ALIST[k], i = AIDX[k] = (AIDX[k] + 1) % L.length;
+  b.closest('div').querySelectorAll('[data-a="' + k + '"]').forEach((p) => p.setAttribute('d', 'M' + L[i][1]));
+  if (k === 'moon') b.closest('div').querySelectorAll('[data-a="eye"]').forEach((e) => { e.setAttribute('cx', L[i][2]); e.setAttribute('cy', L[i][3]); });
+  b.setAttribute('aria-label', 'Change the ' + AWORD[k] + ' (now: ' + L[i][0] + ')');
+}));
 const note = $('napkin-note'), send = $('send');
 const syncMail = () => { send.href = 'mailto:' + email + '?subject=' + encodeURIComponent('A note from your napkin') + '&body=' + encodeURIComponent(note.value); };
 note.addEventListener('input', syncMail); syncMail();
