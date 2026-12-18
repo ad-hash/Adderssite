@@ -29,11 +29,27 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 .grubby{background-color:#fbf7ec!important;background-image:linear-gradient(171deg,transparent 28%,rgba(0,0,0,.06) 29%,rgba(255,255,255,.7) 30%,transparent 32%),linear-gradient(6deg,transparent 60%,rgba(0,0,0,.05) 61%,rgba(255,255,255,.6) 62%,transparent 64%),radial-gradient(circle at 78% 88%,rgba(150,100,40,.16) 0 26px,rgba(150,100,40,.06) 27px 30px,transparent 31px),radial-gradient(ellipse at 15% 20%,rgba(120,90,40,.08),transparent 55%)}
 .grubby .faint{opacity:.55}
 .course{position:relative;margin:0 0 54px}
-.courseTitle{margin:0 0 22px;text-align:center;font:900 13px Archivo,sans-serif;letter-spacing:.3em;color:var(--inkc,#55524b)}
+.courseTitle{margin:0 0 22px;text-align:center;font:800 20px Archivo,sans-serif;font-stretch:85%;letter-spacing:.06em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;color:#2b2b2b}
 .courseRow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:24px 20px}
-.card .flap a{color:inherit;text-decoration:none}.card .flap a:hover{text-decoration:underline}
+.card .flap a,.card a{color:inherit;text-decoration:none}.card .flap a:hover{text-decoration:underline}
 .hit{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:50%;padding:0}.hit:hover{background:rgba(0,0,0,.05)}.hit:focus-visible{outline:2px dashed currentColor;outline-offset:2px}
 .stampme{filter:url(#stamp)}
+.hit{}
+.napkinOnly{transition:opacity .6s}
+.bg-marble .napkinOnly,.bg-wood .napkinOnly{opacity:0}
+.bg-marble .hero,.bg-wood .hero{background-color:#fbfaf7;background-image:radial-gradient(rgba(0,0,0,.075) 1.2px,transparent 1.7px);background-size:9px 9px;max-width:1000px;margin:48px auto 30px;min-height:auto!important;box-shadow:0 2px 3px rgba(0,0,0,.08),0 24px 40px -20px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+.course{text-align:center}
+.courseTitle{display:inline-block;padding:5px 12px}
+.bg-marble .courseTitle,.bg-wood .courseTitle{background:#fdfcf9;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.courseTitle.scrib{font:600 46px/1 Caveat,cursive;letter-spacing:0;color:#1d3fa8;transform:rotate(-2deg)}
+.libcard{position:relative;text-align:left;padding:14px 14px 16px;background-color:#eedcae;background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.45),transparent 55%),radial-gradient(circle at 92% 96%,rgba(110,70,20,.18),transparent 35%),repeating-radial-gradient(circle at 30% 40%,rgba(120,90,40,.05) 0 1px,transparent 1px 3px);border-radius:3px 14px 3px 3px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.18),0 1px 2px rgba(0,0,0,.15)}
+.lrow{display:grid;grid-template-columns:58px minmax(0,1fr);border-bottom:1px solid rgba(181,58,46,.55)}
+.ldate{padding:4px 4px;border-right:1px solid rgba(181,58,46,.55);font:700 9.5px 'Courier Prime',monospace;color:#5b3a8c;opacity:.85}
+.ltitle{padding:4px 6px;font:400 10.5px/1.25 'Courier Prime',monospace;text-align:left}
+.libcard a{color:inherit;text-decoration:none}.libcard a:hover{text-decoration:underline}
+.msg{padding:0 8px}.bg-marble .msg:not(:empty),.bg-wood .msg:not(:empty){background:#fdfcf9;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.treat{border:0;cursor:pointer;padding:0;box-shadow:0 6px 12px -6px rgba(0,0,0,.35);transition:transform .25s}
+.treat:hover{transform:rotate(0deg) scale(1.08)!important}.treat:focus-visible{outline:2px dashed #1b1b1b;outline-offset:4px}
 .receipt{background:#fff;font-family:'Courier Prime',ui-monospace,monospace;color:#1b1b1b;padding:18px 16px 14px;font-size:11px;line-height:1.45}
 .teeth.g,.teethTop.g{--pc:#fbf7ec}
 .teeth{height:10px;background:linear-gradient(-45deg,transparent 5px,var(--pc,#fff) 0),linear-gradient(45deg,transparent 5px,var(--pc,#fff) 0);background-size:10px 10px;background-position:left bottom}
@@ -63,72 +79,51 @@ a.card:hover,a.card:focus-visible,.card:focus-within{transform:translateX(var(--
 <filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.2"></feDisplacementMap></filter>
 <filter id="stain"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="14"></feDisplacementMap><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter>
 </svg>
-<div class="napkin" style="position: relative; min-height: 100vh; overflow: hidden; font-family: 'Archivo', Arial, sans-serif; padding-bottom: 90px">
-<div style="position: absolute; inset: 18px; border: 3px dotted rgba(0,0,0,.09); pointer-events: none" aria-hidden="true"></div>
-<div style="position: absolute; inset: 30px; border: 2px dotted rgba(0,0,0,.06); pointer-events: none" aria-hidden="true"></div>
-<div class="creaseV" style="position: absolute; top: 0; bottom: 0; left: calc(50% - 8px); width: 16px; pointer-events: none" aria-hidden="true"></div>
-<div class="creaseH" style="position: absolute; left: 0; right: 0; top: calc(clamp(640px, 100vh, 960px) - 8px); height: 16px; pointer-events: none" aria-hidden="true"></div>
+<div class="napkin bg-napkin" id="root" style="position: relative; min-height: 100vh; overflow: hidden; font-family: 'Archivo', Arial, sans-serif; padding-bottom: 90px">
+<svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0;" data-layer="marble"><defs><filter id="marbleF" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency="0.0032 0.0055" numOctaves="5" seed="21"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.43  0 0 0 0 0.45  -9 0 0 0 1"></feColorMatrix><feGaussianBlur stdDeviation="0.7"></feGaussianBlur></filter></defs><rect width="100%" height="100%" fill="#eeedea"></rect><rect width="100%" height="100%" filter="url(#marbleF)" opacity=".75"></rect></svg>
+<svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0;" data-layer="wood"><defs><filter id="woodF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0016 0.09" numOctaves="4" seed="8"></feTurbulence><feColorMatrix type="matrix" values="0.55 0 0 0 0.30  0.38 0 0 0 0.17  0.22 0 0 0 0.08  0 0 0 0 1"></feColorMatrix></filter><pattern id="planks" width="400" height="170" patternUnits="userSpaceOnUse"><rect width="400" height="2" fill="rgba(30,15,5,.45)"></rect><rect y="2" width="400" height="1" fill="rgba(255,220,180,.12)"></rect></pattern></defs><rect width="100%" height="100%" filter="url(#woodF)"></rect><rect width="100%" height="100%" fill="url(#planks)"></rect></svg>
+<div class="napkinOnly" style="position: absolute; inset: 18px; border: 3px dotted rgba(0,0,0,.09); pointer-events: none" aria-hidden="true"></div>
+<div class="napkinOnly" style="position: absolute; inset: 30px; border: 2px dotted rgba(0,0,0,.06); pointer-events: none" aria-hidden="true"></div>
+<div class="creaseV napkinOnly" style="position: absolute; top: 0; bottom: 0; left: calc(50% - 8px); width: 16px; pointer-events: none" aria-hidden="true"></div>
+<div class="creaseH napkinOnly" style="position: absolute; left: 0; right: 0; top: calc(clamp(640px, 100vh, 960px) - 8px); height: 16px; pointer-events: none" aria-hidden="true"></div>
 
-<header class="mk" style="position: relative; color: var(--ink); text-align: center; min-height: clamp(640px, 100vh, 960px); box-sizing: border-box; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: color .5s">
+<header class="mk hero" style="position: relative; color: var(--ink); text-align: center; min-height: clamp(640px, 100vh, 960px); box-sizing: border-box; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: color .5s">
 <p style="margin: 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">EAT HEARTILY AT</p>
 <p style="margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: .04em">THE STICKY TABLE</p>
 <p style="margin: 6px 0 0; font-size: clamp(14px, 1.4vw, 18px); font-weight: 700; letter-spacing: .34em">OF:</p>
 <div style="position: relative; width: clamp(170px, 17vw, 250px); aspect-ratio: 200 / 210; margin: 10px auto 0">
-<svg viewBox="0 0 200 210" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" role="img" aria-label="Logo: a capital A drawn as an arched doorway, with a table for its crossbar, a moon, a star and a drink">
+<svg viewBox="0 0 200 210" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" role="img" aria-label="Logo: a brush capital A with a café table for its crossbar, a moon, a star and a drink">
 <g class="stampme" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-<path d="M46 198 C 48 112, 72 62, 100 22 C 128 62, 152 112, 154 198" stroke-width="11"></path>
-<path d="M74 140 v40 M126 140 v40" stroke-width="5"></path>
+<path d="M46 198 L100 20" stroke-width="15"></path><path d="M100 20 L154 198" stroke-width="6"></path><path d="M34 198 h26 M142 198 h24" stroke-width="5"></path>
+<path d="M76 141 v36 M124 141 v36" stroke-width="5"></path>
 <path data-a="star" d="M156 32 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" stroke-width="3.2"></path>
-<path data-a="cup" d="M108 102 q8 20 16 0 z M116 112 v20 M110 132 h12" stroke-width="3.4"></path>
+<path transform="translate(32 0)" data-a="cup" d="M108 102 q8 20 16 0 z M116 112 v20 M110 132 h12" stroke-width="3.4"></path>
 </g>
-<rect class="stampme" x="38" y="132" width="124" height="9" rx="2" fill="currentColor"></rect>
-<g class="stampme" fill="currentColor"><path d="M80 141 q0 18 5 21 q5 -3 5 -21 z"></path><circle cx="85" cy="168" r="2.8"></circle><path d="M140 141 q0 9 3 11 q3 -2 3 -11 z"></path></g>
-<path class="stampme" data-a="moon" d="M104 60 C 88 62, 80 76, 84 90 C 88 102, 102 104, 112 98 C 100 98, 92 88, 94 78 C 95 70, 99 64, 104 60 Z" fill="currentColor" style="transition: d .4s"></path>
-<circle data-a="eye" cx="89" cy="80" r="2.4" fill="#fdfcf9"></circle>
+<rect class="stampme" x="34" y="132" width="136" height="9" rx="2" fill="currentColor"></rect>
+<g class="stampme" fill="currentColor"><path d="M80 141 q0 18 5 21 q5 -3 5 -21 z"></path><circle cx="85" cy="168" r="2.8"></circle><path d="M156 141 q0 9 3 11 q3 -2 3 -11 z"></path></g>
+<g transform="translate(0 24)"><path class="stampme" data-a="moon" d="M104 60 C 88 62, 80 76, 84 90 C 88 102, 102 104, 112 98 C 100 98, 92 88, 94 78 C 95 70, 99 64, 104 60 Z" fill="currentColor"></path>
+<circle data-a="eye" cx="89" cy="80" r="2.4" fill="#fdfcf9"></circle></g>
 </svg>
-<button type="button" class="hit" data-cyc="moon" aria-label="Change the moon (now: crescent)" style="left: 38%; top: 26%; width: 24%; height: 24%"></button>
+<button type="button" class="hit" data-cyc="moon" aria-label="Change the moon (now: crescent)" style="left: 39%; top: 38%; width: 22%; height: 22%"></button>
 <button type="button" class="hit" data-cyc="star" aria-label="Change the star (now: star)" style="left: 66%; top: 11%; width: 24%; height: 22%"></button>
-<button type="button" class="hit" data-cyc="cup" aria-label="Change the drink (now: glass of wine)" style="left: 49%; top: 44%; width: 20%; height: 20%"></button>
+<button type="button" class="hit" data-cyc="cup" aria-label="Change the drink (now: glass of wine)" style="left: 66%; top: 45%; width: 18%; height: 20%"></button>
 </div>
 <h1 style="position: relative; margin: -10px 0 0; padding: 0 .15em; font-family: 'Mr Dafoe', 'Brush Script MT', cursive; font-weight: 400; font-size: clamp(130px, 19vw, 290px); line-height: .9; transform: rotate(-5deg)">Adnaan<svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -2%; bottom: -.14em; width: 108%; height: .32em; overflow: visible"><path d="M6 26 C 70 92, 230 90, 396 12 C 236 104, 66 104, 6 26 Z" fill="currentColor"></path></svg></h1>
 <p style="margin: 64px 0 0; font-size: clamp(13px, 1.3vw, 16px); font-weight: 700; letter-spacing: .06em">PHYSICIAN · CO-DIRECTOR, ARMoR · PHILANTHROPIC ADVISOR</p>
-<p style="margin: 18px auto 0; max-width: 560px; font-family: Arial, Helvetica, sans-serif; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5">A physician, entrepreneur and academic, cooking up work on high-impact, neglected problems. Est. Bolton. Now serving London.</p>
+<p style="margin: 18px auto 0; max-width: 600px; font-family: Archivo, sans-serif; font-style: italic; font-weight: 600; font-stretch: 82%; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45">A physician, entrepreneur and academic, cooking up work on high-impact, neglected problems.<br>Est. Bolton - Now serving the world.</p>
 </header>
 
-<section class="menu" aria-label="Where our ingredients come from" style="position: relative; display: flex; justify-content: center; padding: 56px 20px 40px">
-<div style="width: min(720px, 100%); color: var(--ink); transform: rotate(-1deg); box-shadow: 0 10px 20px -10px rgba(0,0,0,.25); transition: color .5s">
-<div class="paper" style="padding: 26px 24px 22px; text-align: center">
-<div class="mk">
-<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .3em">MENU DEL DÍA</p>
-<p style="margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1">Where our ingredients come from</p>
-<p style="margin: 8px 0 16px; font-size: 13px; font-style: italic">Locally sourced from universities, biosecurity kitchens and further afield</p>
-</div>
-<button class="btn mk" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">UNFOLD THE MENU ▾</button>
-</div>
-<div id="menuPanel" hidden class="paper unfold" style="margin: 0 -3px 0 4px; padding: 26px 24px 28px; box-shadow: 0 -3px 5px -3px rgba(0,0,0,.18)">
-<div class="cols mk" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; font-size: 15px; line-height: 1.7">
-<div><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">THE SCHOOLS</p>
-<a href="https://www.cam.ac.uk" target="_blank" rel="noopener">Cambridge</a><br><a href="https://www.kcl.ac.uk" target="_blank" rel="noopener">King's College London</a><br><a href="https://www.qmul.ac.uk" target="_blank" rel="noopener">Queen Mary</a><br><a href="https://www.southampton.ac.uk" target="_blank" rel="noopener">Southampton</a><br><a href="https://www.lshtm.ac.uk" target="_blank" rel="noopener">LSHTM</a></div>
-<div style="border-left: 2px solid currentColor; border-right: 2px solid currentColor; padding: 0 10px"><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">BIOSECURITY &amp; IMPACT</p>
-<a href="https://luma.com/meridian" target="_blank" rel="noopener">Meridian</a><br><a href="https://forum.effectivealtruism.org/posts/igCRLtdrasXF4ndd7/cambridge-has-a-biosecurity-hub-and-here-s-what-six-months" target="_blank" rel="noopener">Cambridge Biosecurity Hub</a><br><a href="https://www.charityentrepreneurship.com" target="_blank" rel="noopener">Charity Entrepreneurship</a></div>
-<div><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">FURTHER AFIELD</p>
-Wilderness Medicine<br>Space Medicine<br><span style="font-size: 12px; font-style: italic">(seasonal, ask your waiter)</span></div>
-</div>
-</div>
 
-</div>
-</section>
 
 <section class="table" aria-label="Things on the table" style="position: relative; max-width: 1240px; margin: 30px auto 0; padding: 0 24px 40px; box-sizing: border-box">
 <svg class="ring" viewBox="0 0 260 260" style="position: absolute; left: 30%; top: 54%; width: 230px; height: 230px; pointer-events: none" aria-hidden="true"><g filter="url(#stain)"><circle cx="130" cy="130" r="100" fill="none" stroke="rgba(132,92,48,.16)" stroke-width="9"></circle><circle cx="130" cy="130" r="92" fill="none" stroke="rgba(132,92,48,.07)" stroke-width="3"></circle><path d="M40 170 q20 40 70 58" fill="none" stroke="rgba(132,92,48,.12)" stroke-width="12"></path></g></svg>
 <svg class="ring" viewBox="0 0 60 60" style="position: absolute; left: 47%; top: 43%; width: 46px; height: 46px; pointer-events: none" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#c9a63c" stroke="#8a6d1e" stroke-width="2"></circle><path d="M30 4 l3 5 l5 -3 l1 6 l6 -1 l-2 6 l6 2 l-4 4 l5 4 l-6 2 l3 5 l-6 0 l0 6 l-5 -3 l-3 5 l-3 -5 l-5 3 l0 -6 l-6 0 l3 -5 l-6 -2 l5 -4 l-4 -4 l6 -2 l-2 -6 l6 1 l1 -6 l5 3 z" fill="none" stroke="#8a6d1e" stroke-width="1.2"></path><text x="30" y="34" text-anchor="middle" style="font: 900 10px Archivo, sans-serif" fill="#5b4510">ADNAAN</text></svg>
 <svg class="ring" viewBox="0 0 80 30" style="position: absolute; left: 23%; top: 31%; width: 70px; height: 26px; pointer-events: none; transform: rotate(18deg)" aria-hidden="true"><ellipse cx="18" cy="15" rx="9" ry="6" fill="#6b4a3a"></ellipse><ellipse cx="44" cy="12" rx="8" ry="5.5" fill="#5c3f31"></ellipse><ellipse cx="66" cy="18" rx="7" ry="5" fill="#6b4a3a"></ellipse></svg>
 <svg class="ring" viewBox="0 0 120 14" style="position: absolute; left: 70%; top: 66%; width: 130px; height: 14px; pointer-events: none; transform: rotate(-24deg)" aria-hidden="true"><path d="M2 7 L118 7" stroke="#d8b98a" stroke-width="3.4" stroke-linecap="round"></path><path d="M2 7 l8 -2 M2 7 l8 2" stroke="#d8b98a" stroke-width="2"></path></svg>
-<div class="ring" aria-hidden="true" style="position: absolute; left: 4%; top: 72%; width: 96px; height: 46px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); transform: rotate(-12deg); display: flex; align-items: center; justify-content: center; font: 900 12px Archivo, sans-serif; letter-spacing: .14em; color: #b8352f; border-left: 6px dashed #b8352f">AZÚCAR</div>
 <svg class="ring" viewBox="0 0 100 60" style="position: absolute; left: 60%; top: 27%; width: 90px; height: 54px; pointer-events: none" aria-hidden="true"><g fill="#c9a27a" opacity=".7"><circle cx="10" cy="40" r="2"></circle><circle cx="20" cy="46" r="1.4"></circle><circle cx="34" cy="38" r="2.4"></circle><circle cx="48" cy="50" r="1.6"></circle><circle cx="60" cy="42" r="1.2"></circle><circle cx="74" cy="48" r="2"></circle><circle cx="86" cy="36" r="1.4"></circle><circle cx="28" cy="22" r="1.2"></circle><circle cx="66" cy="24" r="1.8"></circle></g></svg>
 
 <div class="course">
-<p class="courseTitle">MAINS · THE WORK</p>
+<p class="courseTitle">THE WORK:</p>
 <div class="courseRow" style="--w: 250px">
 <a class="card" href="https://armoramr.org" target="_blank" rel="noopener" aria-label="ARMoR: the antimicrobial resistance nonprofit I co-direct" style="--r: -4deg; --x: -4px; color: #0a2463">
 <div class="top mk" style="background-color: #f5f7fa; background-image: radial-gradient(rgba(10,36,99,.12) .9px, transparent 1.3px); background-size: 5px 5px">
@@ -159,17 +154,23 @@ Wilderness Medicine<br>Space Medicine<br><span style="font-size: 12px; font-styl
 <p style="margin: 6px 0; text-align: center">- - - - - - - - - - - - - -</p>
 <div class="row" style="font-weight: 700"><span>TOTAL</span><span>6 ITEMS</span></div>
 <p class="faint" style="margin: 8px 0 0; text-align: center">SERVICE NOT INCLUDED<br>THANK YOU, COME AGAIN</p>
-<p aria-hidden="true" style="position: absolute; right: 12px; bottom: 4px; margin: 0; font-family: Caveat, cursive; font-size: 24px; color: #1d3fa8; transform: rotate(-12deg)">all paid up!</p>
+<div aria-hidden="true" style="position: absolute; right: 12px; top: 74px; padding: 3px 10px; border: 3px double #b8352f; color: #b8352f; font: 900 22px Archivo, sans-serif; font-stretch: 75%; letter-spacing: .12em; transform: rotate(-14deg); opacity: .78; line-height: 1">PAID<span style="display: block; font-size: 8px; letter-spacing: .1em; text-align: center">18 DIC 2026</span></div>
 </div>
 <div class="teeth g"></div>
 </div>
-<div class="card" style="--r: 2deg; --x: 4px; color: #3a2a1a">
-<div style="background-color: #f1deb0; background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.35), transparent 60%), radial-gradient(circle at 90% 95%, rgba(120,80,30,.15), transparent 40%); padding: 14px 14px 16px; font-family: Archivo, sans-serif; box-shadow: inset 0 0 0 1px rgba(90,60,20,.15)">
-<p class="mk" style="margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .14em; color: #a3322a">THE READING ROOM</p>
-<p class="mk" style="margin: 2px 0 8px; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700">Library card</p>
-<p style="margin: 0 0 6px; font: 400 11px Courier Prime, monospace">BORROWER: DR A. GHANCHI</p>
-<div style="border-top: 2px solid #a3322a; border-bottom: 2px solid #a3322a"><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); font-size: 9px; font-weight: 900; letter-spacing: .08em; color: #a3322a; border-bottom: 1px solid #a3322a"><span style="padding: 3px 4px; border-right: 1px solid #a3322a">DATE</span><span style="padding: 3px 6px">TITLE</span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2026</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://doi.org/10.1016/j.puhip.2026.100769" target="_blank" rel="noopener">Case-finding evidence brief</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2026</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://doi.org/10.1016/j.puhip.2026.100756" target="_blank" rel="noopener">Paying for prevention brief</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2025</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://forum.effectivealtruism.org/posts/srjXGXhsecmZvpEdq/two-years-of-doing-advocacy-on-antimicrobial-resistance" target="_blank" rel="noopener">Two years of AMR advocacy</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2021</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://doi.org/10.1136/bmjoq-2021-001640" target="_blank" rel="noopener">Escalation plans, old age psychiatry</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2021</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://doi.org/10.1192/bjo.2021.208" target="_blank" rel="noopener">Escalation plans, community psychiatry</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">2019</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25"><a href="https://doi.org/10.1093/cdn/nzz005" target="_blank" rel="noopener">Iron &amp; diarrhoea in children, review</a></span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">ON LOAN</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25">Drug-resistant infections in cancer</span></div><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); border-bottom: 1px solid #d98c7a"><span style="border-right: 1px solid #d98c7a; padding: 3px 4px; font: 700 10px Courier Prime, monospace; color: #5b3a8c; transform: rotate(-4deg)">13-15</span><span style="padding: 3px 6px; font-size: 10.5px; line-height: 1.25">Early essays</span></div></div>
-<a href="https://orcid.org/0000-0003-2376-7063" target="_blank" rel="noopener" style="display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800; color: #a3322a">FULL CATALOGUE: ORCID ↗</a>
+<div class="card" style="--r: 2deg; --x: 4px; color: #2b241c">
+<div style="position: relative">
+<div aria-hidden="true" style="position: absolute; left: 6px; right: -6px; bottom: -34px; height: 120px; background-color: #c9a86b; background-image: linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%), repeating-linear-gradient(90deg, rgba(80,50,10,.05) 0 1px, transparent 1px 4px); border-radius: 0 0 4px 4px; box-shadow: 0 8px 14px -8px rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box"><span style="font: 700 8px Archivo, sans-serif; letter-spacing: .16em; color: #5b3d12">PLEASE KEEP CARD IN POCKET</span></div>
+<div class="libcard">
+<div style="display: flex; justify-content: space-between; align-items: baseline; font: 400 10px 'Courier Prime', monospace"><span>WA 105</span><span>GHA</span></div>
+<p style="margin: 2px 0 0; font: 700 12px 'Courier Prime', monospace">GHANCHI, Adnaan.</p>
+<p style="margin: 0 0 8px; font: 400 11px 'Courier Prime', monospace">Collected works. The Reading Room.</p>
+<div style="border-top: 2px solid #b53a2e; border-bottom: 2px solid #b53a2e">
+<div class="lrow" style="border-bottom: 1px solid #b53a2e"><span class="ldate" style="font: 900 8.5px Archivo, sans-serif; letter-spacing: .1em; color: #b53a2e; transform: none">DATE DUE</span><span class="ltitle" style="font: 900 8.5px Archivo, sans-serif; letter-spacing: .1em; color: #b53a2e">TITLE</span></div>
+<div class="lrow"><span class="ldate" style="transform: rotate(-3deg)">MAR 2026</span><span class="ltitle"><a href="https://doi.org/10.1016/j.puhip.2026.100769" target="_blank" rel="noopener">Case-finding evidence brief</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(2deg)">FEB 2026</span><span class="ltitle"><a href="https://doi.org/10.1016/j.puhip.2026.100756" target="_blank" rel="noopener">Paying for prevention brief</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(-1deg)">2025</span><span class="ltitle"><a href="https://forum.effectivealtruism.org/posts/srjXGXhsecmZvpEdq/two-years-of-doing-advocacy-on-antimicrobial-resistance" target="_blank" rel="noopener">Two years of AMR advocacy</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(3deg)">2021</span><span class="ltitle"><a href="https://doi.org/10.1136/bmjoq-2021-001640" target="_blank" rel="noopener">Escalation plans, old age psychiatry</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(-2deg)">2021</span><span class="ltitle"><a href="https://doi.org/10.1192/bjo.2021.208" target="_blank" rel="noopener">Escalation plans, community psychiatry</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(1deg)">2019</span><span class="ltitle"><a href="https://doi.org/10.1093/cdn/nzz005" target="_blank" rel="noopener">Iron &amp; diarrhoea in children: review</a></span></div><div class="lrow"><span class="ldate" style="transform: rotate(-4deg)">ON LOAN</span><span class="ltitle">Drug-resistant infections in cancer</span></div><div class="lrow"><span class="ldate" style="transform: rotate(2deg)">2013-15</span><span class="ltitle">Early essays</span></div>
+</div>
+<a href="https://orcid.org/0000-0003-2376-7063" target="_blank" rel="noopener" style="display: inline-block; margin-top: 8px; font: 700 10.5px 'Courier Prime', monospace; color: #b53a2e">FULL CATALOGUE: ORCID ↗</a>
+</div>
 </div>
 </div>
 <a class="card" href="https://www.linkedin.com/in/dradnaan" target="_blank" rel="noopener" aria-label="Doctoring résumé, on LinkedIn" style="--r: -3deg; --x: -8px; color: #1a2b5e">
@@ -179,16 +180,19 @@ Wilderness Medicine<br>Space Medicine<br><span style="font-size: 12px; font-styl
 <div><p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px">Dr Adnaan Ghanchi</p><p style="margin: 2px 0 0; font-size: 9.5px; font-weight: 700; letter-spacing: .08em">PHYSICIAN</p></div>
 <p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 34px; line-height: .8; font-weight: 700">℞</p>
 </div>
-<div style="font-family: Caveat, cursive; font-size: 18px; line-height: 1.3; color: #1d3fa8; padding-top: 8px; background: repeating-linear-gradient(180deg, transparent 0, transparent 22.4px, rgba(26,43,94,.12) 22.4px, rgba(26,43,94,.12) 23.4px)">
+<div style="text-align: left; font-family: 'Courier Prime', monospace; font-size: 11.5px; line-height: 20px; color: #1f1f1f; padding-top: 6px; background: repeating-linear-gradient(180deg, transparent 0, transparent 19px, rgba(26,43,94,.14) 19px, rgba(26,43,94,.14) 20px)">
 ICU work during the pandemic<br>GP training<br>Cardiology / gerontology clinical work<br>Clinical trials and data collection<br>Product / vaccine rollout<br>Certified nutritionist<br>Academic at the MRC Lifecourse unit, working on the Barker hypothesis
 </div>
-<p style="margin: 10px 0 0; font-family: Caveat, cursive; font-size: 21px; color: #1d3fa8; transform: rotate(-4deg)">Full notes on LinkedIn ↗</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px">
+<p style="margin: 0; font: 800 10px Archivo, sans-serif; letter-spacing: .1em">REPEATS: SEE LINKEDIN ↗</p>
+<div aria-hidden="true" style="padding: 4px 7px; border: 2px solid #1d3fa8; color: #1d3fa8; font: 800 8.5px/1.3 Archivo, sans-serif; letter-spacing: .06em; text-align: center; transform: rotate(-6deg); opacity: .8">DR A. GHANCHI<br>PHYSICIAN · LONDON</div>
+</div>
 </div>
 </a>
 </div>
 </div>
 <div class="course">
-<p class="courseTitle">SIDES · THE APPS</p>
+<p class="courseTitle scrib">App-etizers<svg aria-hidden="true" viewBox="0 0 200 16" style="display: block; width: 180px; height: 14px; margin: -2px auto 0"><path d="M4 10 C 50 2, 90 14, 130 6 S 180 4, 196 9" fill="none" stroke="#1d3fa8" stroke-width="2.4" stroke-linecap="round"></path></svg></p>
 <div class="courseRow" style="--w: 212px">
 <a class="card" href="https://adders.party/rings/" aria-label="Rings app: a time tracker in 3-minute rings" style="--r: -7deg; --x: -6px; color: #2a4fb0">
 <div class="top paper mk">
@@ -241,49 +245,119 @@ ICU work during the pandemic<br>GP training<br>Cardiology / gerontology clinical
 </div>
 </div>
 <div class="course">
-<p class="courseTitle">AFTERS · SAY HELLO</p>
+<p class="courseTitle">AFTERS:</p>
 <div class="courseRow" style="--w: 250px">
 <a class="card" href="mailto:adnaan.ghanchi@armoramr.org?subject=Dance%20and%20silliness" aria-label="Email me about dance and silliness" style="--r: 4deg; --x: -4px; color: #c2366e">
 <div class="top paper mk">
 <span class="lead"><span>Email: invite me to dance &amp; silliness →</span></span>
-<p style="margin: 0; font-family: Lobster, cursive; font-size: 30px; line-height: 1">The Dance Hall</p>
+<svg viewBox="0 0 200 150" style="display: block; width: calc(100% + 24px); height: auto; margin: -12px -12px 10px" role="img" aria-label="Two dancers twirling under a mirror ball and sunburst">
+<rect width="200" height="150" fill="#2b1636"></rect>
+<g fill="#c2366e"><path d="M100 40 L0 0 H40 Z"></path><path d="M100 40 L80 0 H120 Z"></path><path d="M100 40 L160 0 H200 Z"></path><path d="M100 40 L0 60 V100 Z"></path><path d="M100 40 L200 60 V100 Z"></path></g>
+<g fill="#f08a24"><path d="M100 40 L40 0 H80 Z"></path><path d="M100 40 L120 0 H160 Z"></path><path d="M100 40 L0 20 V50 Z"></path><path d="M100 40 L200 20 V50 Z"></path></g>
+<line x1="100" y1="0" x2="100" y2="24" stroke="#fdf1d8" stroke-width="1.5"></line>
+<circle cx="100" cy="40" r="16" fill="#e9e4f2"></circle>
+<g stroke="#8a7fa6" stroke-width="1" fill="none"><path d="M84 40 h32 M86 32 h28 M86 48 h28 M100 24 v32 M92 26 q-6 14 0 28 M108 26 q6 14 0 28"></path></g>
+<g fill="#fff"><path d="M120 22 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"></path><path d="M70 50 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 z"></path></g>
+<rect y="124" width="200" height="26" fill="#fdf1d8"></rect>
+<g fill="#2b1636"><rect x="0" y="124" width="20" height="13"></rect><rect x="40" y="124" width="20" height="13"></rect><rect x="80" y="124" width="20" height="13"></rect><rect x="120" y="124" width="20" height="13"></rect><rect x="160" y="124" width="20" height="13"></rect><rect x="20" y="137" width="20" height="13"></rect><rect x="60" y="137" width="20" height="13"></rect><rect x="100" y="137" width="20" height="13"></rect><rect x="140" y="137" width="20" height="13"></rect><rect x="180" y="137" width="20" height="13"></rect></g>
+<g fill="#fdf1d8"><circle cx="70" cy="70" r="7"></circle><path d="M66 78 C 60 92, 58 102, 62 112 L 70 124 L 74 122 L 70 108 C 72 100, 74 92, 74 80 Z"></path><path d="M66 82 L 44 70 L 42 74 L 64 88 Z"></path><path d="M72 82 L 92 92 L 90 96 L 70 88 Z"></path><path d="M64 110 L 48 120 L 50 124 L 68 114 Z"></path></g>
+<g fill="#f08a24"><circle cx="134" cy="72" r="7"></circle><path d="M130 80 L 138 80 L 156 122 L 112 122 Z"></path><path d="M131 84 L 116 66 L 112 69 L 128 88 Z"></path><path d="M137 84 L 156 74 L 158 78 L 140 88 Z"></path></g>
+<path d="M112 122 q11 -8 22 0 q11 -8 22 0" fill="none" stroke="#c2366e" stroke-width="2"></path>
+</svg>
+<p style="margin: 0; font-family: Lobster, cursive; font-size: 32px; line-height: 1">The Dance Hall</p>
 <p style="margin: 6px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .16em">TONIGHT'S ENTERTAINMENT</p>
 <p style="margin: 0; font-size: 12px; font-weight: 600; line-height: 1.5">Contact improvisation<br>Ecstatic dance · Karate<br>Poetry · A plane<br>A really excellent party</p>
 </div>
 <div class="flap paper mk"><p style="margin: 0; font-size: 11px; font-style: italic">Formerly known as me.exe</p></div>
 </a>
-<div class="card" style="--r: 3deg; --x: 0px; color: #2a4fb0">
-<div class="top paper">
-<div style="display: flex; align-items: center; justify-content: center; gap: 4px"><svg class="mk" viewBox="0 0 60 60" style="width: 44px; height: 44px" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="30" cy="30" r="12"></circle><path d="M30 10 v-6 M30 56 v-6 M10 30 h-6 M56 30 h-6 M16 16 l-4 -4 M44 16 l4 -4 M16 44 l-4 4 M44 44 l4 4"></path><path d="M25 32 q5 5 10 0"></path></g><circle cx="26" cy="27" r="1.6" fill="currentColor"></circle><circle cx="34" cy="27" r="1.6" fill="currentColor"></circle></svg><p style="margin: 0; font-family: 'Mr Dafoe', cursive; font-size: 46px; line-height: 1">Connect</p></div>
-<p style="margin: 4px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .1em">LINKS &amp; PROFILES</p>
+<div class="card" style="--r: 3deg; --x: 0px; --w: 330px; color: #1f3d8f; align-self: center">
+<div style="position: relative; aspect-ratio: 3.5 / 2; box-sizing: border-box; padding: 18px 20px; background-color: #faf7ef; background-image: radial-gradient(rgba(0,0,0,.05) .7px, transparent 1px); background-size: 4px 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); display: flex; flex-direction: column; justify-content: space-between; text-align: left">
+<div style="display: flex; justify-content: space-between; align-items: flex-start">
+<div><p style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; line-height: 1.1">Dr Adnaan Ghanchi</p><p style="margin: 3px 0 0; font: 700 9.5px Archivo, sans-serif; letter-spacing: .14em">PHYSICIAN · CO-DIRECTOR, ARMoR</p></div>
+<svg class="mk" viewBox="0 0 60 60" style="width: 38px; height: 38px; flex: none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="30" r="12"></circle><path d="M30 10 v-6 M30 56 v-6 M10 30 h-6 M56 30 h-6 M16 16 l-4 -4 M44 16 l4 -4 M16 44 l-4 4 M44 44 l4 4"></path><path d="M25 32 q5 5 10 0"></path></g><circle cx="26" cy="27" r="1.6" fill="currentColor"></circle><circle cx="34" cy="27" r="1.6" fill="currentColor"></circle></svg>
 </div>
-<div class="flap paper" style="font-size: 12px; font-weight: 800; line-height: 1.9">
+<div style="font: 700 10.5px/1.75 Archivo, sans-serif; font-stretch: 85%; letter-spacing: .04em">
 <a href="https://www.linkedin.com/in/dradnaan" target="_blank" rel="noopener">LINKEDIN · /in/dradnaan ↗</a><br>
 <a href="https://orcid.org/0000-0003-2376-7063" target="_blank" rel="noopener">ORCID · 0000-0003-2376-7063 ↗</a><br>
 <a href="mailto:adnaan.ghanchi@armoramr.org">EMAIL · say hello ↗</a>
 </div>
+<p style="position: absolute; right: 18px; bottom: 14px; margin: 0; font: 900 9px Archivo, sans-serif; letter-spacing: .3em; opacity: .6">CONNECT</p>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<section aria-label="Write me a note" style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 40px 20px 30px">
-<div class="note" style="width: min(440px, 100%); color: #1f2a44; transform: rotate(-1.5deg); box-shadow: 0 12px 22px -10px rgba(0,0,0,.25)">
-<div class="paper" style="padding: 22px 22px 18px">
-<p class="mk" style="margin: 0; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .2em">BAR - POST OFFICE</p>
-<label for="napkin-note" class="mk" style="display: block; margin: 4px 0 12px; text-align: center; font-family: Caveat, cursive; font-size: 52px; line-height: 1; font-weight: 600">Write me a note</label>
-<textarea id="napkin-note" rows="5" placeholder="Hola chica..."></textarea>
-<div style="display: flex; justify-content: flex-end; margin-top: 12px">
-<a class="btn mk" id="send" href="mailto:adnaan.ghanchi@armoramr.org" target="_blank" rel="noopener" style="transform: rotate(-3deg)"><svg viewBox="0 0 24 18" width="22" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M1.5 1.5 l10.5 8 l10.5 -8" fill="none" stroke="currentColor" stroke-width="2"></path></svg>SEND</a>
+<section class="menu" aria-label="Where our ingredients come from" style="position: relative; display: flex; justify-content: center; padding: 30px 20px 10px">
+<div style="width: min(720px, 100%); color: var(--ink); transform: rotate(-1deg); box-shadow: 0 10px 20px -10px rgba(0,0,0,.25); transition: color .5s">
+<div class="paper" style="padding: 26px 24px 22px; text-align: center">
+<div class="mk">
+<p style="margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .3em">MENU DEL DÍA</p>
+<p style="margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1">Where our ingredients come from</p>
+<p style="margin: 8px 0 16px; font-size: 13px; font-style: italic">Locally sourced from universities, biosecurity kitchens and further afield</p>
+</div>
+<button class="btn mk" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuPanel">UNFOLD THE MENU ▾</button>
+</div>
+<div id="menuPanel" hidden class="paper unfold" style="margin: 0 -3px 0 4px; padding: 26px 24px 28px; box-shadow: 0 -3px 5px -3px rgba(0,0,0,.18)">
+<div class="cols mk" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; font-size: 15px; line-height: 1.7">
+<div><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">THE SCHOOLS</p>
+<a href="https://www.cam.ac.uk" target="_blank" rel="noopener">Cambridge</a><br><a href="https://www.kcl.ac.uk" target="_blank" rel="noopener">King's College London</a><br><a href="https://www.qmul.ac.uk" target="_blank" rel="noopener">Queen Mary</a><br><a href="https://www.southampton.ac.uk" target="_blank" rel="noopener">Southampton</a><br><a href="https://www.lshtm.ac.uk" target="_blank" rel="noopener">LSHTM</a></div>
+<div style="border-left: 2px solid currentColor; border-right: 2px solid currentColor; padding: 0 10px"><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">BIOSECURITY &amp; IMPACT</p>
+<a href="https://luma.com/meridian" target="_blank" rel="noopener">Meridian</a><br><a href="https://forum.effectivealtruism.org/posts/igCRLtdrasXF4ndd7/cambridge-has-a-biosecurity-hub-and-here-s-what-six-months" target="_blank" rel="noopener">Cambridge Biosecurity Hub</a><br><a href="https://www.charityentrepreneurship.com" target="_blank" rel="noopener">Charity Entrepreneurship</a></div>
+<div><p style="margin: 0 0 8px; font-weight: 900; font-size: 13px; letter-spacing: .1em; text-decoration: underline; text-underline-offset: 4px">FURTHER AFIELD</p>
+Wilderness Medicine<br>Space Medicine<br><span style="font-size: 12px; font-style: italic">(seasonal, ask your waiter)</span></div>
 </div>
 </div>
-<div class="paper" style="margin: 0 -3px 0 4px; padding: 12px 12px 14px; text-align: center; box-shadow: 0 -3px 5px -3px rgba(0,0,0,.18)"><p class="mk" style="margin: 0; font-size: 11.5px; line-height: 1.45">Opens your email with the note ready to send.<br>Or post direct: <b>adnaan.ghanchi@armoramr.org</b></p></div>
+
 </div>
-<p class="mk" style="margin: 54px 0 0; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: .2em; transition: color .5s">THANK YOU FOR VISITING</p>
+</section>
+<section class="thanks" aria-label="Thank you for visiting" style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 70px 20px 150px">
+<div style="position: relative; width: min(560px, 86%); margin: 40px 0 30px">
+
+<div class="paper" style="position: relative; padding: 44px 30px 40px; text-align: center; transform: rotate(-1deg); box-shadow: 0 12px 22px -10px rgba(0,0,0,.25)">
+<p class="mk" style="margin: 0; color: var(--ink); font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-size: clamp(40px, 5.6vw, 68px); line-height: .98; letter-spacing: .03em">THANK YOU<br>FOR VISITING</p>
+<p style="margin: 12px 0 0; font-family: Caveat, cursive; font-size: 28px; color: #1d3fa8; transform: rotate(-2deg)">the bill's on me</p>
+</div>
+<svg aria-hidden="true" viewBox="0 0 900 560" style="position: absolute; left: -20%; top: -36%; width: 140%; height: 172%; overflow: visible; pointer-events: none"><g fill="none" stroke="#1d3fa8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+<path d="M70 120 c-26 -50 50 -78 64 -26 c12 50 -62 62 -50 12 c10 -38 66 -30 56 8"></path>
+<path d="M80 430 c40 -40 92 24 52 52 c-40 26 -78 -38 -26 -66 c52 -26 118 12 92 52"></path>
+<path d="M800 70 l10 24 l26 3 l-20 17 l6 25 l-22 -13 l-23 13 l6 -25 l-20 -17 l26 -3 z"></path>
+<path d="M830 420 c-18 -24 -52 -6 -36 20 l36 38 l36 -38 c16 -26 -18 -44 -36 -20 z"></path>
+<path d="M20 270 q26 -26 52 0 t52 0 t52 0"></path>
+<path d="M210 40 l18 6 M222 24 l6 18 M238 40 l-18 6"></path>
+<path d="M660 40 c12 -14 40 -14 40 12 c0 24 -34 22 -32 2 c2 -14 22 -12 22 0"></path>
+<path d="M440 26 c-8 -14 8 -22 14 -10 c6 -12 22 -4 14 10 l-14 16 z"></path>
+<path d="M860 260 c14 0 20 14 8 22 c-12 8 -22 -4 -14 -12"></path>
+<path d="M120 200 q-30 10 -50 -10 M104 212 l-34 -24"></path>
+<path d="M300 520 c30 14 60 14 90 0 c30 -14 60 -14 90 0"></path>
+<path d="M560 500 l12 -30 l12 30 l-30 -18 h36 z"></path>
+<path d="M760 180 q40 -30 70 10 q-30 40 -70 -10"></path>
+<path d="M770 190 q30 6 50 0"></path>
+<path d="M150 330 c-20 -8 -20 -34 2 -36 c20 -2 22 26 4 28 c-14 2 -14 -16 -2 -16"></path>
+</g>
+<g fill="#c2366e" opacity=".85"><circle cx="190" cy="150" r="4"></circle><circle cx="720" cy="300" r="4"></circle><circle cx="360" cy="18" r="3"></circle><circle cx="610" cy="530" r="3.5"></circle><circle cx="40" cy="350" r="3"></circle></g>
+<g fill="none" stroke="#c2366e" stroke-width="2.2" stroke-linecap="round"><path d="M520 30 c-10 -16 -32 -4 -22 12 l22 24 l22 -24 c10 -16 -12 -28 -22 -12 z"></path><path d="M40 40 l14 10 M54 30 l-4 20"></path></g>
+<g fill="none" stroke="#2f9e74" stroke-width="2.2" stroke-linecap="round"><path d="M700 470 c10 -30 40 -30 40 -10 c0 16 -24 18 -26 4"></path><path d="M690 520 c30 -6 50 -26 56 -54 M738 470 l8 -6 l2 10"></path></g>
+<text x="760" y="380" transform="rotate(12 760 380)" style="font: 600 36px Caveat, cursive" fill="#1d3fa8">xx</text>
+<text x="10" y="510" transform="rotate(-8 10 510)" style="font: 600 30px Caveat, cursive" fill="#c2366e">come back soon!</text>
+<text x="600" y="25" transform="rotate(6 600 25)" style="font: 600 26px Caveat, cursive" fill="#1d3fa8">cheers!</text>
+<text x="680" y="545" transform="rotate(-6 680 545)" style="font: 600 24px Caveat, cursive" fill="#2f9e74">try the mint →</text>
+</svg>
+</div>
+<div style="display: flex; gap: 40px; align-items: flex-end; justify-content: center; margin-top: 44px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<button type="button" class="treat" id="sugarBtn" aria-label="A sugar packet" style="width: 112px; height: 54px; background: #fff; border-left: 7px dashed #b8352f; border-right: 7px dashed #b8352f; transform: rotate(-8deg); font: 900 14px Archivo, sans-serif; letter-spacing: .14em; color: #b8352f">AZÚCAR<span style="display: block; font-size: 8px; font-weight: 700; letter-spacing: .2em">SUGAR · 6G</span></button>
+<p class="msg" aria-live="polite" style="margin: 12px 0 0; min-height: 34px; font-family: Caveat, cursive; font-size: 26px; color: #c2366e; transform: rotate(-3deg)" id="sugarMsg"></p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center">
+<button type="button" class="treat" id="mintBtn" aria-label="A mint. Plays a short tune." style="width: 120px; height: 58px; background: transparent; box-shadow: none; transform: rotate(6deg)"><svg viewBox="0 0 120 58" width="120" height="58" aria-hidden="true"><path d="M18 29 L2 14 L6 29 L2 44 Z M102 29 L118 14 L114 29 L118 44 Z" fill="#eaf6f1" stroke="#7fbfa6" stroke-width="1.5"></path><circle cx="60" cy="29" r="26" fill="#fff" stroke="#7fbfa6" stroke-width="1.5"></circle><g fill="#2f9e74"><path d="M60 29 L60 3 A26 26 0 0 1 78 10 Z"></path><path d="M60 29 L86 29 A26 26 0 0 1 79 47 Z"></path><path d="M60 29 L60 55 A26 26 0 0 1 42 48 Z"></path><path d="M60 29 L34 29 A26 26 0 0 1 41 11 Z"></path></g><circle cx="60" cy="29" r="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"></circle></svg></button>
+<p class="msg" aria-live="polite" style="margin: 12px 0 0; min-height: 34px; font-family: Caveat, cursive; font-size: 26px; color: #2f9e74; transform: rotate(2deg)" id="mintMsg"></p>
+</div>
+</div>
 </section>
 
 <canvas id="scribble" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; z-index: 6; pointer-events: none"></canvas>
-<div role="toolbar" aria-label="Scribble" class="paper" style="position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 30px; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 12px 26px -10px rgba(0,0,0,.35)">
+<div role="toolbar" aria-label="Table tools" class="paper" style="position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 2px; padding: 4px 6px; border-radius: 30px; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 12px 26px -10px rgba(0,0,0,.35)">
 <span id="drawTools" hidden style="display: contents">
 <button class="tool" type="button" data-draw style="background: var(--ink); color: #fdfcf9">DONE</button>
 <button class="tool" type="button" id="wipeBtn">WIPE</button>
@@ -291,6 +365,8 @@ ICU work during the pandemic<br>GP training<br>Cardiology / gerontology clinical
 <span id="idleTools" style="display: contents">
 <button class="tool" type="button" data-draw>SCRIBBLE</button>
 </span>
+<span style="width: 1px; height: 26px; background: rgba(0,0,0,.15); margin: 0 4px" aria-hidden="true"></span>
+<button class="tool" type="button" id="bgBtn" aria-label="Change the table surface (now napkin)">TABLE: NAPKIN</button>
 </div>
 </div>
 <script>
@@ -343,9 +419,33 @@ document.querySelectorAll('[data-cyc]').forEach((b) => b.addEventListener('click
   if (k === 'moon') b.closest('div').querySelectorAll('[data-a="eye"]').forEach((e) => { e.setAttribute('cx', L[i][2]); e.setAttribute('cy', L[i][3]); });
   b.setAttribute('aria-label', 'Change the ' + AWORD[k] + ' (now: ' + L[i][0] + ')');
 }));
+const BGS = ['napkin', 'marble', 'wood']; let bgi = 0;
+$('bgBtn').addEventListener('click', () => {
+  bgi = (bgi + 1) % BGS.length; const b = BGS[bgi];
+  $('root').className = 'napkin bg-' + b;
+  document.querySelectorAll('[data-layer]').forEach((l) => { l.style.opacity = l.dataset.layer === b ? 1 : 0; });
+  $('bgBtn').textContent = 'TABLE: ' + b.toUpperCase(); $('bgBtn').setAttribute('aria-label', 'Change the table surface (now ' + b + ')');
+});
+$('sugarBtn').addEventListener('click', () => { const m = $('sugarMsg'); m.textContent = m.textContent ? '' : "you're already sweet enough"; });
+let ac = null, mt = null;
+$('mintBtn').addEventListener('click', () => {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      ac = ac || new AC(); const t0 = ac.currentTime + 0.05;
+      [[1319, 0, .12], [1568, .12, .12], [1319, .24, .12], [2093, .36, .22], [1976, .62, .12], [1568, .74, .12], [1760, .86, .12], [2093, .98, .5]].forEach(([f, st, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + st); g.gain.exponentialRampToValueAtTime(0.18, t0 + st + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + st + d);
+        o.connect(g).connect(ac.destination); o.start(t0 + st); o.stop(t0 + st + d + 0.05);
+      });
+    }
+    if (window.speechSynthesis) setTimeout(() => { const u = new SpeechSynthesisUtterance('Minty fresh!'); u.pitch = 1.7; u.rate = 1.05; speechSynthesis.speak(u); }, 1500);
+  } catch (e) {}
+  $('mintMsg').textContent = '♪ minty fresh ♪'; clearTimeout(mt); mt = setTimeout(() => { $('mintMsg').textContent = ''; }, 3500);
+});
 const note = $('napkin-note'), send = $('send');
-const syncMail = () => { send.href = 'mailto:' + email + '?subject=' + encodeURIComponent('A note from your napkin') + '&body=' + encodeURIComponent(note.value); };
-note.addEventListener('input', syncMail); syncMail();
+const syncMail = () => { if (!send) return; { send.href = 'mailto:' + email + '?subject=' + encodeURIComponent('A note from your napkin') + '&body=' + encodeURIComponent(note.value); }; };
+if (note) { note.addEventListener('input', syncMail); syncMail(); }
 
 </script>
 </body>
