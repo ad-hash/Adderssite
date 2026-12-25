@@ -85,11 +85,11 @@ button:focus-visible{outline-offset:-5px}
 </g><use href="#glyph5" class="glint" mask="url(#beam)"/></g></svg></span></button></main>
 <nav class="switcher" aria-label="Wordmark entrance concepts">
  <button type="button" data-mode="original" aria-pressed="false">0 · Original</button>
- <button type="button" data-mode="rack" aria-pressed="true">1 · Rack-Focus</button>
+ <button type="button" data-mode="rack" aria-pressed="false">1 · Rack-Focus</button>
  <button type="button" data-mode="emerge" aria-pressed="false">2 · Emerge</button>
  <button type="button" data-mode="sweep" aria-pressed="false">3 · Sweep</button>
  <button type="button" data-mode="iris" aria-pressed="false">4 · Fine Focus</button>
- <button type="button" data-mode="pop" aria-pressed="false">5 · Cellular Pop</button>
+ <button type="button" data-mode="pop" aria-pressed="true">5 · Cellular Pop</button>
  <button type="button" data-mode="type" aria-pressed="false">6 · Step Reveal</button>
  <button type="button" data-mode="coarse" aria-pressed="false">7 · Coarse→Fine</button>
  <button type="button" data-mode="through" aria-pressed="false">8 · Through-Plane</button>
@@ -319,8 +319,10 @@ for(const [offset,a] of stops){
 }
 let geometry;
 function reflect(t){
+ const delay=4.2;
+ if(t<delay){light.removeAttribute('gradientTransform');return}
  const {width,mark,tx,ty,ww,wx,wy,stacked}=geometry;
- const phase=(t+.32)%16.0;
+ const phase=(t-delay)%16.0;
  const x=width*mix(-.87,.87,clamp(phase/1.85));
  const slope=stacked?.83:.37;
  const half=width*.19;
@@ -393,7 +395,7 @@ const modes={
  through:{label:'Through-Plane'},
  chroma:{label:'Chromatic'},
 };
-let mode='rack';
+let mode='pop';
 
 // Approximate SVG centre X of each ARMoR letter (for Cellular Pop origin)
 const letterCx=[1394,1807,2225,2634,3011,2225];
