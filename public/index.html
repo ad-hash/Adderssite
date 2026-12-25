@@ -527,6 +527,16 @@
       </a>
       <p class="cap">(colour in where you've been. a travel map.)</p>
     </div>
+    <div class="item">
+      <a class="winlink" href="/words/">
+        <div class="win w-words">
+          <div class="bar"><span class="close"></span><span class="wname">words.exe</span><span class="ext">&#8599;</span></div>
+          <div class="pane"><canvas id="cv-words" width="96" height="96" role="img" aria-label="Pixel terminal"></canvas></div>
+        </div>
+        <div class="label">Words</div>
+      </a>
+      <p class="cap">(500 a day. a blog, sort of.)</p>
+    </div>
   </div>
 
   <!-- PUBLICATIONS -->
@@ -806,6 +816,17 @@
     [-.5, 0, .5].forEach(function(f){ o.beginPath(); o.ellipse(cx, cy + f*R, R*Math.sqrt(1 - f*f), R*.12, 0, 0, Math.PI*2); o.stroke(); });
   }
 
+  // words: a terminal with a prompt and a few lines typed
+  function drawTerminal(o, w, h){
+    o.fillStyle = 'rgb(200,200,200)'; o.fillRect(w*.16, h*.86, w*.68, h*.05);
+    o.fillStyle = 'rgb(30,30,30)'; o.fillRect(w*.12, h*.16, w*.76, h*.66);
+    o.fillStyle = 'rgb(245,245,245)';
+    o.fillRect(w*.32, h*.28, w*.42, h*.05); o.fillRect(w*.2, h*.42, w*.54, h*.05); o.fillRect(w*.2, h*.54, w*.34, h*.05);
+    o.fillRect(w*.32, h*.65, w*.09, h*.1);
+    o.strokeStyle = 'rgb(245,245,245)'; o.lineWidth = w*.035;
+    [.305, .7].forEach(function(y){ o.beginPath(); o.moveTo(w*.2, h*(y - .045)); o.lineTo(w*.26, h*y); o.lineTo(w*.2, h*(y + .045)); o.stroke(); });
+  }
+
   // rush: a lightning bolt
   function drawBolt(o, w, h){
     var P = [[13.5,2.5],[5,13.5],[11,13.5],[9.5,21.5],[18,10.5],[12,10.5]], k = w/24*1.08, ox = w/2 - 11.5*k, oy = h*.47 - 12*k;
@@ -869,6 +890,7 @@
     dither1(document.getElementById('cv-rush'), drawBolt, ink);
     dither1(document.getElementById('cv-rings'), drawRings, ink);
     dither1(document.getElementById('cv-travel'), drawGlobe, ink);
+    dither1(document.getElementById('cv-words'), drawTerminal, ink);
     buildMe();
   }
   var img = new Image();

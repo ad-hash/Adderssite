@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141312">
+<title>Words · Adders OS</title>
+<meta name="description" content="500 words a day, by Adnaan Ghanchi.">
+<meta property="og:title" content="Words · adders.party">
+<meta property="og:description" content="500 words a day.">
+<meta property="og:url" content="https://adders.party/words/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141312;--ink:#e6dfd3;--dim:#978f83;--line:#38332d;--acc:#e07a4f;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--mono);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;flex:none}
+.logo{background:#e9e3d6;color:#1c1a18;font:700 13px "Silkscreen",monospace;padding:4px 7px;text-decoration:none}
+#streak{color:var(--dim);font-size:14px}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}
+.ps{color:var(--dim);margin:0;overflow-wrap:anywhere}
+.ps b{color:var(--acc);font-weight:400}
+.ps span{color:var(--ink)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.row i{font-style:normal;color:var(--dim)}
+.row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .hit{color:var(--acc)}
+.row:hover span{text-decoration:underline;text-underline-offset:4px}
+#list{margin:10px 0 26px}
+.cmds{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px}
+.cmds button{min-height:44px;color:var(--ink)}
+.cmds button::before{content:"> ";color:var(--acc)}
+.cmds button:hover{color:var(--acc)}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 30px;font-size:17px;line-height:1.75}
+.msg{color:var(--acc);min-height:1.65em;margin:6px 0 0}
+#login label{display:flex;gap:10px;margin-top:14px;color:var(--dim)}
+#login input{flex:1;outline:0;color:var(--ink);caret-color:var(--acc);border-bottom:1px solid var(--line)}
+/* writing: fills exactly the space above the phone keyboard */
+body.writing{overflow:hidden}
+.writing #app{position:fixed;left:0;right:0;top:var(--top,0);height:var(--h,100dvh);min-height:0}
+.writing main{min-height:0;padding-bottom:0}
+#write{flex:1;display:flex;flex-direction:column;min-height:0}
+#ta{flex:1;width:100%;resize:none;outline:0;padding:14px 0;font-size:17px;line-height:1.75;caret-color:var(--acc);min-height:0}
+#ta::placeholder{color:var(--dim)}
+.stat{display:flex;align-items:center;gap:14px;flex:none;padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.track{flex:1;height:10px;background:var(--line)}
+.fill{height:100%;width:0;background:var(--dim)}
+.done .fill{background:var(--acc)}
+#n{font-variant-numeric:tabular-nums;white-space:nowrap}
+#post{min-height:44px;padding:0 16px;border:1px solid var(--dim);font-weight:700}
+.done #post{background:var(--acc);border-color:var(--acc);color:#141312}
+#post:disabled{opacity:.4;cursor:default}
+#write .msg{min-height:0;margin:0}
+</style>
+</head>
+<body>
+<div id="app">
+<header><a class="logo" href="/" aria-label="Back to adders.party">AG</a><span id="streak"></span></header>
+<main>
+  <p class="ps"><b>adnaan@adders</b>:~$ <span id="cmd">ls words</span></p>
+
+  <section id="home" hidden>
+    <div id="list"></div>
+    <div class="cmds"><button id="c-write" hidden>write</button><button id="c-login" hidden>login</button><button id="c-logout" hidden>logout</button></div>
+  </section>
+
+  <article id="read" hidden>
+    <div id="text"></div>
+    <div class="cmds"><button id="c-back">back</button><button id="c-edit" hidden>edit</button><button id="c-del" hidden>delete</button></div>
+  </article>
+
+  <form id="login" hidden>
+    <input type="text" name="username" autocomplete="username" value="adnaan" hidden>
+    <label>password: <input id="pw" type="password" autocomplete="current-password" enterkeyhint="go"></label>
+    <label id="new" hidden>new password: <input id="pw2" type="password" autocomplete="new-password" enterkeyhint="go"></label>
+    <div class="cmds" style="margin-top:14px"><button type="submit">enter</button><button type="button" id="c-cancel">back</button></div>
+  </form>
+
+  <section id="write" hidden>
+    <textarea id="ta" aria-label="Today's words" placeholder="start typing" autocapitalize="sentences"></textarea>
+    <p class="msg" id="wmsg" role="alert"></p>
+    <div class="stat"><button id="c-close" aria-label="Close" style="min-width:32px;min-height:44px">&lt;</button><div class="track"><div class="fill" id="fill"></div></div><span id="n">0/500</span><button id="post">post</button></div>
+  </section>
+  <p class="msg" id="msg" role="status"></p>
+</main>
+</div>
+<script>
+const GOAL=500,$=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem('words-'+k)||''}catch{return''}},set(k,v){try{v?localStorage.setItem('words-'+k,v):localStorage.removeItem('words-'+k)}catch{}}};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const before=s=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d-1,12))};
+const count=t=>(t.match(/\S*[\p{L}\p{N}]\S*/gu)||[]).length;
+async function api(path='',method='GET',body){
+  try{
+    const r=await fetch('/api/words'+(path&&'/'+path),{method,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)});
+    return{status:r.status,...await r.json()};
+  }catch{return{status:0,error:'No connection. Try again.'}}
+}
+let owner=false,posts=[],post=null,date='',draftKey='';
+
+function show(id,cmd,msg=''){
+  for(const s of['home','read','login','write'])$(s).hidden=s!==id;
+  document.body.classList.toggle('writing',id==='write');
+  $('cmd').textContent=cmd;$('msg').textContent=msg;
+}
+const go=d=>{history.pushState(null,'',d?'?d='+d:location.pathname);route()};
+
+async function route(){
+  const d=new URLSearchParams(location.search).get('d');
+  if(d){
+    const r=await api(encodeURIComponent(d));owner=!!r.owner;post=r.post||null;
+    show('read','cat '+d+'.txt',r.error||'');
+    $('text').textContent=post?post.text:'';
+    $('c-edit').hidden=$('c-del').hidden=!(owner&&post);
+    armed=false;$('c-del').textContent='delete';scrollTo(0,0);
+    return;
+  }
+  await home();
+}
+
+async function home(msg=''){
+  const r=await api();
+  if(r.error){show('home','ls words',r.error);return}
+  owner=r.owner;posts=r.posts.sort((a,b)=>a.date<b.date?1:-1);
+  const L=$('list');L.textContent='';
+  for(const p of posts){
+    const a=document.createElement('a');a.className='row';a.href='?d='+p.date;
+    a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();go(p.date)};
+    const i=document.createElement('i'),s=document.createElement('span'),n=document.createElement('i');
+    i.textContent=p.date;s.textContent=p.start;n.textContent=p.words;if(p.words>=GOAL)n.className='hit';
+    a.append(i,s,n);L.append(a);
+  }
+  if(!posts.length)L.textContent='nothing here yet.';
+  const hit=new Set(posts.filter(p=>p.words>=GOAL).map(p=>p.date));
+  let k=today(),s=0;if(!hit.has(k))k=before(k);
+  while(hit.has(k)){s++;k=before(k)}
+  $('streak').textContent=s?s+' day streak':'';
+  $('c-write').hidden=$('c-logout').hidden=!owner;$('c-login').hidden=owner;
+  show('home','ls words',msg);
+}
+
+/* writing */
+function write(d,text,key){
+  date=d;draftKey=key;$('ta').value=store.get(key)||text;$('wmsg').textContent='';
+  show('write','write '+d+'.txt');tally();fit();$('ta').focus();
+}
+async function startToday(){
+  const d=today();
+  if(posts.some(p=>p.date===d)){const r=await api(d);if(!r.post){$('msg').textContent=r.error;return}write(d,r.post.text,'edit-'+d)}
+  else write(d,'','draft');
+}
+function tally(){
+  const n=count($('ta').value);
+  $('n').textContent=n+'/'+GOAL;$('fill').style.width=Math.min(100,n/GOAL*100)+'%';
+  $('write').classList.toggle('done',n>=GOAL);$('post').disabled=!n;
+}
+$('ta').oninput=()=>{store.set(draftKey,$('ta').value);tally()};
+$('post').onclick=async()=>{
+  $('post').disabled=true;$('wmsg').textContent='';
+  const r=await api(date,'PUT',{text:$('ta').value});
+  if(r.status===401){login('Logged out. Your words are saved on this device.');return}
+  if(!r.ok){$('wmsg').textContent=r.error;tally();return}
+  store.set(draftKey,'');history.replaceState(null,'',location.pathname);
+  home(`posted. ${r.post.words} words.`);
+};
+$('c-close').onclick=()=>route();
+$('c-write').onclick=startToday;
+$('c-edit').onclick=()=>write(post.date,post.text,'edit-'+post.date);
+$('c-back').onclick=()=>go('');
+let armed=false;
+$('c-del').onclick=async()=>{
+  if(!armed){armed=true;$('c-del').textContent='delete for good?';return}
+  const r=await api(post.date,'DELETE',{});
+  if(!r.ok){$('msg').textContent=r.error;return}
+  store.set('edit-'+post.date,'');history.replaceState(null,'',location.pathname);home('deleted.');
+};
+
+/* login */
+function login(msg){$('pw').value=$('pw2').value='';$('new').hidden=true;show('login','login',msg);$('pw').focus()}
+$('c-login').onclick=()=>login('');
+$('c-cancel').onclick=()=>route();
+$('login').onsubmit=async e=>{
+  e.preventDefault();$('msg').textContent='';
+  const r=await api('login','POST',{password:$('pw').value,fresh:$('new').hidden?'':$('pw2').value});
+  if(r.choose){$('new').hidden=false;$('msg').textContent=r.error||'Code accepted. Choose a password.';$('pw2').focus();return}
+  if(!r.ok){$('msg').textContent=r.error;return}
+  history.replaceState(null,'',location.pathname);await home();open500();
+};
+$('c-logout').onclick=async()=>{await api('logout','POST',{});home()};
+
+/* if today isn't written yet, he lands straight on the blank page */
+function open500(){if(owner&&!posts.some(p=>p.date===today()))write(today(),'','draft')}
+
+/* keep the word count above the phone keyboard */
+const vv=window.visualViewport;
+function fit(){if(!vv)return;const s=document.documentElement.style;s.setProperty('--h',vv.height+'px');s.setProperty('--top',vv.offsetTop+'px')}
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+addEventListener('popstate',route);
+route().then(()=>{if(!location.search)open500()});
+</script>
+</body>
+</html>

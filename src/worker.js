@@ -1,6 +1,7 @@
-// adders.party: static site from ./public, plus a tiny save API for /travel/.
+// adders.party: static site from ./public, plus a tiny save API for /travel/ and the /words/ log (words.js).
 // Each saved map lives in its own Durable Object, keyed by the map's name.
 import { DurableObject } from "cloudflare:workers";
+export { Words } from "./words.js";
 
 const NAME = /^[a-z0-9][a-z0-9-]{1,23}$/;
 const ID = /^[a-z0-9-]{1,40}$/;
@@ -10,6 +11,7 @@ const json = (body, status = 200) =>
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (/^\/api\/words(\/|$)/.test(url.pathname)) return env.WORDS.get(env.WORDS.idFromName("log")).fetch(req);
     if (!url.pathname.startsWith("/api/map/")) return env.ASSETS.fetch(req);
     const parts = url.pathname.split("/").filter(Boolean); // api, map, action, [name]
     const action = parts[2];

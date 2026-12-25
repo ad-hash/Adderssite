@@ -1,6 +1,6 @@
 {
   // adders.party on Cloudflare Workers (no build step).
-  // Files in ./public are served as-is; src/worker.js only handles /api/map/* (the /travel/ map saves).
+  // Files in ./public are served as-is; src/worker.js only handles /api/map/* (the /travel/ map saves) and /api/words (the /words/ log).
   "name": "adderssite",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
@@ -9,7 +9,7 @@
     "binding": "ASSETS"
   },
   "durable_objects": {
-    "bindings": [{ "name": "MAPS", "class_name": "Maps" }]
+    "bindings": [{ "name": "MAPS", "class_name": "Maps" }, { "name": "WORDS", "class_name": "Words" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Maps"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Maps"] }, { "tag": "v2", "new_sqlite_classes": ["Words"] }]
 }
