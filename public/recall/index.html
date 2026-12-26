@@ -1,0 +1,1367 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Recall · MSRA revision</title><style>*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Arial,Helvetica,system-ui,sans-serif}
+#app{--bg:#f7f7f4;--paper:white;--ink:#141513;--muted:#63645f;--line:#dedfd9;--accent:#b5320a;--soft:#fff0e9;background:var(--bg);color:var(--ink);min-height:100vh}
+#app.dark{--bg:#141417;--paper:#1e1e23;--ink:#f4faf9;--muted:#bbcbd1;--line:#37373d;--accent:#ff966d;--soft:#43291f;color-scheme:dark}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;justify-content:center;align-items:center;gap:10px;font-size:14px;font-weight:540;cursor:pointer;background:none;border:0;border-radius:5px;min-height:44px;padding:10px 16px}
+button:hover:not(:disabled){filter:brightness(.94);box-shadow:0 0 0 2px #549c9426}
+button:focus-visible,summary:focus-visible{outline:3px solid #478adc}
+button:disabled{cursor:default}
+svg{width:21px;height:21px;flex:none}
+svg[viewBox="0 0 24 24"]{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+aside{position:fixed;inset:0 auto 0 0;width:232px;background:var(--paper);border-right:1px solid var(--line);padding:34px 20px;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:760;letter-spacing:-1px;padding-left:10px}
+.brand svg{width:37px;height:37px}
+.course{display:flex;align-items:center;justify-content:space-between;margin:32px 6px 24px;font-weight:680;border:1px solid var(--line);padding:11px 14px;border-radius:6px}
+.course small,nav b{background:var(--soft);color:var(--accent);font-size:12px;padding:2px 8px;border-radius:7px}
+nav button,.plain{color:var(--muted);justify-content:flex-start;gap:13px;width:100%;min-height:48px;margin:3px 0}
+nav b{margin-left:auto}
+nav .active,.chosen,.good{background:var(--soft);color:var(--accent)}
+.bottom{margin-top:auto;padding-top:38px}.bottom small{margin-left:16px}
+main{margin-left:232px;padding:36px clamp(24px,4vw,72px);max-width:1320px}
+header,.between,.row,.wrap{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}
+header{margin-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(28px,3vw,36px);line-height:1.23;letter-spacing:-1.2px;font-weight:650}
+h3{font-size:19px;letter-spacing:-.45px}
+p{margin:14px 0 20px;color:var(--muted);line-height:1.65}
+small,footer,.over{font-size:13px;color:var(--muted);font-weight:500}
+.over{margin-bottom:5px;font-size:14px}
+.btn{background:var(--ink);color:var(--paper);padding:12px 21px}
+.btn:disabled{opacity:.45}
+.outline,input{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:10px 15px}
+header svg,.link svg{color:var(--accent);width:18px}
+section{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:25px}
+main>section,.stats{margin-bottom:20px}
+.stats,.grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.stats section{display:flex;gap:16px;padding:21px;align-items:flex-start}
+i{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;flex:none}
+i{color:var(--muted)}
+.stats{background:var(--paper);border:1px solid var(--line);border-radius:6px;gap:0}
+.stats section{border:0;background:none;flex-direction:column;gap:5px;position:relative}
+.stats section+section:before{content:"";position:absolute;top:20%;bottom:20%;left:0;width:1px;background:var(--line)}
+.stats i{width:22px;height:22px}
+b{font-weight:580}
+strong{display:block;font-size:28px;line-height:1.3;letter-spacing:-1px}
+strong small{font-size:19px;letter-spacing:0}
+.grid{grid-template-columns:1.65fr 1fr}
+.link,a{color:var(--accent);font-weight:650;font-size:13px;padding:0;gap:5px}
+.row{margin-top:17px;font-size:14px}
+.row i{width:36px;height:36px;border-radius:5px}
+.grow{flex:1}
+.track{height:4px;background:var(--line);border-radius:5px;margin-top:7px;overflow:hidden}
+.track div,.bar div{background:var(--accent);height:100%}
+.deck{display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.deck strong{font-weight:540;font-size:44px;margin:8px 0 -12px}
+.deck>small{margin-bottom:10px}
+.deck svg{color:var(--accent)}
+footer{text-align:center;margin:24px 0;font-size:12px}
+.panel{max-width:800px;margin:auto}
+.panel .track{margin:9px 0 16px}
+.stem{line-height:1.55;margin:14px 0 22px;font-weight:600}
+.option{display:flex;width:100%;border:1px solid var(--line);justify-content:flex-start;text-align:left;margin:10px 0;font-size:16px;font-weight:500}
+.option b{color:var(--muted);width:24px}
+.chosen,.good{border-color:var(--accent)}
+.bad{background:#fff1ee;color:#a33629}
+.feedback{padding:16px 0}
+.wrap{flex-wrap:wrap;margin:14px 0;gap:8px}
+details{margin:15px 0}
+summary{cursor:pointer;font-weight:620}
+.full{width:100%;margin-top:13px}
+.recall{text-align:center;padding:40px 5%}
+.recall h2{font-size:24px;letter-spacing:-.5px}
+.recall svg{width:46px;height:46px;color:var(--accent);margin-bottom:20px}
+.panel .wrap button{flex:auto}
+.week{display:flex;justify-content:space-around;text-align:center;font-size:13px;margin:20px 0}
+.bar{height:80px;width:16px;background:var(--line);margin:8px auto;display:flex;align-items:flex-end;border-radius:5px;overflow:hidden}
+@media(max-width:1040px){
+ aside{width:196px;padding:26px 10px}main{margin-left:196px;padding:26px 20px}
+ .stats section{padding:15px;gap:10px}.grid{grid-template-columns:1.45fr 1fr}section{padding:18px}.land{width:59%}
+}
+.short{display:none}
+@media(max-width:850px){
+ aside{inset:auto 0 0;width:auto;padding:5px 2px calc(6px + env(safe-area-inset-bottom));z-index:2;border-top:1px solid var(--line)}
+ .brand,.course,.bottom,nav b{display:none}
+ nav{display:flex}nav button{flex-direction:column;justify-content:center;padding:6px 0;font-size:11px;gap:4px;margin:0;min-width:0}
+ main{margin:0;padding:24px 16px 94px}
+}
+@media(max-width:660px){
+ .grid{grid-template-columns:1fr}.grid{gap:12px}
+ .hero{padding:21px 18px}.wave{width:44%;opacity:.2}
+ .hero p{font-size:14px;margin-bottom:15px}.tag{margin-bottom:9px;font-size:11px}
+ .stats section{flex-direction:column;gap:6px;padding:13px;border-radius:10px}.stats i{display:none}
+ strong{font-size:23px}.stats small{font-size:12px}
+ .over{font-size:12px}h1{font-size:26px}h3,.stem{font-size:17px}
+ header{margin-bottom:18px;gap:4px}header button.outline{font-size:12px;padding:8px;gap:5px}
+ main>section,.stats{margin-bottom:13px}
+ .wide{display:none}.short{display:inline;font-size:clamp(10px,2.9vw,12px)}
+ .wrap button{font-size:13px;padding:9px}
+}
+@media(max-width:380px){
+ main{padding:18px 9px 90px}.stats section{padding:9px}.grid{gap:8px}section{padding:14px}
+ .between{gap:4px}.row{font-size:13px;gap:6px}small{font-size:12px}
+ .hero{padding-left:14px}.over{font-size:11px}
+}
+dialog{width:min(760px,100%);height:100dvh;max-height:100dvh;max-width:100%;margin:0 0 0 auto;background:var(--paper);color:var(--ink);padding:0;border:0;overflow:auto;overflow-wrap:anywhere}
+dialog::backdrop{background:#10121b66}
+body:has(dialog[open]){overflow:hidden}
+.editor{padding:18px clamp(16px,4vw,38px) 50px}
+.editor h2{font-size:27px;margin:18px 0}
+.editor small{display:block}
+.filters{display:flex;gap:8px;margin:24px 0 14px;flex-wrap:wrap}
+.filters>*{flex:1 1 155px}
+.editor :is(input:not([type=checkbox],[type=radio]),select,textarea){width:100%;min-width:0;background:var(--bg);color:inherit;border:1px solid var(--line);padding:10px;border-radius:5px;font:inherit;font-size:16px}
+.editor textarea{min-height:90px;resize:vertical}
+.editor label{display:grid;gap:5px;margin:16px 0;font-weight:550}
+.editor label.confirm{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.confirm input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.record{display:flex;width:100%;text-align:left;justify-content:space-between;padding:15px 0;gap:8px;border-top:1px solid var(--line);border-radius:0}
+.record:hover{background:var(--bg)}
+.record small{margin-top:4px;font-size:12px}
+.pill{background:var(--soft);color:var(--accent);padding:5px 9px;border-radius:6px;font-size:12px;flex:none;max-width:40%}
+.answer{padding:12px;border-radius:5px;margin:5px 0}
+.answer div{margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+#issue{color:var(--accent);font-weight:600}
+#app{font-variant-numeric:tabular-nums}
+.brand{font-weight:800;letter-spacing:-1.6px;font-size:30px;gap:6px}
+.brand svg{width:32px}
+.course{border:0;border-radius:0;border-block:1px solid var(--line);padding:15px 6px}
+nav .active{background:var(--ink);color:var(--paper)}
+nav b,.course small{color:var(--ink);background:var(--bg);border-radius:3px}
+h1{font-weight:720;letter-spacing:-1.6px}
+h3{font-weight:650}
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+.copy,.activity{padding:26px 32px}
+.copy{background:#181a18;color:#fff}
+.copy .link{color:#e0e1db;text-decoration:underline;text-underline-offset:4px;min-height:28px}
+.copy b,.activity b{font-size:16px}
+.big{font-size:64px;line-height:1.1;margin:9px 0;font-weight:600;letter-spacing:-3px}
+.big span{font-size:.52em;color:#b0b2ac;letter-spacing:-1px;font-weight:400}
+.copy .track{background:#41433e}
+.copy .track div,.column div{background:#ff602e}
+.copy p{margin:12px 0 20px;color:#d1d2cd;font-size:14px}
+.copy .btn{background:#ff6738;color:#121210;gap:25px;font-weight:700}
+.activity{display:flex;flex-direction:column;gap:24px}
+.columns{display:flex;flex:1;justify-content:space-between;gap:8px}
+.columns>div{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;color:var(--muted);font-size:12px}
+.column{display:flex;align-items:end;background:var(--bg);flex:1;min-height:60px;width:70%;max-width:35px;border-bottom:2px solid var(--line)}
+.column div{width:100%;background:var(--ink)}
+.columns>div:last-child{font-weight:bold;color:var(--accent)}
+.columns>div:last-child .column{border-color:#ff602e}
+.columns>div:last-child .column div{background:#ff602e}
+.stats strong{font-size:34px;line-height:1.1}
+.stats section>small:first-child{font-weight:600;color:var(--ink);font-size:14px}
+.good{background:#def5e3;color:#14582e;border-color:#389554}
+#custom input{max-width:90px}
+@media(max-width:1040px){.copy,.activity{padding:22px}.columns{gap:4px}}
+@media(max-width:660px){
+ .hero{grid-template-columns:1fr}
+ .copy{padding:16px 20px 20px}.activity{padding:16px 20px;gap:12px}
+ .copy .btn{width:100%;justify-content:space-between}
+ .copy p{margin:8px 0 14px}.big{font-size:54px;margin:4px 0}
+ .column{min-height:34px}.columns>div{gap:4px}
+ .stats strong{font-size:26px}.stats section>small:first-child{font-size:13px}
+}
+#login{margin:auto;max-width:390px;padding:15vh 25px}
+#login input{display:block;width:100%;margin:8px 0 16px}
+.account{border-bottom:1px solid var(--line);margin-bottom:16px}
+[data-c="0"]{--brand:#ff6738;--tone:#b5320a;--light:#ff966d;--tint:#fff0e9}
+[data-c="1"]{--brand:#42d5a2;--tone:#006746;--light:#62e3bb;--tint:#def8ef}
+[data-c="2"]{--brand:#73b9ff;--tone:#075bb8;--light:#8bcaff;--tint:#e6f2ff}
+[data-c="3"]{--brand:#ff85ad;--tone:#a31751;--light:#ff97be;--tint:#ffedf5}
+[data-c="4"]{--brand:#ffc443;--tone:#825500;--light:#ffd15e;--tint:#fff5d7}
+#app{--accent:var(--tone);--soft:var(--tint)}
+#app.dark{--accent:var(--light);--soft:color-mix(in srgb,var(--brand) 14%,var(--paper))}
+.copy .btn,.copy .track div,.columns>div:last-child .column div,.swatch i{background:var(--brand)}
+.columns>div:last-child .column{border-color:var(--brand)}
+.brand circle{fill:var(--brand)}
+.swatch i{height:16px;width:16px;border-radius:50%}
+.swatch,.fold{border:1px solid var(--line)}
+.swatch[aria-pressed=true]{border-color:var(--ink)}
+.fold{width:100%;margin-top:8px;justify-content:space-between;text-align:left;padding:15px 12px}
+.fold small{display:block;font-weight:400;margin-top:4px}
+.fold[aria-expanded=true],.detail{background:var(--bg)}
+.detail{padding:12px;border-bottom:1px solid var(--line)}
+.detail .between small{flex-shrink:0}
+.reflect{padding:16px;background:var(--soft);margin-top:16px;border-left:4px solid var(--brand)}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tags button{padding:8px;font-size:14px}
+.change{display:block;padding:6px 0}
+.exam{margin:0 auto;max-width:900px}
+#clock{font-size:22px;font-variant-numeric:tabular-nums}
+#find{font-size:16px}
+.feedback{scroll-margin-top:14px}
+@media(max-width:660px){.copy .change{margin:6px auto 0}.reflect{padding:10px}.tags button{font-size:13px}.fold{font-size:13px}.detail{padding:9px}}
+.segments{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:9px;margin:12px 0 16px}
+.segments button{flex:1;padding:6px;font-size:14px;min-height:38px;border:none}
+.segments .outline{background:transparent}
+.thought{margin-top:22px}
+.thought textarea{font:inherit;border:1px solid var(--line);background:var(--paper);color:inherit;display:block;min-height:95px;padding:10px;border-radius:7px;width:100%;margin-top:8px}
+.lesson{margin-top:15px}
+.lesson p{color:var(--ink);line-height:1.68}
+.lesson h3{font-size:18px}
+.coach,.reflection{background:var(--bg);padding:15px;border-left:3px solid var(--brand)}
+.thread>div{border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.ask{margin:14px 0}
+.ask input{font-size:16px}
+.planner p{margin:6px 0 10px}
+.planner .wrap button{flex:auto;padding:8px}
+</style></head><body><div id="app"></div><script>"use strict";const topics=[
+ ['Neurology','Primary headaches','Diagnosis','CG150','1.2','How do activity and behaviour distinguish migraine from cluster headache?','Migraine often worsens with movement. Restlessness with short, severe orbital attacks and ipsilateral autonomic signs favours cluster headache.'],
+ ['Cardiology','Atrial fibrillation','Investigation','NG196','1.1','How do you capture suspected AF when a resting ECG is unrevealing?','For symptoms less than 24 hours apart, use 24-hour ambulatory ECG. For rarer symptoms, extend monitoring to match their frequency.'],
+ ['Haematology','Suspected DVT','Investigation','NG158','1.1','What changes at a two-level DVT Wells score of 2?','At 2 or above, prioritise proximal leg vein ultrasound. At 1 or below start with D-dimer. Aim for the first result within four hours and follow the NICE delay pathway if needed.'],
+ ['Cardiology','Heart failure','Referral','NG106','1.2','What are the specialist assessment and echo windows for suspected chronic heart failure?','For stable suspected chronic heart failure, NT-proBNP above 2,000 ng/L warrants assessment within two weeks. For 400–2,000 ng/L allow up to six weeks.'],
+ ['General medicine','Hypertension','Investigation','NG136','1.2','How do you confirm hypertension after moderately raised clinic BP?','Offer ambulatory monitoring first. If unsuitable or intolerable, offer structured home monitoring. A daytime or home average of at least 135/85 mmHg supports diagnosis with clinic BP at least 140/90.']
+].map(([specialty,topic,skill,guide,section,front,back],id)=>({id,specialty,topic,skill,guide,section,front,back,url:'https://www.nice.org.uk/guidance/'+guide.toLowerCase()+'/chapter/'+(guide==='NG106'?'recommendations':'Recommendations')}))
+
+const bank=[]
+function pair(t,choices,reasons,items){
+ items.forEach(([stem,key,why],i)=>bank.push({id:'CPS-'+topics[t].guide+'-'+(i+1),t,difficulty:i+1,stem,key,why,choices,reasons,status:'Unvalidated demo',lastClinicalReview:null}))
+}
+pair(0,['Migraine without aura','Tension-type headache','Cluster headache','Migraine with aura','Medication overuse headache'],
+['Look for hours of disabling pain with nausea or sensory sensitivity, without aura.','Typically bilateral pressure with little effect from normal activity.','Brief, very severe one-sided orbital pain with autonomic signs is characteristic.','A reversible focal neurological symptom such as spreading visual disturbance is expected.','Requires a history of frequent acute headache medication use.'],[
+['A 34-year-old has had two attacks each evening for a fortnight. Excruciating pain around the left eye lasts 45 minutes. The eye waters and the left nostril blocks. He paces until the pain stops. He takes no medication and has no visual or sensory symptoms. Which diagnosis fits best?',2,'The short, repeated orbital attacks with same-sided tearing and agitation point to cluster headache. The patient’s pacing is a useful discriminator.'],
+['A teacher has had monthly 10-hour headaches for a year. The pain is bilateral but pulsating. Climbing stairs aggravates it and she lies still in a dark room with nausea. There are no preceding neurological symptoms and she rarely takes analgesia. What is the most likely diagnosis?',0,'Bilateral pain can occur in migraine. Functional limitation, nausea and sensitivity to light carry more weight here than laterality.']])
+pair(1,['24-hour ambulatory ECG','Transthoracic echocardiogram','12-lead ECG now','Four-week event recorder','Exercise ECG'],
+['Useful when episodes are likely to occur within the next day.','Assesses cardiac structure but does not establish intermittent rhythm reliably.','Best when the irregular pulse is present during assessment.','A longer recording window suits infrequent symptoms.','Best directed at exercise-related findings. Neither case has an exertional trigger.'],[
+['A well 76-year-old attends a vaccination clinic. Her pulse is irregularly irregular at 92 bpm and remains so on repeat examination. AF is suspected. Which investigation should first confirm the rhythm?',2,'Record the rhythm while it is abnormal. A standard ECG can establish AF even in an asymptomatic person.'],
+['A 63-year-old describes irregular palpitations at rest twice a month. Episodes last half an hour. A 12-lead ECG between episodes is normal. Which option is most likely to document suspected paroxysmal AF?',3,'The symptoms are weeks apart. A one-day recording could easily miss both episodes. Choose monitoring long enough to capture symptoms.']])
+pair(2,['D-dimer','Proximal leg vein ultrasound','CT pulmonary angiography','Repeat Wells score in a week','Ankle–brachial pressure index'],
+['First in the unlikely pathway. A positive result alone cannot diagnose DVT.','First in likely DVT, or after a positive D-dimer in the unlikely pathway.','Investigates pulmonary embolism. No PE features are described.','Delays investigation of potentially important thrombosis.','Assesses arterial perfusion rather than venous thrombosis.'],[
+['A 57-year-old develops unilateral painful calf swelling after surgery. The two-level DVT Wells score is 3. There are no respiratory symptoms. All tests are available immediately. Which investigation comes first?',1,'A score of 3 places this patient in the likely group. Obtain proximal ultrasound with a result within four hours if possible.'],
+['After a coach trip, a 42-year-old man presents with calf discomfort. His two-level DVT Wells score is 1. He is otherwise well with no chest symptoms. All tests can be reported within an hour. What is the first investigation?',0,'Despite the travel history, the supplied score is below 2. Start with D-dimer and proceed to ultrasound if positive.']])
+pair(3,['24 hours','2 weeks','6 weeks','12 weeks','No referral needed'],
+['This is not the specified outpatient target for either biomarker band. Acute illness needs separate assessment.','This urgent window applies above 2,000 ng/L.','This interval applies between 400 and 2,000 ng/L.','Longer than either recommended referral window.','Both cases exceed the threshold for further assessment.'],[
+['A stable outpatient with progressive exertional breathlessness and suspected chronic heart failure has NT-proBNP 3,150 ng/L. There are no acute red flags. What is the maximum NICE interval for specialist assessment and echocardiography?',1,'Above 2,000 ng/L the higher risk justifies urgent assessment within two weeks. The peptide result alone does not confirm heart failure.'],
+['A GP suspects chronic heart failure in a stable 68-year-old with ankle swelling. NT-proBNP is 1,950 ng/L. What is the longest recommended wait for specialist assessment and echocardiography?',2,'The value is close to the urgent threshold but still within the 400–2,000 band. Arrange assessment within six weeks.']])
+pair(4,['Single pharmacy BP','Resting ECG','Clinic readings alone','Ambulatory BP monitoring','Structured home BP monitoring'],
+['One reading cannot establish a sustained rise.','May show target organ damage but cannot confirm BP levels.','Clinic readings can reflect a white-coat effect.','Preferred if tolerated for this range of clinic readings.','The recommended alternative if ambulatory monitoring is unsuitable.'],[
+['A 52-year-old man has a correctly repeated clinic BP of 154/96 mmHg. He is well, with no known hypertension, and accepts any test. Which method should be offered first to confirm hypertension?',3,'Out-of-office measurement checks whether the elevation persists during normal activity. Offer ambulatory monitoring first.'],
+['A 46-year-old woman has repeated clinic BP of 148/94 mmHg. She stopped ambulatory monitoring because she could not tolerate it and declines another attempt. She can measure her own BP. Which method should now confirm the diagnosis?',4,'Use structured home readings. Take two readings at least a minute apart morning and evening for four to seven days. Exclude day one when averaging.']])
+const gmc='https://www.gmc-uk.org/professional-standards/the-professional-standards/'
+function addTopic(specialty,topic,skill,guide,section,url,front,back){
+ topics.push({id:topics.length,specialty,topic,skill,guide,section,url,front,back})
+}
+addTopic('Neurology','First seizure','Investigation','NG217','1.2','https://www.nice.org.uk/guidance/ng217/chapter/diagnosis-and-assessment-of-epilepsy','What can a normal routine EEG tell you after a suspected epileptic seizure?','It cannot rule out epilepsy. If clinical suspicion persists, consider a sleep-deprived EEG after discussion of benefits and risks.')
+addTopic('Rheumatology','Gout','Investigation','NG219','1.1','https://www.nice.org.uk/guidance/ng219/chapter/Recommendations','Strong suspicion of gout but urate below 360 µmol/L during a flare. When should it be rechecked?','Repeat at least two weeks after symptoms settle. If diagnosis remains uncertain consider joint aspiration and crystal microscopy. Suspected septic arthritis requires immediate referral.')
+addTopic('Professional dilemmas','Confidentiality','Communication','GMC','Direct care',gmc+'confidentiality/using-and-disclosing-patient-information-for-direct-care','Can you hear a relative’s concerns if a patient refuses permission for an update?','Yes. Listen and offer appropriate general support without disclosing protected information. Respect a capacitous refusal unless another justification applies.')
+addTopic('Professional dilemmas','Safety concerns','Professional judgement','GMC','75',gmc+'good-medical-practice/domain-3-colleagues-culture-and-safety','How should you respond to an immediate safety hazard on the ward?','Protect patients straight away, obtain appropriate help, and escalate and report the hazard through local channels. Reporting alone cannot remove an immediate risk.')
+pair(5,['Routine awake EEG','Sleep-deprived EEG','Ambulatory EEG for up to 48 hours','Exclude epilepsy','Routine EEG in six months'],
+['The usual first EEG when the history suggests epilepsy.','Consider after a normal routine recording.','Consider if uncertainty persists after routine and sleep-deprived EEGs.','A normal recording cannot exclude epilepsy.','An unnecessary delay reduces the chance of an early informative recording.'],[
+['A 22-year-old has recovered after a first witnessed convulsion yesterday. Following clinical assessment, a specialist suspects epilepsy and requests an EEG to support classification. Which initial strategy is most appropriate?',0,'Choose a routine awake recording promptly, ideally within 72 hours of the first seizure when an EEG is requested.'],
+['A student describes recurrent episodes of impaired awareness with stereotyped lip movements. A routine awake EEG was normal. Epilepsy is still suspected. Which EEG strategy should the specialist consider next after discussing risks?',1,'A normal routine tracing does not settle the diagnosis. Sleep deprivation may help reveal epileptiform activity.']])
+pair(6,['Exclude gout','Repeat urate at least two weeks after resolution','Joint aspiration and crystal microscopy','Measure rheumatoid factor','Repeat urate the next morning'],
+['A low value in a flare cannot rule gout out.','Allows time for the acute flare to resolve.','Can identify urate crystals when the diagnosis is unclear.','This does not establish the presence of urate crystals.','The result can still be affected by the active flare.'],[
+['A man has a typical recurrent flare of podagra. Septic arthritis has been assessed and is not suspected. Serum urate during the flare is 315 µmol/L. Gout remains strongly suspected. Which approach to interpreting or repeating serum urate is best?',1,'Urate can fall during a flare. Count two weeks from resolution, rather than from presentation.'],
+['A woman has recurrent inflammatory knee effusions. Assessment including repeat serum urate has left uncertainty between gout and another crystal arthritis. Infection is not suspected. Which feasible investigation most directly distinguishes the crystals?',2,'Examination of synovial fluid allows crystal identification. A serum result cannot establish which crystals are present.']])
+const sbaCount=bank.length
+function formatItem(id,t,format,stem,choices,key,why,reasons){
+ bank.push({id,t,format,stem,choices,key,why,reasons,difficulty:2,status:'Unvalidated demo',lastClinicalReview:null})
+}
+const headacheOptions=[...bank[0].choices,'Typical aura without headache']
+const headacheReasons=[...bank[0].reasons,'Reversible aura symptoms can occur without subsequent pain.']
+;[
+ ['Over six months, a 37-year-old has recurrent mild pressure across both temples after work. She cycles home comfortably and has no nausea or sensitivity to light or sound. She rarely uses analgesia.',1,'Bilateral pressing pain with preserved physical activity favours tension-type headache.'],
+ ['A 29-year-old has recurrent zigzags across both visual fields. They spread over 15 minutes and disappear after 25 minutes. This is followed by six hours of throbbing head pain and photophobia. No regular medication.',3,'Gradual, fully reversible visual symptoms lasting 5–60 minutes followed by migraine pain suggest aura.'],
+ ['A 31-year-old develops severe right orbital pain lasting 70 minutes on successive nights. His right eye reddens and he cannot sit still. No visual prodrome or frequent analgesia.',2,'The duration, autonomic feature and agitation together distinguish cluster headache.']
+].forEach(([stem,key,why],i)=>formatItem('EMQ-H'+(i+1),0,'EMQ',stem+' Select the most likely diagnosis.',headacheOptions,key,why,headacheReasons))
+formatItem('PD-C1',7,'SJT','A patient with capacity explicitly declined updates to her brother. He phones asking for the biopsy result and says he has concerns about her support at home. There is no urgent threat or other basis for disclosure. Rank the independent responses.',
+['Give him the full result because he is family.','Explain the confidentiality boundary, listen to his concerns and offer general support.','Decline an update and politely end the call without hearing the concerns.','Listen without disclosing anything and offer to pass a message to the patient.','Tell him only whether the result is reassuring.'],'13240','Respect the patient’s choice while staying receptive to information. The proposed first two responses are close. The first explicitly explains the boundary and offers support.',
+['Family status confers no automatic right to results.','Protects privacy and addresses both parts of the call.','Protects information but misses a chance to hear relevant concerns.','Maintains confidentiality and opens a channel to the patient.','Even a summary discloses clinical information.'])
+formatItem('PD-S1',8,'SJT','A faulty transfer chair has a brake that releases unexpectedly. A colleague is about to seat a patient. You are next to them and can intervene safely. Rank the independent responses.',
+['Call out to stop the transfer and ask the colleague to source another chair.','Wait for the next routine team meeting to flag it.','Stop the transfer, arrange safe equipment, isolate the chair and report the fault.','Reassure the colleague it is safe to continue despite the fault.','Submit a fault report immediately without interrupting the transfer.'],'20413','Immediate harm prevention comes first. The most complete response also prevents the next patient being exposed. Reporting without acting leaves the person in danger.',
+['Addresses the immediate threat but leaves the faulty chair in circulation.','Delays action on a current hazard.','Combines immediate protection with action on recurrence.','Actively encourages unsafe use.','Starts escalation but leaves the immediate risk unaddressed.'])
+
+// The short rationale lives with the item. Each entry adds a worked decision,
+// a contrast, a retrieval prompt and its answer, independently keyed by item ID.
+const lessons={
+'CPS-CG150-1':[
+'Start with the time course. Each attack lasts 45 minutes, with recovery between attacks. That sits within the 15–180 minute range for cluster headache. The pain is centred on one eye, and both the watering eye and blocked nostril are on that side. Pacing supplies a third independent clue.',
+'Migraine can cause severe unilateral pain. What shifts the balance is the combination of repeated short attacks, autonomic signs and agitation. Someone with migraine aggravated by movement would more often try to keep still.',
+'If you could ask just one question about behaviour during the attack, what would you ask?',
+'Ask whether they pace or prefer to lie still. Restlessness favours cluster headache. Avoiding movement favours migraine. Neither feature is decisive on its own.'],
+'CPS-CG150-2':[
+'Separate the location from the effect on function. Ten hours fits an adult migraine attack. The pain pulsates, climbing stairs makes it worse, and nausea accompanies it. She changes her behaviour by lying in the dark. The absence of reversible focal symptoms supports migraine without aura.',
+'Bilateral pain makes tension-type headache tempting. That diagnosis fits better when the pain feels like pressure and ordinary activity remains comfortable. Bilateral pain does not exclude migraine.',
+'Which two changes would move this case towards tension-type headache?',
+'Replace throbbing with pressure and remove the aggravation on stairs. Absence of nausea and sensory sensitivity would strengthen that alternative further.'],
+'CPS-NG196-1':[
+'An irregular pulse raises suspicion of AF but cannot identify the rhythm by itself. The irregularity is present right now. A 12-lead ECG can therefore document the rhythm at the point when the abnormality is detectable. A normal rate and absence of symptoms do not remove the need for confirmation.',
+'An echocardiogram answers a structural question. Ambulatory monitoring becomes useful if a standard ECG fails to capture suspected intermittent AF. Starting with a long recording here misses the advantage of the abnormal pulse in front of you.',
+'What would change if the ECG showed sinus rhythm and the symptoms occurred twice a month?',
+'An ECG between episodes can miss paroxysmal AF. Choose ambulatory monitoring over a period long enough to include an episode.'],
+'CPS-NG196-2':[
+'The resting ECG samples a symptom-free interval. It cannot settle what rhythm occurs during the palpitations. With roughly two episodes per month, many perfectly recorded 24-hour periods will contain no symptoms. A four-week event recorder gives this patient a better chance of capturing one.',
+'Four weeks is the best available option in this case, not a fixed NICE requirement. The decision is driven by symptom frequency. A 24-hour recording is a better fit for episodes less than 24 hours apart or suspected asymptomatic paroxysms.',
+'If the palpitations now occur every morning and evening, which test becomes more useful?',
+'A 24-hour ambulatory ECG. The shorter interval between episodes makes capture within a single day more plausible.'],
+'CPS-NG158-1':[
+'Use the supplied two-level Wells score before choosing a test. Three points is above the threshold of two for likely DVT. In that branch, look for a clot directly with proximal leg vein ultrasound. The stem makes the result immediately available, so the delayed-imaging pathway does not apply.',
+'D-dimer is attractive because it is quick. In this branch it follows a negative initial scan. Starting with D-dimer instead would apply the low-probability pathway to the wrong group.',
+'If the initial proximal scan is negative in this likely-DVT pathway, what test comes next?',
+'Obtain a D-dimer if it has not already been measured. The combination of results determines whether further imaging is needed.'],
+'CPS-NG158-2':[
+'The coach trip makes thrombosis plausible, but the question already supplies the completed score. A score of one is in the DVT-unlikely group. A prompt D-dimer is the initial test. A negative result supports moving away from DVT in this pathway. A positive result leads to proximal ultrasound.',
+'A positive D-dimer is not specific to a venous clot. Going straight to imaging is the usual first step once the two-level score reaches two. Do not award extra points solely because the travel history sounds persuasive.',
+'At what score does the initial investigation change if both tests are immediately available?',
+'At two points. One or less starts with D-dimer. Two or more starts with proximal leg vein ultrasound.'],
+'CPS-NG106-1':[
+'First decide whether the question describes stable suspected chronic heart failure. It does, so the outpatient diagnostic referral pathway applies. The NT-proBNP of 3,150 ng/L is above 2,000. The higher-risk group needs both specialist assessment and transthoracic echocardiography within two weeks.',
+'The test determines urgency, not the ejection fraction or the final diagnosis. Six weeks is the maximum for the lower referral band. Acute deterioration would require a fresh clinical assessment rather than waiting for either outpatient deadline.',
+'Which two things must happen within the two-week window?',
+'Specialist assessment and transthoracic echocardiography. Simply sending a referral within two weeks does not meet that target.'],
+'CPS-NG106-2':[
+'Read the wording carefully. The GP wants the longest recommended wait. A result of 1,950 ng/L is high but remains within the 400–2,000 band. The patient is stable. That combination gives a maximum of six weeks for specialist assessment and echocardiography.',
+'An appointment in two weeks could be clinically acceptable. It is not the maximum for this band. Rounding 1,950 upwards and then treating the boundary as inclusive would introduce two separate errors.',
+'What are the referral windows for results of exactly 2,000 and 2,001 ng/L in otherwise identical stable patients?',
+'Exactly 2,000 falls in the six-week band. A result above 2,000 falls in the two-week band.'],
+'CPS-NG136-1':[
+'The repeat measurement reduces the chance of a single spurious reading. It cannot tell you whether pressure stays high outside the surgery. At 154/96 mmHg, ambulatory blood pressure monitoring is the preferred confirmation method when tolerated. Use the average during usual waking hours.',
+'Home monitoring can also establish an out-of-office average, but the question asks what to offer first. There is no barrier to ambulatory monitoring. A resting ECG may help assess consequences of hypertension but cannot confirm the pressure pattern.',
+'With persistent clinic BP above 140/90, what daytime average supports hypertension?',
+'A daytime ambulatory average of at least 135/85 mmHg. Do not apply the higher clinic threshold to the daytime average.'],
+'CPS-NG136-2':[
+'The failed ambulatory recording is the deciding detail. A suitable alternative is structured home monitoring. Ask for two seated measurements at least a minute apart, morning and evening, for at least four days and ideally seven. Discard the first day and average the remaining readings.',
+'A single pharmacy reading is another snapshot. A few isolated high values cannot substitute for the specified average. Repeating an investigation the patient has declined also ignores a workable alternative.',
+'If seven days are recorded fully, how many readings contribute to the final average?',
+'Four readings a day across six retained days gives 24. Day one is discarded.'],
+'CPS-NG217-1':[
+'The clinical assessment already supports a possible epileptic seizure. The question asks which EEG to request, so begin with a routine awake recording to support classification. When requested after a first seizure it should be done promptly, ideally within 72 hours of the event.',
+'A sleep-deprived recording can be useful after a normal routine study. Waiting six months sacrifices the opportunity for an early study. Even a technically normal EEG cannot independently rule out epilepsy.',
+'Is the 72-hour window measured from the referral or from the seizure?',
+'From the seizure. It is an ideal timing target when EEG is requested, not a requirement to perform EEG after every blackout.'],
+'CPS-NG217-2':[
+'The episodes have a recurrent, stereotyped pattern. A routine recording is a sample of electrical activity over a limited period. A normal sample does not erase that clinical history. Discuss a sleep-deprived EEG as the next investigation to support the diagnosis.',
+'Ambulatory EEG is a reasonable later consideration when routine and sleep-deprived recordings are normal and uncertainty remains. This patient has only completed the first step.',
+'If both routine and sleep-deprived EEGs are normal, what can be considered if uncertainty persists?',
+'Consider an ambulatory EEG for up to 48 hours. Continue to interpret the recordings in the context of the clinical history.'],
+'CPS-NG219-1':[
+'The sample was taken during the flare, when serum urate can be temporarily lower. The history still strongly suggests gout. The value of 315 µmol/L is below the 360 µmol/L diagnostic threshold, so repeat the measurement at least two weeks after the flare has settled.',
+'The time anchor is symptom resolution. Repeating tomorrow or counting from presentation could still give a misleading result. This question specifically asks about repeating the blood test and states that septic arthritis is not suspected.',
+'If a flare lasts eight days, would a repeat on day 14 from onset meet the recommendation?',
+'No. That leaves only six days after resolution. Allow at least fourteen days after the flare settles.'],
+'CPS-NG219-2':[
+'The remaining question is which crystal is responsible. Blood urate estimates the concentration in serum. It does not identify the material within the swollen knee. Aspiration gives access to synovial fluid for direct crystal examination when the diagnosis remains uncertain.',
+'Another serum measurement repeats a test that has already failed to resolve the uncertainty. Rheumatoid factor does not identify crystals. In an actual hot joint, suspicion of septic arthritis would require immediate referral through the local pathway.',
+'Which feature of the question makes aspiration more useful than another urate measurement?',
+'Diagnostic uncertainty persists despite repeat testing and an effusion is accessible. Microscopy can address the specific question of crystal identity.'],
+'EMQ-H1':[
+'Start with what the patient can still do. Cycling home remains comfortable. The pain is mild, bilateral and pressing. There is no nausea or sensitivity to light or sound. Together these features fit tension-type headache.',
+'Migraine can also be bilateral. Preserved activity and the pressure quality make the distinction stronger than the site alone. Six months of symptoms does not establish chronic frequency without a count of headache days.',
+'Which part of the journey home is diagnostically useful?',
+'The patient can exercise without aggravating the headache. Migraine commonly worsens with routine physical activity.'],
+'EMQ-H2':[
+'Construct the sequence before naming the headache. Positive visual phenomena gradually spread over 15 minutes, then fully resolve by 25 minutes. This satisfies the gradual and reversible time course of typical aura. The subsequent prolonged throbbing pain and photophobia complete the picture.',
+'Photophobia alone is sensitivity to light during the headache. The preceding moving zigzags are a distinct neurological symptom. Aura without headache is less appropriate because headache follows in this case.',
+'Which two timing features support typical aura?',
+'Gradual development over at least five minutes and a duration of 5–60 minutes for the individual symptom.'],
+'EMQ-H3':[
+'The attack lasts just over an hour, recurs on successive nights and centres on one orbit. Redness of the eye on the painful side and restless behaviour make cluster headache the best match.',
+'Unilateral pain alone would be compatible with migraine. The 70-minute attacks and inability to keep still are much more discriminating. Reuse a response in a matching set when the case supports it.',
+'What behaviour would make migraine more plausible instead?',
+'Seeking stillness because movement worsens the pain, especially with longer attacks and nausea.'],
+'PD-C1':[
+'Separate what you may hear from what you may disclose. The patient has capacity and explicitly declined updates. You can still hear concerns about support at home. B sets a clear boundary and offers support. D also protects privacy and keeps communication open, but addresses the brother’s immediate needs less fully.',
+'C preserves confidentiality while losing useful information. E gives away something about the result even though it sounds vague. A discloses the full result. The precise order of B and D is a teaching judgement. The GMC sets the principles, not this ranking.',
+'How could you respond without confirming the result?',
+'“I can listen to your concerns about support at home. I can’t discuss someone else’s results without permission. What are you worried might happen?”'],
+'PD-S1':[
+'Ask first which responses prevent the imminent transfer. C and A do. C also removes the faulty chair from use and starts formal reporting. A protects the current patient but leaves the next user exposed. This is why C ranks above A.',
+'E initiates reporting but leaves the patient at risk now. B delays action even further. D actively encourages unsafe use. The proposed order reflects immediacy and completeness of harm prevention. It is not an official marking key.',
+'Why is an immediate incident report insufficient on its own?',
+'It changes the record but does not stop the imminent transfer. Intervene safely first, arrange safe equipment and follow the local escalation process.']
+}
+for(const q of bank){
+ const [decision,contrast,probe,response]=lessons[q.id]
+ Object.assign(q,{decision,contrast,probe,response})
+}
+// Cues are self-check prompts, never a semantic grade of a learner's prose.
+const cues=[
+ [['duration','minute','45','short'],['tear','water','autonomic','nostril'],['pacing','pace','restless']],
+ [['activity','stair','movement'],['nausea','light','dark'],['bilateral','both']],
+ [['irregular','pulse'],['present','now','current'],['12-lead','ecg']],
+ [['frequency','month','week'],['capture','monitor','record'],['normal','between']],
+ [['wells','score','likely'],['2','two','3','three'],['ultrasound','scan']],
+ [['wells','score','unlikely'],['1','one'],['dimer']],
+ [['stable','outpatient','chronic'],['2000','2,000','threshold'],['2 weeks','two weeks']],
+ [['stable','outpatient','chronic'],['2000','2,000','threshold'],['6 weeks','six weeks']],
+ [['clinic','office'],['ambulatory','abpm'],['confirm','average']],
+ [['tolerate','decline','intolerant'],['home','hbpm'],['average','repeat']],
+ [['first','initial'],['routine','awake'],['72','early']],
+ [['normal','negative'],['suspicion','exclude'],['sleep','deprived']],
+ [['flare','acute'],['low','below','315'],['settle','resolution','resolved']],
+ [['uncertain','unclear'],['crystal'],['aspirat','microscopy','fluid']],
+ [['pressure','pressing'],['cycling','cycle','activity'],['bilateral','both']],
+ [['gradual','spread'],['visual','zigzag'],['reversible','resolve','25']],
+ [['70','minute'],['red','autonomic'],['restless','still']],
+ [['capacity','permission','consent'],['listen','hear'],['confidential','disclose','privacy']],
+ [['immediate','stop','prevent'],['isolate','remove'],['report','escalate']]
+]
+function noteCheck(q,text){
+ const groups=cues[bank.indexOf(q)]
+ const lower=text.toLowerCase()
+ const missing=groups.find(group=>!group.some(term=>new RegExp('(?:^|[^a-z0-9])'+term+(term.length<3?'(?![a-z0-9])':'')).test(lower)))
+ return missing?'Check whether you accounted for “'+missing[0]+'”. How does that clue change your decision?':'Now explain why the closest alternative is weaker.'
+}
+const alternate=[
+ 'A patient has nightly attacks of severe right orbital pain with a blocked right nostril. Each lasts 55 minutes. They walk around until it settles. No aura or regular medication. Which diagnosis fits best?',
+ 'A patient has recurrent 12-hour bilateral pulsating headaches with nausea. Walking to the shops worsens the pain. No focal symptoms precede the headache. Analgesia is rarely used. What is the most likely diagnosis?',
+ 'At a routine check an asymptomatic adult has a persistently irregular pulse. AF is suspected. Which test should first establish the rhythm?',
+ 'An adult has sudden irregular palpitations at rest three times a month. An ECG between episodes shows sinus rhythm. What is the most suitable test for suspected paroxysmal AF?',
+ 'An adult with painful unilateral leg swelling after immobilisation has a two-level DVT Wells score of 2. No chest symptoms. All investigations are immediately available. What test comes first?',
+ 'An adult with unilateral calf discomfort has a two-level DVT Wells score of 0 and no chest symptoms. All results are immediately available. Which investigation comes first?',
+ 'A stable patient in primary care with possible chronic heart failure has NT-proBNP of 2,180 ng/L. What is the maximum recommended wait for specialist assessment and echo?',
+ 'A stable patient with gradually worsening exercise tolerance has suspected chronic heart failure. NT-proBNP is exactly 2,000 ng/L. What is the maximum interval to specialist assessment and echo?',
+ 'Repeated clinic BP is 162/98 mmHg in a well adult without diagnosed hypertension. All tests are acceptable. Which approach should be offered first to confirm the diagnosis?',
+ 'Clinic BP is repeatedly 152/94 mmHg. A well adult declines another attempt at ambulatory monitoring because of discomfort but can take readings at home. How should the diagnosis be confirmed?',
+ 'A specialist suspects epilepsy after a first witnessed seizure this morning. What initial EEG approach should be used if one is requested?',
+ 'Stereotyped episodes of impaired awareness continue. A routine awake EEG was normal. Epilepsy remains suspected. What EEG should be considered next after discussing risks?',
+ 'An adult with typical recurrent podagra has serum urate 340 µmol/L during a flare. Infection is not suspected. Gout is strongly suspected. What should be done about the urate result?',
+ 'An accessible ankle effusion persists. Gout and another crystal arthritis are both plausible despite repeat urate testing. Infection is not suspected. What most directly identifies the crystals?'
+]
+function createVariant(q,seed){
+ const t=topics[q.t],idx=bank.indexOf(q),stem=alternate[idx]
+ if(!stem)throw Error('Select a demo SBA.')
+ const order=q.choices.map((_,i)=>(i+1+seed%4)%5)
+ return {author:'Recall template',topic:t.topic,specialty:t.specialty,skill:t.skill,difficulty:q.difficulty,stem,
+ key:order.indexOf(q.key),choices:order.map(i=>q.choices[i]),reasons:order.map(i=>q.reasons[i]),
+ why:q.reasons[q.key]+' '+t.back,ref:t.guide+' §'+t.section,url:t.url}
+}
+
+// Compact answers deliberately include the actual discriminator.
+const quick={
+ 'CPS-CG150-1':'Repeated 45-minute attacks of orbital pain with same-sided tearing and nasal blockage fit cluster headache. Pacing helps distinguish it from migraine aggravated by movement.',
+ 'CPS-CG150-2':'Ten hours of pulsating pain with nausea and worsening on stairs favours migraine, even when bilateral. There are no reversible focal symptoms to suggest aura.',
+ 'CPS-NG196-1':'The pulse is irregular now. Capture the rhythm on a 12-lead ECG while the sign is present, even though the patient feels well.',
+ 'CPS-NG196-2':'Palpitations twice a month are easy to miss on a 24-hour ECG. A four-week recorder is the best match for their frequency among these options.',
+ 'CPS-NG158-1':'A Wells score of 3 meets the likely-DVT threshold of 2. Start with proximal ultrasound, aiming for a result within four hours.',
+ 'CPS-NG158-2':'A Wells score of 1 puts DVT in the unlikely group. Start with D-dimer. A positive result requires ultrasound to investigate further.',
+ 'CPS-NG106-1':'In stable suspected chronic heart failure, NT-proBNP of 3,150 ng/L exceeds 2,000. Arrange specialist assessment and echocardiography within two weeks.',
+ 'CPS-NG106-2':'The maximum is six weeks because 1,950 ng/L is within the 400–2,000 band. The two-week threshold is strictly above 2,000 ng/L.',
+ 'CPS-NG136-1':'Repeated clinic BP of 154/96 needs out-of-office confirmation. Offer ambulatory monitoring first because it is acceptable to this patient.',
+ 'CPS-NG136-2':'Ambulatory monitoring was intolerable. Use structured home readings for at least four days, ideally seven, discarding day one before averaging.',
+ 'CPS-NG217-1':'When EEG is requested after a first suspected epileptic seizure, start with a routine awake EEG as soon as possible, ideally within 72 hours of the event.',
+ 'CPS-NG217-2':'A normal routine EEG cannot exclude epilepsy. With continuing clinical suspicion, consider a sleep-deprived EEG after discussing risks and benefits.',
+ 'CPS-NG219-1':'Urate can fall during a flare. With strong suspicion and a result below 360 µmol/L, repeat at least two weeks after the flare resolves.',
+ 'CPS-NG219-2':'Repeat urate has not distinguished the crystal arthropathies. The accessible effusion allows aspiration for direct crystal identification.'
+}
+for(const q of bank)if(quick[q.id])q.why=quick[q.id]
+
+const day=86400000
+function dateKey(d=new Date()){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function fresh(){return {v:1,detail:false,minutes:15,colour:0,strict:false,mixed:false,events:[],cards:topics.map(()=>({due:0,interval:0})),saved:[],exam:'',goal:5,dark:false,run:null}}
+const specialties=[...new Set(topics.map(t=>t.specialty))]
+const colours=['Orange','Jade','Blue','Berry','Gold']
+const modes=['SBA','EMQ','SJT','Mock']
+function poolFor(run){
+ const format=run?.mode==='Mock'?'SBA':run?.mode||'SBA'
+ return bank.filter(q=>(q.format||'SBA')===format&&(run?.spec==null||topics[q.t].specialty===run.spec))
+}
+function validChoice(q,value){
+ return q.format==='SJT'?typeof value==='string'&&value.split('').sort().join('')==='01234':Number.isInteger(value)&&!!q.choices[value]
+}
+function next(s,now=Date.now()){
+ const seen=s.run?.ids||[]
+ function score(q){
+  const history=s.events.filter(e=>e.id===q.id),last=history.at(-1)
+  const related=s.events.filter(e=>e.t===q.t).at(-1)
+  const weak=related&&(!related.ok||related.confidence===0)
+  if(!last)return (weak?120:related?45:65)-q.difficulty
+  const age=(now-last.at)/day
+  const streak=history.slice(-2).filter(e=>e.ok).length
+  return (last.confidence===2&&!last.ok?12:last.confidence===0?8:0)+(last.ok?(age>=2**streak?30:0):80)+Math.min(10,age)+(weak?6:0)-(s.events.slice(-3).some(e=>e.id===q.id)?60:0)
+ }
+ return poolFor(s.run).filter(q=>!seen.includes(q.id)).sort((a,b)=>score(b)-score(a))[0]
+}
+function submit(s,q,choice,now=Date.now(),confidence=null){
+ if(!s.run||s.run.ids.includes(q.id)||!validChoice(q,choice))return
+ const ok=q.key===choice
+ s.events.push({id:q.id,t:q.t,at:now,date:dateKey(new Date(now)),ok,choice,confidence,error:'',mock:s.run.mode==='Mock'})
+ s.run.ids.push(q.id)
+ if(!ok)s.cards[q.t]={due:now,interval:0,lapse:true}
+}
+function examGap(s,now=Date.now()){
+ return Math.round((Date.parse(s.exam)-Date.parse(dateKey(new Date(now))))/day)
+}
+function suggested(s,now=Date.now()){
+ const gap=examGap(s,now)
+ if(!(gap>0))return null
+ const unseen=bank.filter(q=>!s.events.some(e=>e.id===q.id)).length
+ const weak=topics.filter(t=>s.events.filter(e=>e.t===t.id).at(-1)?.ok===false).length
+ return Math.min(500,Math.max(s.goal,Math.ceil((unseen+2*weak)/gap)))
+}
+function alignCards(s,now=Date.now()){
+ const gap=examGap(s,now)
+ if(!(gap>0))return
+ const cutoff=gap===1?now:now+(gap-1)*day
+ for(const c of s.cards)if(c.due>cutoff)c.due=cutoff
+}
+function grade(s,i,rating,now=Date.now()){
+ const c=s.cards[i],prior=c.interval
+ if(c.due>now&&rating>=2)return
+ const base=rating===0?0:rating===1?1:rating===2?Math.max(1,prior*2):Math.max(3,prior*3)
+ const gap=examGap(s,now)
+ const delay=Math.min(60,base,gap>=2?gap-1:60)
+ const mins=rating===0?10:rating===1&&!prior?30:0
+ const newDue=now+(mins?mins*60000:delay*day)
+ if(c.due>now&&newDue>=c.due)return
+ s.cards[i]={interval:mins?0:delay,due:newDue,reviewed:now,lapse:rating===0}
+}
+function cardLabel(s,i,rating){
+ const temp={cards:s.cards.slice(),exam:s.exam}
+ const now=Date.now();grade(temp,i,rating,now)
+ const c=temp.cards[i]
+ if(c===s.cards[i])return "keep date"
+ return c.interval?c.interval+'d':((c.due-now)/60000)+' min'
+}
+function mixCard(s,now=Date.now()){
+ const r=s.run
+ if(!r?.mixed||!r.ids.length||r.ids.length%3||r.mode==='Mock')return null
+ const recent=s.events.slice(-2).map(e=>e.t)
+ return due(s,now).find(t=>!recent.includes(t.id)&&!r.shown?.includes(t.id)&&(s.cards[t.id].due||s.events.some(e=>e.t===t.id)))?.id??null
+}
+function due(s,now=Date.now()){
+ return topics.filter(t=>s.cards[t.id].due<=now).sort((a,b)=>Number(!!s.cards[b.id].due)-Number(!!s.cards[a.id].due)||s.cards[a.id].due-s.cards[b.id].due)
+}
+function streak(s){
+ const dates=new Set(s.events.map(e=>e.date)),d=new Date()
+ if(!dates.has(dateKey(d)))d.setDate(d.getDate()-1)
+ let n=0
+ while(dates.has(dateKey(d))){n++;d.setDate(d.getDate()-1)}
+ return n
+}
+const errors=['Knowledge gap','Reasoning','Misread','Unsure']
+function restore(raw){
+ const s=JSON.parse(raw)
+ if(Array.isArray(s.cards)&&s.cards.length===5)s.cards.push(...fresh().cards.slice(5))
+ s.detail??=false;s.minutes??=15
+ if(typeof s.detail!=='boolean'||!Number.isInteger(s.minutes)||s.minutes<1||s.minutes>120||(s.plan!=null&&!validPlan(s.plan)))throw Error('Invalid study preferences')
+ s.colour??=0;s.strict??=false;s.mixed??=false
+ const r=s.run
+ if(!Number.isInteger(s.colour)||!colours[s.colour]||typeof s.strict!=='boolean'||typeof s.mixed!=='boolean'||
+ (r&&((r.mixed&&(!r.shown||!Array.isArray(r.shown)))||(r.mode!=null&&!modes.includes(r.mode))||(r.spec!=null&&!specialties.includes(r.spec))||
+ (r.shown!=null&&(!Array.isArray(r.shown)||!r.shown.every(Number.isInteger)))||
+ (r.mode==='Mock'&&!Number.isSafeInteger(r.until)))))throw Error('Invalid options')
+ const validDate=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))
+ const item=id=>bank.find(q=>q.id===id)
+ const stamp=n=>Number.isSafeInteger(n)&&n>=0&&n<8e15
+ if(s.v!==1||!Number.isInteger(s.goal)||s.goal<1||s.goal>500||typeof s.dark!=='boolean'||!(s.exam===''||validDate(s.exam))||
+ !Array.isArray(s.saved)||!s.saved.every(item)||!Array.isArray(s.cards)||s.cards.length!==topics.length||
+ !s.cards.every(c=>stamp(c.due)&&stamp(c.interval)&&c.interval<=60)||
+ !Array.isArray(s.events)||!s.events.every(e=>(e.confidence==null||[0,1,2].includes(e.confidence))&&item(e.id)&&item(e.id).t===e.t&&validDate(e.date)&&stamp(e.at)&&validChoice(item(e.id),e.choice)&&e.ok===(e.choice===item(e.id).key)&&['',...errors].includes(e.error))||
+ (s.run!==null&&(![1,2,3,4,5,6,7,8,9,10].includes(s.run.size)||!Array.isArray(s.run.ids)||s.run.ids.length>s.run.size||!s.run.ids.every(item)||!item(s.run.current)||s.run.size>poolFor(r).length||!poolFor(r).some(q=>q.id===r.current)||new Set(r.ids).size!==r.ids.length||(r.ids.length===r.size&&r.ids.at(-1)!==r.current)||!s.run.ids.every((id,i)=>s.events.at(i-s.run.ids.length)?.id===id))))throw Error('Invalid backup')
+ if(s.report&&(!Array.isArray(s.report.indexes)||!s.report.indexes.every(i=>Number.isInteger(i)&&s.events[i])||!Number.isInteger(s.report.total)))throw Error('Invalid results')
+ return s
+}
+
+// A descriptive forgetting model. Successful retrievals separated in time add
+// more stability than immediate retries. No estimated pass probabilities.
+function memory(s,i,now=Date.now()){
+ const history=s.events.filter(e=>e.t===i)
+ const c=s.cards[i],last=history.at(-1)
+ let half=1,at=null,anchor=1
+ for(const e of history){
+  const elapsed=at===null?1:Math.max(0,(e.at-at)/day)
+  const gain=e.confidence===0?.25:e.confidence===2?1:.75
+  half=e.ok?Math.min(60,half*(1+gain*Math.min(1,elapsed/half))):e.confidence===2?.2:.4
+  anchor=!e.ok?.3:e.confidence===0?.6:e.confidence===1?.8:.95
+  at=e.at
+ }
+ if(c.reviewed!=null&&(at===null||c.reviewed>at)){
+  half=c.lapse?.15:Math.max(.25,c.interval)
+  anchor=c.lapse?.2:c.interval?.95:.65
+  at=c.reviewed
+ }
+ const score=at===null?null:anchor*Math.pow(.5,Math.max(0,now-at)/(half*day))
+ const risk=last&&!last.ok?(last.confidence===2?4:3):last?.confidence===0?2:0
+ return {score,half,risk,at}
+}
+function makePlan(s,minutes,now=Date.now()){
+ const mem=topics.map(t=>memory(s,t.id,now))
+ const gap=examGap(s,now),soon=gap>=0&&gap<=7
+ const items=bank.map(q=>{
+  const m=mem[q.t],last=s.events.filter(e=>e.id===q.id).at(-1)
+  const reason=last&&!last.ok?(last.confidence===2?'Confident miss':'Previous miss'):last?.confidence===0?'Guessed correctly':!last?(m.risk?'New case on a weak topic':'Unseen case'):'Spaced practice'
+  const priority=(last&&!last.ok?8:!last?5:last.confidence===0?4:0)+m.risk*(soon?2:1)+(1-(m.score??1))
+  return {id:q.id,t:q.t,cost:q.format==='SJT'?3:2,reason,priority}
+ })
+ for(const t of due(s,now)){
+  const m=mem[t.id]
+  items.push({t:t.id,cost:1,reason:m.at===null?'New card':'Due recall',priority:m.at===null?2:7+m.risk+(1-m.score)})
+ }
+ const steps=[]
+ let left=minutes
+ while(left>0){
+  const prev=steps.at(-1)
+  function weight(x){
+   const repeat=steps.slice(-2).some(a=>a.t===x.t)
+   const wantsCard=steps.length%3===2
+   return x.priority-(repeat?12:0)+(wantsCard&&!x.id?6:0)-(prev&&!prev.id&&!x.id?4:0)
+  }
+  const best=items.filter(x=>x.cost<=left).sort((a,b)=>weight(b)-weight(a))[0]
+  if(!best)break
+  items.splice(items.indexOf(best),1)
+  steps.push(best);left-=best.cost
+ }
+ return {minutes,steps,index:0}
+}
+function validPlan(p){
+ return p&&Number.isInteger(p.minutes)&&p.minutes>=1&&p.minutes<=120&&Array.isArray(p.steps)&&p.steps.length<=28&&Number.isInteger(p.index)&&p.index>=0&&p.index<=p.steps.length&&p.steps.every(x=>x&&Number.isInteger(x.t)&&topics[x.t]&&[1,2,3].includes(x.cost)&&typeof x.reason==='string'&&x.reason.length<50&&(x.id===undefined||bank.some(q=>q.id===x.id&&q.t===x.t)))
+}
+
+const icons={
+home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+cards:'M4 10h16v11H4z M6 6h12 M9 2h6',
+chart:'M4 20V10m8 10V4m8 16v-7',
+save:'M5 4Q5 3 7 3h10q2 0 2 1v17l-7-5-7 5Z',
+gear:'M9 4l1-2h4l1 2 3 2 2 .2 2 4-2 2 .1 3 1 2-3 3-3-1-2 1-1 2H9l-1-3-3-1-2 .1-1-4 2-2v-2L2 8l3-3 2 1Z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+calendar:'M3 6q0-1 2-1h14q2 0 2 1v14H3ZM7 3v4m10-4v4M3 10h18',
+arrow:'M4 12h16m-6-6 6 6-6 6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l9-9m-1 1-4 1 3 3z',
+fire:'M12 22C3 22 1 13 7 8q0 4 2 4 4-4 2-10 6 3 6 10l2-3C24 17 18 22 12 22Z',
+pulse:'M2 12h5l3-9 4 18 3-9h5',heart:'M12 21 3 12A6 6 0 0 1 12 4a6 6 0 0 1 9 8Z',
+drop:'M12 2Q4 12 5 16a7 7 0 0 0 14 0q1-4-7-14Z',
+brain:'M12 5C11 1 5 2 6 7Q1 8 4 13q-3 6 3 6 3 5 5 0 2 5 5 0 6 0 3-6 3-5-2-6 1-5-6-2v14M6 7l2 2m10-2-2 2M4 13h3m13 0h-3',
+cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',
+check:'M4 12l5 5L20 6',close:'M5 5l14 14M5 19 19 5'}
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'}
+
+// Local prototype only. No reviewer identity or publication authority.
+const fields=['topic','specialty','skill','stem','why','ref','url','author']
+const states=['Draft','Changes requested','Rejected','Approved','Expired']
+function requireReview(condition,message='Invalid question data'){
+ if(!condition)throw Error(message)
+}
+function cleanQuestion(raw){
+ const out={}
+ const string=x=>{
+  requireReview(typeof x==='string'&&x.trim()&&x.length<=4000,'Complete all fields using 1–4,000 characters each.')
+  return x.trim()
+ }
+ for(const k of fields)out[k]=string(raw[k])
+ for(const k of ['choices','reasons']){
+  requireReview(Array.isArray(raw[k])&&raw[k].length===5)
+  out[k]=raw[k].map(string)
+ }
+ requireReview(new Set(out.choices.map(x=>x.toLowerCase())).size===5,'Use five different answers.')
+ requireReview([1,2,3].includes(raw.difficulty)&&[0,1,2,3,4].includes(raw.key))
+ out.key=raw.key;out.difficulty=raw.difficulty
+ const url=new URL(out.url)
+ requireReview(url.protocol==='https:'&&!url.username&&!url.password,'Use a public HTTPS reference URL.')
+ out.url=url.href
+ return out
+}
+function draft(data,id,origin){
+ return {id,origin,versions:[{data:cleanQuestion(data),at:Date.now(),decision:null}]}
+}
+function seedReviews(){
+ return bank.filter(q=>!q.format).map(q=>{
+ const t=topics[q.t]
+ return draft({...q,...t,ref:'NICE '+t.guide+' §'+t.section,author:'Recall demo'},q.id,'Demo copy')
+ })
+}
+const latest=item=>item.versions.at(-1)
+function statusOf(item,now=Date.now()){
+ const d=latest(item).decision
+ return !d?'Draft':d.result==='Approved'&&now>=d.expires?'Expired':d.result
+}
+function amend(item,data){
+ const value=cleanQuestion(data)
+ requireReview(JSON.stringify(value)!==JSON.stringify(latest(item).data),'Change at least one field for a new version.')
+ item.versions.push({data:value,at:Date.now(),decision:null})
+}
+function decide(item,result,reviewer,note,checks,now=Date.now()){
+ const version=latest(item)
+ requireReview(!version.decision&&states.slice(1,4).includes(result),'Review only an undecided draft.')
+ reviewer=reviewer.trim();note=note.trim()
+ requireReview(reviewer&&reviewer.length<=80&&note&&note.length<=2000,'Add a reviewer alias and decision note.')
+ requireReview(reviewer.toLowerCase()!==version.data.author.toLowerCase(),'Use an independent reviewer alias.')
+ requireReview(result!=='Approved'||checks===true,'Confirm the review checks before approval.')
+ version.decision={result,reviewer,note,at:now,checks:checks===true,expires:result==='Approved'?now+180*86400000:null}
+}
+function importDrafts(raw){
+ const list=JSON.parse(raw)
+ requireReview(Array.isArray(list)&&list.length&&list.length<=100,'Select a JSON array of 1–100 questions.')
+ return list.map(q=>draft(q,crypto.randomUUID(),'Imported'))
+}
+function exportSet(items,approved=false){
+ return items.filter(x=>!approved||statusOf(x)==='Approved').map(x=>({
+ ...latest(x).data,id:x.id,origin:x.origin,revision:x.versions.length,decision:latest(x).decision,localOnly:true
+ }))
+}
+
+const connected=false
+let account=null,lastState='',writes=Promise.resolve(),failed=false,pending=0,reviewVersion
+const canEdit=()=>!connected||account?.role==='admin'
+const canReview=()=>!connected||account?.role==='clinician'
+async function api(route,data={}){
+ const r=await fetch('/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,account:account?.name})})
+ if(!r.ok)throw Error(({401:'Sign in again or check your details.',409:'A newer version exists. Reload before continuing.',403:'Permission denied.',429:'Try again in one minute.'})[r.status]||'Request failed. Check input and connection.')
+ return r.json()
+}
+function sync(){
+ const snapshot=JSON.stringify(s)
+ if(!account||failed||lastState===snapshot)return
+ lastState=snapshot;pending++
+ writes=writes.then(async()=>{
+  if(failed)return
+  account.revision=(await api('progress',{progress:JSON.parse(snapshot),revision:account.revision})).revision
+ }).catch(err=>{
+  failed=true;warning='Unsaved changes. Export a backup in Settings. '+err.message
+  render()
+ }).finally(()=>{pending--;const el=document.querySelector('#sync');if(el)el.textContent=syncLabel()})
+}
+function syncLabel(){return failed?'Unsaved':pending?'Saving…':'Saved'}
+if(connected)window.addEventListener('beforeunload',e=>{if(pending||failed){e.preventDefault();e.returnValue=true}})
+async function loginPage(){
+ try{
+ account=await api('me')
+ s=account.progress?restore(JSON.stringify(account.progress)):fresh()
+ lastState=JSON.stringify(s)
+ render()
+ }catch{
+ root.innerHTML=`<form id="login"><h1>Recall</h1><p>MSRA · Private workspace</p>
+ <label>Account<input name="name" required autocomplete="username"></label>
+ <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+ <button class="btn full">Sign in</button><p role="alert"></p></form>`
+ document.querySelector('#login').onsubmit=async e=>{
+ e.preventDefault()
+ try{await api('login',Object.fromEntries(new FormData(e.target)));location.reload()}
+ catch(err){e.target.querySelector('p[role]').textContent=err.message}
+ }
+ }
+}
+
+let focusCard=null,returnPage=3,mixReview=false,expanded=null,rank='',libraryOpen=false
+const modeOf=q=>q.format||'SBA'
+const summary=a=>a.length?a.filter(e=>e.ok).length+'/'+a.length+' · '+pct(a):'Unseen'
+function statLine(t){
+ const a=s.events.filter(e=>e.t===t.id)
+ return `<div class="detail"><div class="between"><b>${t.topic}</b><small>${summary(a)}</small></div>
+ <div class="between"><small>${a.filter(e=>!e.ok).length} missed</small>${btn('Recall card '+icon('arrow'),'focus:'+t.id,'link')}</div></div>`
+}
+function specialtyStats(){
+ return specialties.map((sp,i)=>{
+ const a=s.events.filter(e=>topics[e.t].specialty===sp)
+ const open=expanded===i
+ return btn('<span>'+sp+'</span><span>'+summary(a)+'　'+(open?'−':'+')+'</span>','expand:'+i,'fold','aria-expanded="'+open+'"')+
+ (open?topics.filter(t=>t.specialty===sp).map(statLine).join('')+btn('Practise '+sp,'special:'+i,'link'):'')
+ }).join('')
+}
+function topicSearch(){
+ return `<section><div class="between"><h3>Knowledge library</h3><small>${topics.length} topics</small></div>
+ <input id="find" class="full" aria-label="Search knowledge library" placeholder="Search conditions, terms or guidance">
+ <div id="entries">${entries('')}</div></section>`
+}
+function entries(query){
+ return topics.filter(t=>Object.values(t).join(' ').toLowerCase().includes(query.trim().toLowerCase())).map(t=>
+ `<details><summary>${t.topic} · ${t.guide}</summary><p>${t.back}</p><div class="between">${source(t)}${btn('Recall card','focus:'+t.id,'link')}</div></details>`).join('')||'<p>No matches</p>'
+}
+function choices(){
+ return `<section><div class="between"><h3>Choose a session</h3>${btn('Library','library','link')}</div>
+ <div class="wrap">${btn('Questions only','mix:0',s.mixed?'outline':'btn')}${btn('Questions + recall','mix:1',s.mixed?'btn':'outline')}</div>
+ <p>${s.mixed?'After every three questions, pause for an older due card if available. The last two topics are held back.':'Answer without flashcard interruptions. You can switch modes before the next block.'}</p>
+ ${[['Adaptive SBAs','14 questions · blocks of up to 10'],['Extended matching','3 linked headache cases · 6 options'],['Professional dilemmas','2 scenarios · rank 5 responses'],['Timed mini-mock','6 clinical SBAs · 6 minutes · feedback at end']].map(([title,desc],i)=>btn('<span>'+title+'<small>'+desc+'</small></span>'+icon('arrow'),'mode:'+i,'fold')).join('')}
+ <details><summary>Practise one specialty</summary><div class="wrap">${specialties.map((x,i)=>btn(x,'special:'+i,'outline')).join('')}</div></details></section>`
+}
+function preferences(){
+ return `<section><h3>Appearance</h3><div class="wrap">${colours.map((name,i)=>btn('<i data-c="'+i+'"></i>'+name,'colour:'+i,'swatch','aria-pressed="'+(i===s.colour)+'"')).join('')}</div>
+ <h3>Explanations</h3>${depthButtons()}<h3>Mistake reflection</h3><div class="wrap">${btn('Optional','strict:0',s.strict?'outline':'btn')}${btn('Required','strict:1',s.strict?'btn':'outline')}</div>
+ <small>Required mode asks for a reason before continuing untimed practice. Timed mocks stay uninterrupted. Reflections are personal and never sent to an analytics service.</small></section>`
+}
+function suggestPlan(){
+ const n=suggested(s)
+ if(n===null)return '<p>Choose a future exam date to see a suggested daily minimum.</p>'
+ return '<p>'+examGap(s)+' days left · Suggested minimum '+n+' questions a day (~'+duration(n)+'). This covers unseen items plus two attempts per recently missed topic, keeping your chosen target as a floor. Include EMQs and rankings via Practice.</p>'+(n>s.goal?btn('Use '+n+' questions','goal:'+n,'outline'):'')
+}
+function feedback(e,q,idx,required){
+ const advice=['Close the explanation and recall the missing fact.','Which clue changes the decision between your top two options?','Restate exactly what the question asks, including timing and units.','Name the two strongest options. What single fact separates them?']
+ const reflection=e.ok?'':`<div class="reflect"><div class="between"><h3>Why did you miss it?</h3><small>${required?'Required':'Optional'}</small></div>
+ <div class="tags">${errors.map((x,i)=>btn(['Knowledge gap','Reasoning error','Misread','Guess / unsure'][i],(idx===s.events.length-1?'error:':'tag'+idx+':')+i,e.error===x?'btn':'outline','aria-pressed="'+(x===e.error)+'"')).join('')}</div>
+ <small>${e.error?advice[errors.indexOf(e.error)]:'Choose the closest reason to update your mistake log.'}</small></div>`
+ return `<div class="feedback"><h3>${e.ok?'Correct':'Incorrect · Card due now'}</h3>${e.confidence!=null?'<small>Confidence · '+certainties[e.confidence]+'</small>':''}${reflection}${explanation(q,e,idx)}</div>`
+}
+function ranked(q,e){
+ const order=e?e.choice:rank
+ const names=x=>x.split('').map(i=>'ABCDE'[i]).join(' → ')
+ return '<p>Tap from most to least appropriate. Tap a ranked option again to remove it.</p>'+
+ q.choices.map((c,i)=>btn('<b>'+(order.includes(i)?order.indexOf(String(i))+1:'–')+'</b>'+'ABCDE'[i]+'. '+c,'rank:'+i,'option '+(order.includes(i)?'chosen':''),e?'disabled':'')).join('')+
+ (e?'<p>Your order · '+names(order)+'<br><b>Illustrative order · '+names(q.key)+'</b><br>Exact match only. No official MSRA marks.</p>':btn('Clear order','clear','link'))
+}
+function questionPage(){
+ const r=s.run,q=lookup(r.current),t=topics[q.t],done=r.ids.includes(q.id),e=done?s.events.at(-1):null,picked=done?e.choice:selection
+ const mock=r.mode==='Mock',required=s.strict&&done&&!e.ok
+ const last=r.ids.length===r.size
+ const canSubmit=q.format==='SJT'?rank.length===5:selection!==null
+ const previous=s.events.slice(0,done?-1:undefined).filter(x=>x.t===q.t).at(-1)
+ return `<section class="panel"><div class="between">${r.planned?stepLabel():'<b>Question '+(r.ids.length+Number(!done))+' of '+r.size+'</b>'}${mock?'<b id="clock">'+clockText()+'</b>':btn(icon('save')+(s.saved.includes(q.id)?'Saved':'Save'),'save:'+q.id,'link')}</div>
+ <div class="track"><div style="width:${100*r.ids.length/r.size}%"></div></div>
+ <small>Demo ${modeOf(q)} · ${t.specialty} · Level ${q.difficulty} ${!mock&&previous&&!previous.ok?'· Revisiting a miss':''}</small>
+ ${q.format==='EMQ'?'<p>Headache matching set · Each option can be used once, more than once or never.</p>':''}
+ <h3 class="stem">${q.stem}</h3>
+ ${q.format==='SJT'?ranked(q,e):q.choices.map((c,i)=>btn('<b>'+String.fromCharCode(65+i)+'</b>'+c+(done&&i===q.key?' ✓ Correct':done&&i===picked?' ✕ Your choice':''),'pick:'+i,'option '+(done&&i===q.key?'good':picked===i?done?'bad':'chosen':''),done?'disabled':'aria-pressed="'+(picked===i)+'"')).join('')}
+ ${!done&&!mock?preAnswer():''}
+ ${done?feedback(e,q,s.events.length-1,required)+btn((r.planned?'Continue plan':last?(today()<s.goal&&r.size>1?'Finish block':'Finish session'):'Next question')+icon('arrow'),'next','btn full',required&&!e.error?'disabled':''):btn(mock?'Submit and continue':'Check answer','submit','btn full',canSubmit?'':'disabled')}
+ ${btn(mock?'Finish mock early':r.planned?'Pause plan':'End session','end','link',required&&!e.error?'disabled':'')}</section>`
+}
+function clockText(){
+ const seconds=Math.max(0,Math.ceil((s.run.until-Date.now())/1000))
+ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+function finishMock(){
+ const r=s.run
+ s.report={indexes:r.ids.map((_,i)=>s.events.length-r.ids.length+i),total:r.size}
+ s.run=null;page=3;selection=null;libraryOpen=false
+}
+function byFormat(){
+ return '<section><h3>Question formats</h3>'+['SBA','EMQ','SJT'].map((m,i)=>{
+ const events=s.events.filter(e=>modeOf(lookup(e.id))===m)
+ return '<div class="between detail"><b>'+['Single best answer','Extended matching','Ranking · exact order'][i]+'</b><small>'+summary(events)+'</small></div>'
+ }).join('')+'<small>Rankings use exact matches to a proposed order. Combined accuracy is a practice measure only.</small></section>'
+}
+function resultsPanel(){
+ if(!s.report)return ''
+ const {indexes,total}=s.report
+ return `<section><h3>Latest timed mini-mock</h3><p>${indexes.filter(i=>s.events[i].ok).length} / ${total} correct · ${total-indexes.length} unanswered</p>
+ ${indexes.map((i,j)=>{
+ const e=s.events[i],q=lookup(e.id)
+ return '<details><summary>'+(j+1)+'. '+topics[q.t].topic+' · '+(e.ok?'Correct':'Incorrect')+'</summary><p>'+q.stem+'</p><p>Your answer · '+q.choices[e.choice]+'<br>Correct · '+q.choices[q.key]+'</p>'+feedback(e,q,i,false)+'</details>'
+ }).join('')}</section>`
+}
+function advance(){
+ clearThought();if(s.run.planned&&s.plan){finishStep();return}
+ const r=s.run
+ selection=null;rank=''
+ if(r.ids.length<r.size){
+ r.current=next(s).id
+ const id=mixCard(s)
+ if(id!==null){r.shown.push(id);focusCard=cardId=id;mixReview=true;flip=false;page=2}
+ }else if(r.mode==='Mock')finishMock()
+ else{s.run=null;page=today()<s.goal&&r.size>1?0:3}
+}
+function checkTimer(){
+ if(s.run?.mode!=='Mock')return false
+ if(Date.now()>=s.run.until){finishMock();persist();render();window.scrollTo(0,0);return true}
+ const el=document.getElementById('clock');if(el)el.textContent=clockText()
+ return false
+}
+setInterval(checkTimer,500)
+
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+let confidence=null,note='',noteFor=-1,plannedCard=false
+const certainties=['Guess','Unsure','Confident']
+function clearThought(){
+ confidence=null;note='';noteFor=-1
+}
+function preAnswer(){
+ return `<div class="thought"><div class="between"><b>How sure are you?</b><small>Optional</small></div>
+ <div class="segments">${certainties.map((x,i)=>btn(x,'sure:'+i,confidence===i?'btn':'outline','aria-pressed="'+(confidence===i)+'"')).join('')}</div>
+ <details ${note?'open':''}><summary>Explain your reasoning</summary><small>Which clue decided it? What did you rule out? This note stays in memory on this screen. Use fictional cases only.</small>
+ <textarea id="note" maxlength="600" autocomplete="off" placeholder="I chose this because…">${esc(note)}</textarea></details></div>`
+}
+function depthButtons(){
+ return '<div class="segments">'+['Short','Detailed'].map((x,i)=>btn(x,'depth:'+i,s.detail===!!i?'btn':'outline','aria-pressed="'+(s.detail===!!i)+'"')).join('')+'</div>'
+}
+function explanation(q,e,idx){
+ const title=q.format==='SJT'?'Illustrative order · '+q.key.split('').map(i=>'ABCDE'[i]).join(' → '):'Answer · '+q.choices[q.key]
+ const mismatch=q.format==='SJT'?[...q.key].findIndex((v,i)=>e.choice[i]!==v):-1
+ const selected=q.format==='SJT'?+e.choice[mismatch]:e.choice
+ const correction=e.ok?'':'<b>'+(mismatch<0?'Your choice':'First difference at rank '+(mismatch+1))+' · '+q.choices[selected]+'</b><p>'+q.reasons[selected]+'</p>'
+ return `<div class="lesson" data-idx="${idx}">${depthButtons()}<h3>${title}</h3>
+ ${s.detail?'<p>'+q.decision+'</p>'+correction+'<b>What separates the options?</b><p>'+q.contrast+'</p>':'<p>'+q.why+'</p>'}
+ ${noteFor===idx&&note?'<div class="reflection"><b>Your reasoning</b><p>'+esc(note)+'</p>${noteCheck(q,note)}<br><small>Keyword prompt only. Your reasoning is not graded.</small></div>':''}
+ <details><summary>Review every option</summary>${q.reasons.map((x,i)=>'<p><b>'+q.choices[i]+'</b> — '+x+'</p>').join('')}</details>
+ <details class="coach"><summary>Study tutor · test my reasoning</summary>
+ <p>${q.probe}</p><small>Try answering aloud first.</small>
+ <div class="wrap">${['Show answer','Why this choice?','Compare alternatives','Guidance'].map((x,i)=>btn(x,'coach:'+i,'outline')).join('')}</div>
+ <div class="thread" aria-live="polite"></div>
+ <form class="ask"><label>Ask about this case<input required autocomplete="off" maxlength="240" class="full" placeholder="Why not option B?"></label><button class="btn full">Ask tutor</button></form>
+ <small>Local guide using prepared answers. No patient details. Free text stays on this page.</small>
+ ${connected&&account?.model?btn('AI follow-up','model','outline full'):''}</details>
+ ${source(topics[q.t])} · ${q.id} · ${q.status}</div>`
+}
+function tutorReply(q,query){
+ const input=query.trim().toLowerCase(),t=topics[q.t]
+ const match=input.match(/^(?:why (?:not )?|explain )?(?:option |answer )?([a-f])\s*\??$/)
+ if(match){
+ const i='abcdef'.indexOf(match[1])
+ if(q.choices[i])return q.choices[i]+' — '+q.reasons[i]
+ }
+ const exact=q.choices.findIndex(c=>input.includes(c.toLowerCase()))
+ if(exact>=0)return q.reasons[exact]
+ if(/^(show answer|answer|reveal)$/.test(input))return q.response
+ if(/^(guidance|guideline|nice|gmc|reference|source)/.test(input))return t.back
+ if(/^(compare|alternatives|contrast|why not the other)/.test(input))return q.contrast
+ if(/^(why this|why is that|explain this|reasoning|why\??$)/.test(input))return q.decision
+ if(/^(quiz|test|ask me|hint)/.test(input))return q.probe
+ return 'I cannot verify that from this case. Try “Explain option A”, “Guidance” or “Test me”, or open the linked source.'
+}
+function chat(host,prompt,reply){
+ const row=document.createElement('div'),title=document.createElement('b'),text=document.createElement('p')
+ title.textContent=prompt;text.textContent=reply
+ row.append(title,text);host.querySelector('.thread').append(row)
+ row.scrollIntoView({block:'nearest'})
+}
+function calibration(){
+ const rated=s.events.filter(e=>e.confidence!=null)
+ return `<section><h3>Confidence & accuracy</h3>
+ ${certainties.map((x,i)=>'<div class="between detail"><b>'+x+'</b><small>'+summary(rated.filter(e=>e.confidence===i))+'</small></div>').join('')}
+ <p>${rated.filter(e=>!e.ok&&e.confidence===2).length} confident misses · ${rated.filter(e=>e.ok&&e.confidence===0).length} correct guesses</p>
+ <details><summary>Estimated recall by topic</summary><p>Illustrative estimates based on answers, confidence, recall grades and elapsed time. These are not validated probabilities or exam predictions.</p>
+ ${topics.map(t=>{
+ const m=memory(s,t.id)
+ return '<div class="between detail"><b>'+t.topic+'</b><small>'+(m.score==null?'Unseen':Math.round(m.score*100)+'% · '+m.half.toFixed(1)+'d half-life')+'</small></div>'
+ }).join('')}</details></section>`
+}
+function stepLabel(){
+ return s.plan?'<small>Study plan · '+(s.plan.index+1)+' of '+s.plan.steps.length+'</small>':''
+}
+function planner(){
+ const p=s.plan||makePlan(s,s.minutes)
+ const n=p.steps.filter(x=>x.id).length,used=p.steps.reduce((sum,x)=>sum+x.cost,0)
+ const topicsInPlan=[...new Set(p.steps.map(x=>topics[x.t].topic))]
+ return `<section class="planner"><div class="between"><h3>${s.plan?'Your study plan':'Time available'}</h3><small>~${used} min</small></div>
+ ${s.plan?'<p>'+p.index+' of '+p.steps.length+' completed</p>':'<div class="wrap">'+[5,15,30,45,60].map(m=>btn(m+' min','minutes:'+m,s.minutes===m?'btn':'outline')).join('')+'</div>'}
+ <b>${n} questions · ${p.steps.length-n} cards</b><p>${topicsInPlan.slice(0,3).join(' · ')}${topicsInPlan.length>3?' + '+(topicsInPlan.length-3)+' more':''}</p>
+ ${p.minutes-used>=2?'<small>Limited by the available demo items. Each item appears once at most.</small>':''}
+ <details><summary>See the plan</summary><small>Estimates allow two minutes per clinical case, three per ranking and one per card. Weak topics gain priority in the final week.</small>
+ ${p.steps.map((x,i)=>'<div class="detail">'+(i<p.index?'✓ ':i+1+'. ')+topics[x.t].topic+' · '+(x.id?modeOf(lookup(x.id)):'Card')+'<br><small>'+esc(x.reason)+' · '+x.cost+' min</small></div>').join('')}</details>
+ ${btn((s.plan?'Continue plan':'Start plan')+icon('arrow'),'plan','btn full')}${s.plan?btn('Discard remaining plan','discard','link'):''}</section>`
+}
+function runStep(){
+ const p=s.plan,step=p.steps[p.index]
+ clearThought();rank='';selection=cardId=focusCard=null;plannedCard=mixReview=flip=false
+ if(!step){s.plan=null;page=3;return}
+ if(step.id){
+ start(step.id);s.run.planned=true
+ }else{
+ plannedCard=true;page=2;focusCard=cardId=step.t
+ }
+}
+function finishStep(){
+ s.plan.index++;s.run=null;runStep()
+}
+async function askModel(host,q,button){
+ button.disabled=true
+ try{
+ const {target}=await api('tutor',{id:q.id})
+ const follow={probe:q.probe,contrast:'Which alternative fits some clues but fails on a key detail?',recall:topics[q.t].front}
+ chat(host,'AI-selected question',follow[target])
+ const reveal=btn('Check follow-up','revealCoach:'+target,'outline')
+ host.querySelector('.thread').insertAdjacentHTML('beforeend',reveal)
+ }catch{chat(host,'Study tutor','Model unavailable or limit reached. Use the local prompts and linked guidance.')}
+ finally{button.disabled=false}
+}
+
+const root=document.querySelector('#app'),key='recall.msra.v1'
+let s=fresh(),page=0,selection=null,flip=false,cardId=null,warning='',group='specialty',locked=false
+if(!connected)try{const raw=localStorage.getItem(key);if(raw)s=restore(raw);localStorage.setItem(key,JSON.stringify(s))}
+catch{warning='Storage unavailable or unreadable. Changes are temporary. Export a backup before leaving.';locked=true}
+function persist(){
+ if(connected)return sync()
+ if(!locked)try{localStorage.setItem(key,JSON.stringify(s))}catch{warning='Could not save changes. Export a backup now.'}
+}
+const nav=['Dashboard','Practice','Flashcards','Performance','Bookmarks','Settings']
+const glyph=['home','book','cards','chart','save','gear']
+const btn=(label,action,cls='btn',extra='')=>`<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`
+const today=()=>s.events.filter(e=>e.date===dateKey()).length
+const pct=a=>a.length?Math.round(a.filter(e=>e.ok).length*100/a.length)+'%':'—'
+const lookup=id=>bank.find(q=>q.id===id)
+const source=t=>`<a target="_blank" rel="noopener noreferrer" href="${t.url}">${t.guide==='GMC'?'':'NICE '}${t.guide} §${t.section} ↗</a>`
+function render(){
+ const remaining=Math.round((Date.parse(s.exam)-Date.parse(dateKey()))/day)
+ const exam=!s.exam?'Set exam date':remaining>0?remaining+' days to MSRA':remaining===0?'Exam today':'Update exam date'
+ root.className=s.dark?'dark':''
+ root.dataset.c=s.colour
+ if(s.run?.mode==='Mock'){
+ root.innerHTML='<main class="exam"><header><h1>Timed mini-mock</h1></header>'+questionPage()+'<footer>Unvalidated demo · Six minutes · Only submitted answers count</footer></main>'
+ return
+ }
+ const dueN=due(s).length
+ root.innerHTML=`<aside><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 32V4h17a10 10 0 0 1 5 19l8 9H22L13 19h6a4 4 0 0 0 0-8h-8v21z" fill="currentColor"/><circle cx="31" cy="5" r="4" fill="#ff5426"/></svg>Recall</div>
+ <div class="course">MSRA <small>Demo</small></div>
+ <nav>${nav.map((n,i)=>btn(icon(glyph[i])+'<span class="wide">'+n+'</span><span class="short">'+['Home','Practice','Cards','Stats','Saved','Settings'][i]+'</span>'+(i===2&&dueN?'<b>'+dueN+'</b>':''),'go:'+i,page===i?'active':'','aria-label="'+n+'"')).join('')}</nav>
+ <div class="bottom">${canReview()||canEdit()?btn(icon('check')+'Clinical review','review','plain'):''}${btn(icon(s.dark?'sun':'moon')+(s.dark?'Light':'Dark')+' mode','theme','plain')}<small>${connected?account.role:'Local profile'} · v0.5</small></div></aside>
+ <main>${connected?'<div class="between account"><small>'+account.name+' · <span id="sync">'+syncLabel()+'</span></small>'+btn('Sign out','logout','link')+'</div>':''}<header><div><div class="over">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</div><h1>${nav[page]}</h1></div>${btn(icon('calendar')+exam,'go:5','outline')}</header>
+ ${warning?'<p role="alert">'+warning+'</p>':''}
+ ${[dashboard,practice,cards,performancePage,saved,settings][page]()}
+ <footer>MSRA demo · Unvalidated educational content · No clinical review yet · For revision only</footer></main>`
+}
+function blockSize(){
+ return Math.min(10,today()>=s.goal?s.goal:s.goal-today())
+}
+function duration(n){
+ const m=n*2
+ return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'')
+}
+function hero(){
+ const n=today(),r=s.run,size=r?r.size:blockSize()
+ const week=Array.from({length:7},(_,i)=>{
+  const d=new Date();d.setDate(d.getDate()+i-6)
+  return {day:d.toLocaleDateString('en-GB',{weekday:'short'}),n:s.events.filter(e=>e.date===dateKey(d)).length}
+ })
+ const max=Math.max(s.goal,...week.map(x=>x.n))
+ return `<section class="hero"><div class="copy">
+ <div class="between"><b>Daily target</b>${btn('Edit target','go:5','link')}</div>
+ <div class="big">${n}<span> / ${s.goal}</span></div>
+ <div class="track"><div style="width:${Math.min(100,100*n/s.goal)}%"></div></div>
+ <p>${r?r.ids.length+' of '+r.size+' in this session':n>=s.goal?'Target reached · Keep practising':(s.goal-n)+' questions left · ~'+duration(s.goal-n)}</p>
+ ${btn((r?'Resume session':n>=s.goal?'Extra practice':'Start session')+icon('arrow'),'start')}
+ ${!r?btn(s.mixed?'With recall · Change':'Questions only · Change','go:1','link change'):''}
+ </div><div class="activity"><div class="between"><b>Last 7 days</b><small>${week.reduce((a,x)=>a+x.n,0)} answered</small></div>
+ <div class="columns">${week.map(x=>'<div><small>'+x.n+'</small><div class="column"><div style="height:'+100*x.n/max+'%"></div></div>'+x.day+'</div>').join('')}</div></div></section>`
+}
+function stats(){
+ const seen=new Set(),first=s.events.filter(e=>!seen.has(e.id)&&seen.add(e.id))
+ return '<div class="stats">'+[['Accuracy',pct(s.events),s.events.length+(s.events.length===1?' answer':' answers')],['First pass',pct(first),first.length+' of '+bank.length+' seen'],['Streak',streak(s),'day'+(streak(s)===1?'':'s')]].map(([l,v,u])=>`<section><small>${l}</small><strong>${v}</strong><small>${u}</small></section>`).join('')+'</div>'
+}
+function breakdown(k){
+ if(page===3&&k==='specialty')return specialtyStats()
+ if(page===3&&k==='topic')return topics.map(statLine).join('')
+ const names=[...new Set(topics.map(t=>t[k]))]
+ return names.map((name,i)=>{
+ const a=s.events.filter(e=>topics[e.t][k]===name)
+ return `<div class="row"><i class="tone${i%4}">${icon(k==='specialty'?['brain','heart','drop','cross','pulse','book'][i]:'book')}</i><div class="grow"><div class="between"><b>${name}</b><small>${a.length? a.filter(e=>e.ok).length+'/'+a.length+' · '+pct(a):'Unseen'}</small></div><div class="track"><div style="width:${a.length?pct(a):0}"></div></div></div></div>`
+ }).join('')
+}
+function dashboard(){
+ const count=due(s).length
+ return hero()+(s.plan&&!s.run?planner():'')+(suggested(s)>s.goal?'<section>'+suggestPlan()+'</section>':'')+stats()+`<div class="grid"><section><div class="between"><h3>Specialty progress</h3>${btn('View all '+icon('arrow'),'go:3','link')}</div>${breakdown('specialty')}</section>
+ <section class="deck"><div class="between"><h3>Flashcards</h3>${icon('cards')}</div>
+ <strong>${count}</strong><small>Due for review</small>
+ <div class="between"><small>New</small><b>${s.cards.filter(c=>!c.due).length}</b></div>
+ <div class="between"><small>Scheduled later</small><b>${s.cards.length-count}</b></div>
+ ${btn((count?'Review cards':'View schedule')+icon('arrow'),'go:2','outline full')}</section></div>`
+}
+function start(id,mode='SBA',spec=null){
+ if(!s.run||id||spec){
+ clearThought()
+ if(s.run&&!confirm('End this session and keep submitted answers?'))return
+ if(id)mode=modeOf(lookup(id))
+ const r={ids:[],mode,spec,shown:[],mixed:s.mixed&&mode==='SBA'&&!id}
+ const pool=poolFor(r)
+ r.size=id?1:mode==='Mock'?6:mode==='SBA'&&!spec?blockSize():Math.min(10,pool.length)
+ if(mode==='Mock')r.until=Date.now()+360000
+ s.run=r
+ r.current=id||next(s).id
+ }
+ selection=null;rank='';page=1;libraryOpen=false
+}
+function practice(){
+ if(s.run)return questionPage()
+ return libraryOpen?btn('← Practice','library','link')+topicSearch():planner()+choices()+hero()
+}
+function cards(){
+ const queue=due(s),t=topics[cardId]||queue[0]
+ if(!t)return topicSearch()+'<section><h2>All caught up</h2><p>Next reviews in local time</p>'+topics.map(x=>'<p>'+x.topic+' · '+new Date(s.cards[x.id].due).toLocaleString('en-GB')+'</p>').join('')+btn('Check again','go:2')+'</section>'
+ cardId=t.id
+ return `<section class="panel"><div class="between"><b>${t.specialty}</b><small>${plannedCard?'Planned recall':mixReview?'Mixed recall':focusCard!==null?'Targeted recall':queue.length+' due'}</small></div>${plannedCard?stepLabel():''}<div class="between"><small>${s.cards[t.id].lapse?'Relearning':s.cards[t.id].reviewed?'Review':'New concept'}</small>${focusCard!==null?btn(plannedCard?'Pause plan':mixReview?'Skip and continue':'Back','return','link'):''}</div><div class="recall">${icon('cards')}<h2>${t.front}</h2>${flip?'<p>'+t.back+'</p>'+source(t):'<p>Recall your answer before revealing it.</p>'}</div>
+ ${flip?'<div class="wrap">'+['Again','Hard','Good','Easy'].map((x,i)=>{
+ 
+ return btn(x+' · '+cardLabel(s,t.id,i),'grade:'+i,i===2?'btn':'outline')
+ }).join('')+'</div>':btn('Reveal answer','flip','btn full')}<small>Early successful recall keeps your existing due date. A miss brings review forward.</small></section>${focusCard===null?topicSearch():''}`
+}
+function performancePage(){
+ return stats()+resultsPanel()+`<section><h3>Accuracy by ${group==='skill'?'competency':group}</h3><div class="wrap">${['specialty','topic','skill'].map((x,i)=>btn(['Specialty','Condition','Competency'][i],'group:'+x,x===group?'btn':'outline')).join('')}</div>${breakdown(group)}</section>${byFormat()}${calibration()}
+ <section><h3>Last seven days</h3><div class="week">${Array.from({length:7},(_,i)=>{
+ const d=new Date();d.setDate(d.getDate()+i-6)
+ const a=s.events.filter(e=>e.date===dateKey(d))
+ return '<div><b>'+pct(a)+'</b><div class="bar"><div style="height:'+(a.length?pct(a):0)+'"></div></div>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'<br>'+a.length+' Q</div>'
+ }).join('')}</div><p>All attempts count, including retries. These results cannot predict an MSRA score.</p>
+ <h3>Mistake log</h3>${[...errors,'Unclassified'].map((x,i)=>'<p>'+x+' · '+s.events.filter(e=>!e.ok&&e.error===(errors[i]||'')).length+'</p>').join('')}</section>`
+}
+function saved(){
+ return s.saved.length?s.saved.map(id=>`<section><h3>${topics[lookup(id).t].topic}</h3><p>${lookup(id).stem}</p>${btn('Practise','retry:'+id)} ${btn('Remove','save:'+id,'link')}</section>`).join(''):'<section><h3>No bookmarks yet</h3><p>Use Save during practice to revisit a question here.</p>'+btn('Start practice','start')+'</section>'
+}
+function settings(){
+ return `<section><h3>Study plan</h3><p><label>Exam date <input id="date" type="date" value="${s.exam}"></label></p>${suggestPlan()}<b>Daily question goal</b><div class="wrap">${[3,5,10,15,30,60,90,120,180].map(n=>btn(n+' · ~'+duration(n),'goal:'+n,s.goal===n?'btn':'outline')).join('')}</div><form id="custom" class="wrap"><label>Custom questions <input name="count" type="number" min="1" max="500" value="${s.goal}" required></label><button class="btn">Set target</button></form>
+ <p>${s.goal} questions · About ${duration(s.goal)} per day at two minutes each. Choose 1–500 questions. Sessions use up to ten questions. The demo has 14 SBAs, 3 EMQs and 2 rankings. Longer plans repeat cases. Your current block stays unchanged.</p>${btn(icon(s.dark?'sun':'moon')+'Switch to '+(s.dark?'light':'dark')+' mode','theme','outline')}</section>
+ ${preferences()}
+ ${canEdit()||canReview()?`<section><h3>Editorial tools</h3><p>${connected?'Shared clinical review queue.':'Manage question drafts and rehearse approval decisions locally.'}</p>${btn('Clinical review'+icon('arrow'),'review','outline')}</section>`:''}
+ <section><h3>Progress</h3><p>${connected?'Saved on the private server. Reload to retrieve changes from another device.':'Only stored in this browser on this device. Clearing site data can erase progress.'} Keep exported JSON private. Import only your own backups.</p><div class="wrap">${btn('Export backup','export')}${btn('Restore backup','import','outline')}<input type="file" hidden id="file" accept=".json"></div></section>`
+}
+root.onsubmit=e=>{
+ if(e.target.matches('form.ask')){
+ e.preventDefault()
+ const host=e.target.closest('.lesson'),field=e.target.querySelector('input')
+ const q=lookup(s.events[+host.dataset.idx].id)
+ chat(host,field.value,tutorReply(q,field.value));field.value='';return
+ }
+ if(e.target.id!=='custom')return
+ e.preventDefault()
+ s.goal=+e.target.elements.count.value;persist();render()
+}
+root.oninput=e=>{
+ if(e.target.id==='note')note=e.target.value
+ if(e.target.id==='find')document.querySelector('#entries').innerHTML=entries(e.target.value)
+}
+root.onchange=async e=>{
+ if(e.target.id==='date'){s.exam=e.target.value;alignCards(s);persist();render()}
+ if(e.target.id==='file'&&e.target.files.length){
+ try{const f=e.target.files[0];if(f.size>5000000)throw Error()
+ const data=restore(await f.text())
+ if(confirm('Replace progress with this backup?')){clearThought();plannedCard=false;s=data;selection=cardId=focusCard=null;flip=mixReview=false;persist();render()}}
+ catch{alert('Invalid or oversized backup. Use a Recall JSON export under 5 MB.')}
+ }
+}
+root.onclick=e=>{
+ const button=e.target.closest('button');if(!button?.dataset.action)return
+ const [a,b]=button.dataset.action.split(':'),r=s.run
+ if(checkTimer())return
+ if(a.startsWith('tag')){
+ const idx=+a.slice(3);s.events[idx].error=errors[+b]
+ persist();
+ const container=button.closest('.feedback')
+ container.outerHTML=feedback(s.events[idx],lookup(s.events[idx].id),idx,false)
+ return
+ }
+ if(a==='revealCoach'){
+ const host=button.closest('.lesson'),q=lookup(s.events[+host.dataset.idx].id)
+ chat(host,'Check your reasoning',{probe:q.response,contrast:q.contrast,recall:topics[q.t].back}[b]);button.remove();return
+ }
+ if(a==='coach'||a==='model'){
+ const host=button.closest('.lesson'),q=lookup(s.events[+host.dataset.idx].id)
+ if(a==='coach')chat(host,button.textContent,tutorReply(q,button.textContent))
+ else askModel(host,q,button)
+ return
+ }
+ switch(a){
+ case 'depth':{
+ s.detail=!!+b
+ const el=button.closest('.lesson')
+ if(el){const idx=+el.dataset.idx,ev=s.events[idx];el.outerHTML=explanation(lookup(ev.id),ev,idx);persist();return}
+ break}
+ case 'sure':confidence=confidence===+b?null:+b;break
+ case 'minutes':s.minutes=+b;break
+ case 'plan':s.plan??=makePlan(s,s.minutes);runStep();break
+ case 'discard':s.plan=null;plannedCard=false;break
+ case 'mode':start(null,modes[+b]);break
+ case 'special':start(null,specialties[+b]==='Professional dilemmas'?'SJT':'SBA',specialties[+b]);break
+ case 'rank':rank=rank.includes(b)?rank.replace(b,''):rank+b;break
+ case 'clear':rank='';break
+ case 'colour':s.colour=+b;break
+ case 'strict':s.strict=!!+b;break
+ case 'mix':s.mixed=!!+b;break
+ case 'library':libraryOpen=!libraryOpen;break
+ case 'expand':expanded=expanded===+b?null:+b;break
+ case 'focus':returnPage=page;cardId=focusCard=+b;flip=mixReview=false;page=2;break
+ case 'return':page=plannedCard?1:mixReview?1:returnPage;plannedCard=false;cardId=focusCard=null;mixReview=flip=false;break
+ case 'logout':
+ if((failed||pending)&&!confirm('Leave with unsaved progress?'))return
+ writes.then(()=>api('logout')).then(()=>{failed=false;location.reload()}).catch(()=>alert('Sign out failed.'));return
+ case 'review':openReviews();return
+ case 'go':clearThought();plannedCard=false;page=+b;selection=cardId=focusCard=null;mixReview=flip=libraryOpen=false;rank='';break
+ case 'start':start();break
+ case 'retry':start(b);break
+ case 'goal':s.goal=+b;break
+ case 'theme':s.dark=!s.dark;break
+ case 'group':group=b;break
+ case 'save':s.saved=s.saved.includes(b)?s.saved.filter(id=>id!==b):s.saved.concat(b);break
+ case 'pick':selection=+b;break
+ case 'submit':noteFor=s.events.length;submit(s,lookup(r.current),r.mode==='SJT'?rank:selection,Date.now(),r.mode==='Mock'?null:confidence);confidence=null;if(r.mode==='Mock')advance();break
+ case 'error':{
+ const ev=s.events.at(-1);ev.error=errors[+b]
+ if(button.closest('details')){persist();button.closest('.feedback').outerHTML=feedback(ev,lookup(ev.id),s.events.length-1,false);return}
+ break}
+ case 'next':advance();break
+ case 'end':
+ if(r.mode==='Mock'){if(!confirm('Submit your completed answers and end the mock?'))return;finishMock();break}
+ if(r.planned&&s.plan){if(r.ids.length)s.plan.index++;if(s.plan.index>=s.plan.steps.length)s.plan=null;page=1}else page=3;clearThought();s.run=null;break
+ case 'flip':flip=true;break
+ case 'grade':grade(s,cardId,+b);if(plannedCard&&s.plan){finishStep();break}if(focusCard!==null)page=mixReview?1:returnPage;flip=mixReview=false;cardId=focusCard=null;break
+ case 'export':{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));link.download='Recall-'+dateKey()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);return}
+ case 'import':document.querySelector('#file').click();return
+ }
+ persist();render()
+ if(['go','plan','start','next','end','grade','retry','focus','mode','special','return','library'].includes(a))window.scrollTo(0,0)
+ else if(a==='submit')r.mode==='Mock'?window.scrollTo(0,0):document.querySelector('.feedback').scrollIntoView({block:'start'})
+ else document.querySelector('[data-action="'+button.dataset.action+'"]')?.focus({preventScroll:true})
+}
+if(connected)loginPage();else render()
+
+const reviewKey='recall.review.v2'
+const dialog=document.createElement('dialog')
+dialog.setAttribute('aria-label','Clinical review')
+root.append(dialog)
+let records,rawStore,index=-1,filter='',query='',changed=false
+const action=(name,text,style='outline')=>`<button type="button" class="${style}" data-review="${name}">${text}</button>`
+const when=at=>new Date(at).toLocaleDateString('en-GB')
+async function openReviews(){
+ try{
+ if(connected){
+ const shared=await api('editor')
+ records=shared.items;reviewVersion=shared.revision
+ }else{
+ rawStore=localStorage.getItem(reviewKey)
+ records=rawStore?JSON.parse(rawStore):seedReviews()}
+ for(const r of records)for(const v of r.versions)cleanQuestion(v.data)
+ filter=query=''
+ if(!dialog.isConnected)root.append(dialog)
+ queuePage()
+ dialog.showModal()
+ }catch{alert('Could not load local review storage. No changes made.')}
+}
+async function commitReview(change){
+ if(connected){
+ dialog.inert=true
+ try{
+ const shared=await api('editor',{...change,revision:reviewVersion})
+ records=shared.items;reviewVersion=shared.revision;changed=false
+ }finally{dialog.inert=false}
+ return
+ }
+ const copy=structuredClone(records)
+ change(copy)
+ const raw=JSON.stringify(copy)
+ requireReview(localStorage.getItem(reviewKey)===rawStore,'Review data changed elsewhere. Close and reopen the queue.')
+ try{localStorage.setItem(reviewKey,raw)}catch{throw Error('Storage full or unavailable. Export your saved work.')}
+ rawStore=raw;records=copy;changed=false
+}
+function display(title,content,back=true){
+ changed=false
+ dialog.innerHTML=`<div class="editor"><div class="between">${back?action('back','← Queue','link'):'<small>Recall / Editorial</small>'}${action('close',icon('close')+' Close','link')}</div>
+ <h2>${esc(title)}</h2>${content}<p id="issue" role="alert"></p></div>`
+ dialog.scrollTop=0
+ dialog.querySelector('button').focus({preventScroll:true})
+}
+function queuePage(){
+ index=-1
+ display('Clinical review',`<p>${connected?'Shared queue · '+account.role:'Local rehearsal only. Reviewer identities are unverified.'} Decisions never change the learner bank or publish content. Use fictional cases and aliases.</p>
+ <div class="wrap">${canEdit()?action('new','New question','btn')+action('import','Import drafts'):''}${action('export','Export all')}${action('approved','Export approved ('+exportSet(records,true).length+')')}</div>
+ ${canEdit()?variantPicker():''}
+ <input id="upload" hidden type="file" accept=".json">
+ <small>JSON sets contain the latest versions. Imports receive new IDs and lose approval. ${connected?'History stays on the server.':'History stays on this device.'}</small>
+ <div class="filters"><input type="search" aria-label="Search questions" placeholder="Search topic, ID or wording" id="query" value="${esc(query)}">
+ <select aria-label="Filter status" id="filter">${['',...states].map(x=>'<option value="'+x+'" '+(filter===x?'selected':'')+'>'+(x||'All statuses')+' ('+records.filter(r=>!x||statusOf(r)===x).length+')</option>').join('')}</select></div>
+ <div id="results"></div>`,false)
+ results()
+}
+function results(){
+ dialog.querySelector('#results').innerHTML=records.map((r,i)=>{
+ const q=latest(r).data,st=statusOf(r)
+ if(filter&&filter!==st||![q.topic,q.specialty,q.stem,r.id].join(' ').toLowerCase().includes(query.toLowerCase().trim()))return ''
+ return action('show:'+i,`<span><b>${esc(q.topic)}</b><small>${esc(r.id)} · v${r.versions.length} · ${esc(r.origin)}</small></span><span class="pill">${st}</span>`,'record')
+ }).join('')||'<p>No matching questions.</p>'
+}
+function questionView(q){
+ return `<small>${esc(q.specialty)} / ${esc(q.skill)} · Level ${q.difficulty} · By ${esc(q.author)}</small>
+ <h3 class="stem">${esc(q.stem)}</h3>
+ ${q.choices.map((x,i)=>`<div class="answer ${q.key===i?'good':''}"><b>${'ABCDE'[i]}. ${esc(x)}${q.key===i?' · Correct':''}</b><div>${esc(q.reasons[i])}</div></div>`).join('')}
+ <p>${esc(q.why)}</p><a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.ref)} ↗</a><small>${esc(q.url)}</small>`
+}
+function decisionView(d){
+ return d?`<p><b>${esc(d.result)}</b> · ${esc(d.reviewer)} · ${when(d.at)}${d.expires?' · Expires '+when(d.expires):''}<br>${esc(d.note)}</p>`:'<p>Unreviewed draft</p>'
+}
+function inspect(){
+ const r=records[index],v=latest(r)
+ display(v.data.topic,`<div class="between"><small>${esc(r.id)} · v${r.versions.length} · ${statusOf(r)}</small>${canEdit()?action('edit','Edit'):''}</div>
+ ${questionView(v.data)}
+ <hr><h3>Review decision</h3>${v.decision?decisionView(v.decision)+(canEdit()?action('reopen','Reopen as draft'):''):!canReview()?'<p>Awaiting a clinician.</p>':`
+ <form id="decision"><label>Reviewer alias<input name="reviewer" ${connected?'readonly value="'+account.name+'"':''} maxlength="80" required></label>
+ <label>Decision note<textarea name="note" maxlength="2000" required></textarea></label>
+ <label class="confirm"><input type="checkbox" name="checks"> I am a qualified clinician independent of the author. I checked the key, distractors, explanation, current guidance and usage rights.</label>
+ <small>Approval expires after 180 days. Credentials require independent verification.</small>
+ <div class="wrap"><button class="btn" value="Approved">Approve</button><button class="outline" value="Changes requested">Request changes</button><button class="outline" value="Rejected">Reject</button></div></form>`}
+ <hr><h3>Version history</h3>${r.versions.map((v,i)=>`<details><summary>v${i+1} · ${when(v.at)} · ${esc(v.decision?.result||'Draft')}</summary>${decisionView(v.decision)}${questionView(v.data)}</details>`).reverse().join('')}`)
+}
+function edit(){
+ const q=index<0?{choices:Array(5).fill(''),reasons:Array(5).fill(''),difficulty:1,key:0}:latest(records[index]).data
+ const field=(k,title,value=q[k]||'',multi=false)=>`<label>${title}${multi?`<textarea required maxlength="4000" name="${k}">${esc(value)}</textarea>`:`<input required maxlength="4000" name="${k}" type="${k==='url'?'url':'text'}" value="${esc(value)}">`}</label>`
+ display(index<0?'New question':'Edit question',`<p>Saving creates an unapproved draft. Use original material and fictional cases only.</p>
+ <form id="draft">${connected?'Author · '+account.name:field('author','Author alias')}${field('topic','Topic')}${field('specialty','Specialty')}${field('skill','Competency')}
+ <label>Difficulty<select name="difficulty">${[1,2,3].map(n=>'<option '+(q.difficulty===n?'selected':'')+'>'+n+'</option>').join('')}</select></label>
+ ${field('stem','Question',q.stem,true)}
+ ${q.choices.map((x,i)=>`<hr>${field('option'+i,'Option '+'ABCDE'[i],x)}${field('reason'+i,'Rationale',q.reasons[i],true)}
+ <label class="confirm"><input type="radio" name="key" value="${i}" ${q.key===i?'checked':''}>Correct answer</label>`).join('')}
+ <hr>${field('why','Explanation',q.why,true)}${field('ref','Reference and section')}${field('url','Source URL (HTTPS)')}
+ <button class="btn full">Save draft</button></form>`)
+}
+function issue(err){
+ const p=dialog.querySelector('#issue')
+ p.textContent=err.message;p.scrollIntoView({block:'nearest'})
+}
+function leave(){return !changed||confirm('Discard unsaved changes?')}
+dialog.oncancel=e=>{if(!leave())e.preventDefault()}
+dialog.oninput=e=>{
+ if(e.target.id==='query'){query=e.target.value;results()}
+ if(e.target.form)changed=true
+}
+dialog.onchange=async e=>{
+ if(e.target.id==='filter'){filter=e.target.value;results()}
+ if(e.target.id!=='upload'||!e.target.files.length)return
+ try{
+ const file=e.target.files[0];e.target.value=''
+ requireReview(file.size<5000000,'Choose a file smaller than 5 MB.')
+ const imported=importDrafts(await file.text())
+ if(!dialog.open||!dialog.querySelector('#upload')||!confirm('Add '+imported.length+' unapproved drafts?'))return
+ await commitReview(connected?{op:'add',rows:imported.map(x=>latest(x).data)}:list=>list.unshift(...imported));query=filter='';queuePage()
+ }catch(err){issue(err)}
+}
+dialog.onclick=async e=>{
+ const target=e.target.closest('[data-review]')
+ if(!target)return
+ const [a,n]=target.dataset.review.split(':')
+ try{
+ if(!leave())return
+ switch(a){
+ case 'close':dialog.close();break
+ case 'back':queuePage();break
+ case 'variant':case 'aiDraft':{
+ const source=dialog.querySelector('#variantSource').value
+ const q=lookup(source)
+ if(a==='aiDraft'&&(!connected||!account?.model))return
+ await commitReview(connected?{op:a,source}:list=>list.unshift(draft(createVariant(q,list.length),crypto.randomUUID(),'Template '+q.id)))
+ index=0;inspect();break}
+ case 'new':index=-1;edit();break
+ case 'edit':edit();break
+ case 'show':index=+n;inspect();break
+ case 'reopen':
+ if(confirm('Create a new unapproved version? The previous decision remains in history.')){
+ await commitReview(connected?{op:'reopen',id:records[index].id}:list=>list[index].versions.push({at:Date.now(),data:latest(list[index]).data,decision:null}));inspect()
+ }
+ break
+ case 'import':dialog.querySelector('#upload').click();break
+ case 'approved':case 'export':{
+ const data=exportSet(records,a==='approved')
+ requireReview(data.length,'No current approvals to export.')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ link.download='Recall-'+a+'-'+dateKey()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ break}
+ }
+ }catch(err){issue(err)}
+}
+dialog.onsubmit=async e=>{
+ e.preventDefault()
+ const data=Object.fromEntries(new FormData(e.target))
+ try{
+ if(e.target.id==='decision'){
+ await commitReview(connected?{op:'decision',id:records[index].id,result:e.submitter.value,note:data.note,checks:!!data.checks}:list=>decide(list[index],e.submitter.value,data.reviewer,data.note,!!data.checks))
+ }else{
+ const q={...data,difficulty:+data.difficulty,key:+data.key,choices:[],reasons:[]}
+ for(let i=0;i<5;i++){q.choices.push(data['option'+i]);q.reasons.push(data['reason'+i])}
+ if(index<0){
+ await commitReview(connected?{op:'add',rows:[q]}:list=>list.unshift(draft(q,crypto.randomUUID(),'Original')));index=0
+ }else await commitReview(connected?{op:'amend',id:records[index].id,data:q}:list=>amend(list[index],q))
+ }
+ inspect()
+ }catch(err){issue(err)}
+}
+
+function variantPicker(){
+ const lastMiss=s.events.filter(e=>!e.ok&&!lookup(e.id).format).at(-1)
+ return `<details><summary>Generate a practice variant</summary>
+ <p>Defaults to your latest missed SBA when available. Every variant enters review as a draft. Check the entire case and its inherited options before any decision.</p>
+ <select id="variantSource" aria-label="Source SBA">${bank.filter(x=>!x.format).map(q=>'<option value="'+q.id+'" '+(q.id===lastMiss?.id?'selected':'')+'>'+topics[q.t].topic+' · '+q.id+'</option>').join('')}</select>
+ <div class="wrap">${action('variant','Create template draft')}${connected&&account?.model?action('aiDraft','Create AI draft'):''}</div>
+ <small>One alternative vignette per source, with rotated answer positions. Template drafts work offline.</small></details>`
+}
+</script></body></html>
