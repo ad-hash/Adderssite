@@ -9,7 +9,7 @@
     "binding": "ASSETS"
   },
   "durable_objects": {
-    "bindings": [{ "name": "MAPS", "class_name": "Maps" }, { "name": "WORDS", "class_name": "Words" }]
+    "bindings": [{ "name": "MAPS", "class_name": "Maps" }, { "name": "WORDS", "class_name": "Words" }, { "name": "WORKOUTS", "class_name": "Workouts" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Maps"] }, { "tag": "v2", "new_sqlite_classes": ["Words"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Maps"] }, { "tag": "v2", "new_sqlite_classes": ["Words"] }, { "tag": "v3", "new_sqlite_classes": ["Workouts"] }]
 }
