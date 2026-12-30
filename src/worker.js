@@ -80,6 +80,8 @@ const unhex = (s) => new Uint8Array(s.match(/../g).map((h) => parseInt(h, 16)));
 
 export class Maps extends DurableObject {
   async feedback(req) {
+    // One-time reset of the feedback feed; never expose a public delete endpoint.
+    await this.ctx.storage.transaction(async txn=>{if(!(await txn.get("hubFeedbackResetDec30"))){await txn.delete("hubPosts");await txn.put("hubFeedbackResetDec30",true)}});
     if (req.method === "GET") return json({posts:(await this.ctx.storage.get("hubPosts")) || []});
     if (Number(req.headers.get("content-length") || 0) > 5000) return json({error:"Message too long."},413);
     let body;try{const raw=await req.text();if(raw.length>5000)return json({error:"Message too long."},413);body=JSON.parse(raw)}catch{return json({error:"Invalid message."},400)}
