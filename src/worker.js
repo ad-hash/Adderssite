@@ -13,6 +13,11 @@ const json = (body, status = 200) =>
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === "/api/hub-feedback") {
+      if (req.method !== "GET" && req.method !== "POST") return json({error:"Method not allowed."},405);
+      if (req.method === "POST" && req.headers.get("origin") !== url.origin) return json({error:"Same-origin requests only."},403);
+      return env.MAPS.get(env.MAPS.idFromName("biosecurity-hubs-feedback-v1")).feedback(req);
+    }
     if (url.pathname.startsWith("/api/workout/")) return workoutAPI(req, env);
     if (/^\/api\/words(\/|$)/.test(url.pathname)) return env.WORDS.get(env.WORDS.idFromName("log")).fetch(req);
     if (!url.pathname.startsWith("/api/map/")) return env.ASSETS.fetch(req);
@@ -74,6 +79,25 @@ const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, "0")).join("");
 const unhex = (s) => new Uint8Array(s.match(/../g).map((h) => parseInt(h, 16)));
 
 export class Maps extends DurableObject {
+  async feedback(req) {
+    if (req.method === "GET") return json({posts:(await this.ctx.storage.get("hubPosts")) || []});
+    if (Number(req.headers.get("content-length") || 0) > 5000) return json({error:"Message too long."},413);
+    let body;try{const raw=await req.text();if(raw.length>5000)return json({error:"Message too long."},413);body=JSON.parse(raw)}catch{return json({error:"Invalid message."},400)}
+    if(!body||typeof body.text!=="string")return json({error:"Write a message first."},400);
+    const message=body.text.trim(), name=typeof body.name==="string"?body.name.trim().slice(0,60):"";
+    if(!message||message.length>1000)return json({error:"Use 1–1000 characters."},400);
+    const ip=req.headers.get("cf-connecting-ip")||"unknown";
+    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+    const key="hubRate:"+hex(new Uint8Array(digest)).slice(0,24);
+    const now=Date.now(), post={id:crypto.randomUUID(),name:name||"Anonymous",text:message,created:now};
+    const result=await this.ctx.storage.transaction(async txn=>{
+      const last=await txn.get(key)||0;if(now-last<30000)return false;
+      const posts=await txn.get("hubPosts")||[];posts.unshift(post);
+      await txn.put("hubPosts",posts.slice(0,250));await txn.put(key,now);return true;
+    });
+    return result?json({post},201):json({error:"Please allow 30 seconds between posts."},429);
+  }
+
   async rec(name) {
     let r = (await this.ctx.storage.get("rec")) || null;
     if (!r && SEEDS[name]) {
