@@ -80,7 +80,8 @@ def main():
     if not entries:
         print('No film diary entries in RSS; keeping existing data.');return
     diary=data.setdefault('diary',[])
-    known={key(f):f for f in data.get('watchlist',[])+diary if f.get('title')}
+    new_diary_keys=set()
+    known={key(f):f for f in data.get('watchlist',[])+data.get('watched',[])+diary if f.get('title')}
     existing={(key(f),f.get('watchedDate')):i for i,f in enumerate(diary)}
     token=os.environ.get('TMDB_READ_TOKEN','')
     for f in entries:
@@ -94,9 +95,29 @@ def main():
         if diary_key in existing:
             i=existing[diary_key];diary[i]={**diary[i],**f}
         else:
+            new_diary_keys.add(diary_key)
             existing[diary_key]=len(diary);diary.append(f)
         known[k]={**previous,**f}
     data['diary']=sorted(diary,key=lambda f:f.get('watchedDate',''),reverse=True)
+    # Refresh the full watched shelf using the most recent entry per film.
+    watched=data.setdefault('watched',[])
+    by_key={key(f):i for i,f in enumerate(watched)}
+    latest={}
+    for f in data['diary']:
+        latest.setdefault(key(f),f)
+    for k,f in latest.items():
+        if k in by_key:
+            i=by_key[k]
+            prior=watched[i]
+            updated={**prior,**{a:f[a] for a in ('runtime','moods','country','overview','poster','tmdbId') if a in f}}
+            # A rating exported later can differ from an old diary entry.
+            if (k,f.get('watchedDate')) in new_diary_keys:
+                if 'rating' in f: updated['rating']=f['rating']
+                updated['watchedDate']=f['watchedDate']
+            watched[i]=updated
+        else:
+            by_key[k]=len(watched)
+            watched.append({a:v for a,v in f.items() if a not in ('review','id')})
     # This is a snapshot, so new diary entries can remove known watched films,
     # but additions to the actual watchlist need a fresh export.
     watched_keys={key(f) for f in diary}
