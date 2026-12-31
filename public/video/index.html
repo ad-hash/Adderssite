@@ -1,10 +1,33 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Store · Adnaan Ghanchi</title><meta name="description" content="Adnaan's film shelves and random film picker."><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"></head>
-<body><header class="top"><a class="brand" href="/"><b>AG</b> adders.party</a><span class="spacer"></span><button id="colour" title="Change accent" aria-label="Change accent">◉</button><button id="dark" title="Toggle light/dark" aria-label="Toggle light or dark mode">◐</button></header>
-<main class="wrap"><div class="win game"><div class="bar"><i></i><span>video store.exe</span></div>
-<section id="randomiser" class="section game-section"><div class="gamehead"><h1>What are we watching?</h1><label class="pickfrom"><span class="sr">Pick from</span><select id="collection"><option value="watchlist">Watchlist</option><option value="watched">Watched</option><option value="all">Both</option></select></label></div>
-<div class="reels" id="reels"><div class="reel empty">?</div><div class="reel empty">?</div><div class="reel empty">?</div></div><div class="spinrow"><button class="action" id="spin">Spin the reels</button></div><p class="status" id="spinstatus" role="status">Three films. Pick one.</p>
-<details class="filterbox"><summary>Filters</summary><div class="controls"><label>Mood<select id="mood"><option value="">Any mood</option><option value="funny">Funny</option><option value="thoughtful">Thoughtful</option><option value="intense">Intense</option><option value="wholesome">Wholesome</option><option value="weird">Weird</option></select></label><label>Runtime<select id="runtime"><option value="">Any length</option><option value="90">Under 90 min</option><option value="120">Under 2 hours</option></select></label></div></details></section>
-<section id="shelves" class="section shelfsection"><div class="browsehead"><h2>The shelves</h2><input id="search" type="search" placeholder="Find a film…" aria-label="Search the store" autocomplete="off"></div><div id="shelfcontent"><p class="empty-note">Loading the collection…</p></div></section>
-<footer class="foot inwin"><span id="catalogue-status">Loading films…</span><a href="https://letterboxd.com/naaanda/" target="_blank" rel="noopener">Letterboxd ↗</a><span id="source" hidden></span></footer></div></main>
-<dialog id="details"><div class="bar"><i></i><span>film details</span><button class="dialogclose" id="close" aria-label="Close film details">×</button></div><div class="dialogbody" id="detailbody"></div></dialog><script src="app.js?v=2" defer></script></body></html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Store · Adders.party</title><meta name="description" content="Adnaan's video store. Pick a shelf, spin for three films, or browse the collection.">
+<link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Back to Adders.party"><b>AG</b><span>adders.party</span></a><div class="topright"><button id="accent" aria-label="Change accent colour" title="Change accent colour"><span class="colourdot"></span></button><button id="mode" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></div></header>
+<main>
+  <header class="masthead">
+    <div class="identity"><div class="tape-icon" aria-hidden="true"><div><i></i><i></i></div><span></span></div><div><h1>Video Store<span class="exe">.exe</span></h1><p id="collection-summary">Adnaan's film collection</p></div></div>
+    <a class="profile" href="https://letterboxd.com/naaanda/" target="_blank" rel="noopener">Letterboxd ↗</a>
+  </header>
+  <section class="machine" aria-label="Film randomiser">
+    <div class="machine-top">
+      <div class="pickhead"><h2>What are we watching?</h2><p>Three films. Your call.</p></div>
+      <div class="source" role="group" aria-label="Pick from a shelf"><button data-source="watchlist" aria-pressed="true">Watchlist</button><button data-source="favourites" aria-pressed="false">★★★★★</button><button data-source="watched" aria-pressed="false">Watched</button></div>
+    </div>
+    <div class="reels" id="reels" aria-label="Your three film choices"><div class="reel waiting">?</div><div class="reel waiting">?</div><div class="reel waiting">?</div></div>
+    <div class="machine-bottom">
+      <div class="spinarea"><button class="spin" id="spin"><span aria-hidden="true">↻</span> Spin the reels</button><div id="spin-status" role="status" aria-live="polite"></div></div>
+      <details class="filters" id="filters"><summary>Filters <span id="filter-count"></span></summary><div class="filter-fields"><label>Mood<select id="mood"><option value="">Anything</option><option value="funny">Funny</option><option value="thoughtful">Thoughtful</option><option value="intense">Intense</option><option value="wholesome">Wholesome</option><option value="weird">Weird</option></select></label><label>Runtime<select id="runtime"><option value="">Any length</option><option value="90">Under 90 min</option><option value="120">Under 2 hours</option></select></label></div></details>
+    </div>
+  </section>
+  <section class="browse" aria-label="Browse film shelves"><div class="browse-top"><h2>The shelves</h2><label class="search"><span class="sr-only">Search films</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a film…" autocomplete="off"></label></div>
+    <div id="shelves"><p class="quiet">Opening the store…</p></div>
+  </section>
+  <footer><span id="sync-note">Synced from Letterboxd once daily.</span><a href="/">Made by Adders</a></footer>
+</main>
+<dialog id="details" aria-labelledby="detail-title"><div class="dialog-bar"><span>FILM INFO</span><button id="close" aria-label="Close film details">×</button></div><div id="detailbody"></div></dialog>
+<script defer src="app.js?v=3"></script></body></html>
