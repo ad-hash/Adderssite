@@ -17,6 +17,10 @@ jobs:
         env:
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
         run: python3 scripts/sync_video_store.py
+      - name: Enrich new and unmatched-to-date poster data
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+        run: python3 scripts/enrich_video_posters.py --limit 50
       - name: Commit only on a change
         run: |
           if git diff --quiet -- public/video/catalogue.json; then
