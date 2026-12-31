@@ -16,17 +16,33 @@ function dedupe(list){const films=new Map();for(const f of list){if(!f.title)con
 let watchlist=[],watched=[],recent=[],favourites=[],all=[],source='watchlist',busy=false,previous=[],searchLimit=48;
 function posterUrl(f){try{const u=new URL(f.poster);if(u.protocol==='https:'&&(/(^|\.)ltrbxd\.com$/.test(u.hostname)||u.hostname==='image.tmdb.org'))return u.href}catch{}return ''}
 function hasPoster(f){return Boolean(posterUrl(f))}
-function makeCover(f){
+function makeCover(f,sharp=false){
  const cover=element('div','cover'),src=posterUrl(f);
  if(!src){cover.classList.add('failed');return cover}
- const img=element('img');img.alt=f.title+' poster';img.loading='lazy';img.decoding='async';img.src=src;
+ const img=element('img');img.alt=f.title+' poster';img.loading=sharp?'eager':'lazy';img.decoding='async';
+ if(!sharp){
+   // Draw the real poster at a deliberately low resolution, then scale it
+   // with nearest-neighbour CSS. No canvas readback or second request.
+   const canvas=element('canvas','pixel-poster');canvas.width=48;canvas.height=72;canvas.setAttribute('aria-hidden','true');
+   cover.append(canvas);
+   img.onload=()=>{
+     try{
+       const ctx=canvas.getContext('2d');if(!ctx||!img.naturalWidth||!img.naturalHeight)return;
+       const scale=Math.max(canvas.width/img.naturalWidth,canvas.height/img.naturalHeight);
+       const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+       ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+       ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+       cover.classList.add('pixel-ready');
+     }catch{} // original image remains visible if canvas drawing fails
+   }
+ }
  img.onerror=()=>{img.remove();cover.classList.add('failed');const title=cover.parentElement?.querySelector('.filmname');if(title)title.style.display='block'};
- cover.append(img);return cover
+ img.src=src;cover.append(img);return cover
 }
 function titleResult(f){const b=element('button','title-result');b.type='button';b.append(element('span','',f.title),element('small','',meta(f)));b.onclick=()=>showFilm(f);return b}
 function meta(f){return [f.year,f.runtime?f.runtime+' min':null,typeof f.rating==='number'&&f.rating>0?'★ '+f.rating:null].filter(Boolean).join(' · ')}
 function filmCard(f){const b=element('button','film');b.type='button';b.setAttribute('aria-label',f.title+(f.year?' ('+f.year+')':'')+', film details');b.append(makeCover(f),element('span','filmname',f.title),element('span','meta',meta(f)));b.onclick=()=>showFilm(f);return b}
-function showFilm(f){const body=$('#detailbody');body.replaceChildren();const d=element('div','detail'+(!hasPoster(f)?' textonly':'')),text=element('div');if(hasPoster(f))d.append(makeCover(f));const title=element('h2','',f.title);title.id='detail-title';text.append(title,element('p','meta',meta(f)||'Film details'));if(f.watchedDate)text.append(element('p','quiet','Watched '+f.watchedDate));if(f.overview)text.append(element('p','',f.overview));if(f.review)text.append(element('p','',f.review));const a=element('a','','View on Letterboxd ↗');a.href=filmUrl(f);a.target='_blank';a.rel='noopener';text.append(a);d.append(text);body.append(d);$('#details').showModal()}
+function showFilm(f){const body=$('#detailbody');body.replaceChildren();const d=element('div','detail'+(!hasPoster(f)?' textonly':'')),text=element('div');if(hasPoster(f))d.append(makeCover(f,true));const title=element('h2','',f.title);title.id='detail-title';text.append(title,element('p','meta',meta(f)||'Film details'));if(f.watchedDate)text.append(element('p','quiet','Watched '+f.watchedDate));if(f.overview)text.append(element('p','',f.overview));if(f.review)text.append(element('p','',f.review));const a=element('a','','View on Letterboxd ↗');a.href=filmUrl(f);a.target='_blank';a.rel='noopener';text.append(a);d.append(text);body.append(d);$('#details').showModal()}
 $('#close').onclick=()=>$('#details').close();$('#details').addEventListener('click',e=>{if(e.target===$('#details'))$('#details').close()});
 function getSource(){return source==='favourites'?favourites:source==='watched'?watched:watchlist}
 function pool(){const m=$('#mood').value,r=Number($('#runtime').value);return getSource().filter(f=>hasPoster(f)&&(!m||f.moods?.includes(m))&&(!r||(f.runtime>0&&f.runtime<r)))}
@@ -45,7 +61,9 @@ $('#spin').onclick=()=>{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawPicks(result);finish();return}
  const reels=$('#reels');reels.hidden=false;reels.replaceChildren();let ended=0;
  for(let i=0;i<3;i++){const slot=element('div','reel');reels.append(slot);if(!result[i]){putReel(slot,null);if(++ended===3)finish();continue}
- let step=0;const cycle=()=>{putReel(slot,list[Math.floor(Math.random()*list.length)],true);if(++step>=5+i*3){putReel(slot,result[i]);slot.classList.add('reveal');if(++ended===3)finish()}else setTimeout(cycle,75+step*7)};cycle()}
+ // Reveal only the three selected posters, rather than downloading a stream
+ // of random artwork while the reels roll.
+ putReel(slot,result[i],true);setTimeout(()=>{putReel(slot,result[i]);slot.classList.add('reveal');if(++ended===3)finish()},420+i*220)}
 };
 function shelf(name,films){
  const section=element('section','shelf'),header=element('div','shelfhead'),heading=element('h3','shelfheading',name);
