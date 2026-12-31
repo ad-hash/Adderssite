@@ -1,0 +1,29 @@
+name: Video Store poster backfill
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: video-store-daily
+  cancel-in-progress: false
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find verified movie posters (TMDB)
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+        run: python3 scripts/enrich_video_posters.py --limit 1000
+      - name: Commit catalogue only if changed
+        run: |
+          if git diff --quiet -- public/video/catalogue.json; then
+            echo "No changes; no deployment."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/video/catalogue.json
+          git commit -m "Add verified film posters"
+          git push
