@@ -1578,7 +1578,118 @@
       "id": "w293"
     }
   ],
-  "diary": [],
+  "diary": [
+    {
+      "title": "Digger",
+      "watchedDate": "2026-12-31",
+      "year": 2026,
+      "rating": 2,
+      "url": "https://letterboxd.com/naaanda/film/digger-2026/",
+      "id": "letterboxd-review-1669764135",
+      "tmdbId": 1248832,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/6/8/8/1132688-digger-2026-0-600-0-900-crop.jpg?v=81ec883a95",
+      "review": "ITS A TRAP. The trap is much sweeter than the bait. It’s a shame that it springs so late. I like that this got made but the tone is so off. The bad acting is just really hard to swallow even if it’s ironic. I know it’s the point but how do you get this many actors to be this bad. There’s so many great things in this movie and when mixed together you get cold porridge.\nProbs worth watching? - in the same way a car crash is worth watching - and the car flips out at the end."
+    },
+    {
+      "title": "I Am: Celine Dion",
+      "watchedDate": "2026-12-29",
+      "year": 2024,
+      "rating": 3.5,
+      "url": "https://letterboxd.com/naaanda/film/i-am-celine-dion/",
+      "id": "letterboxd-review-1665017064",
+      "tmdbId": 879805,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/7/9/1/0/4/1/791041-i-am-celine-dion-0-600-0-900-crop.jpg?v=441fff721e",
+      "review": "Interesting interesting lady, my first exposure of her and I’m obsessed"
+    },
+    {
+      "title": "The Thinking Game",
+      "watchedDate": "2026-12-29",
+      "year": 2024,
+      "rating": 3,
+      "url": "https://letterboxd.com/naaanda/film/the-thinking-game/",
+      "id": "letterboxd-review-1664983522",
+      "tmdbId": 1276011,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/5/9/0/1/2/1159012-the-thinking-game-0-600-0-900-crop.jpg?v=c1ccbc0d32",
+      "review": "Boy loves winning eh"
+    },
+    {
+      "title": "Perfect Days",
+      "watchedDate": "2026-12-29",
+      "year": 2023,
+      "rating": 5,
+      "url": "https://letterboxd.com/naaanda/film/perfect-days-2023/",
+      "id": "letterboxd-review-1664958250",
+      "tmdbId": 976893,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/7/9/2/2/9/879229-perfect-days-0-600-0-900-crop.jpg?v=4ea80661fd",
+      "review": "Inject this into my veins"
+    },
+    {
+      "title": "I Play Rocky",
+      "watchedDate": "2026-12-29",
+      "year": 2026,
+      "rating": 3.5,
+      "url": "https://letterboxd.com/naaanda/film/i-play-rocky/",
+      "id": "letterboxd-review-1664946913",
+      "tmdbId": 1286656,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/0/2/2/8/1170228-i-play-rocky-0-600-0-900-crop.jpg?v=d568ec1f72",
+      "review": "Really fun and lovely movie about getting a film made and the inticacies required. Let down by a super abruptly edited ending that could be saved by a gentler landing"
+    },
+    {
+      "title": "Your Mother Your Mother Your Mother",
+      "watchedDate": "2026-12-29",
+      "year": 2026,
+      "rating": 4.5,
+      "url": "https://letterboxd.com/naaanda/film/your-mother-your-mother-your-mother/",
+      "id": "letterboxd-review-1664940189",
+      "tmdbId": 1437396,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/1/5/2/1/6/1315216-your-mother-your-mother-your-mother-0-600-0-900-crop.jpg?v=a644997d58",
+      "review": "Breast is best has gone too far.\nLayered lovely leaves with green translucent lights. Thought this was going to be John wick 4 and I wouldn’t like it but pleasantly surprised by a rich tapestry of exploration of faith and fanaticism. You can tell this was scavenged from the failed blade movie given the fight scenes. Lots of allegory will be lost with wet nursing being central to a lot of Islamic stories. \nOverall very impressed"
+    },
+    {
+      "title": "Sentimental Value",
+      "watchedDate": "2026-06-22",
+      "year": 2025,
+      "rating": 5,
+      "url": "https://letterboxd.com/naaanda/film/sentimental-value-2025/1/",
+      "id": "letterboxd-review-1365358330",
+      "tmdbId": 1124566,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/1/3/3/5/7/1013357-sentimental-value-2025-0-600-0-900-crop.jpg?v=e89e64a309",
+      "review": "I cannot tell you how much I loved this film"
+    },
+    {
+      "title": "Obsession",
+      "watchedDate": "2026-06-22",
+      "year": 2025,
+      "rating": 5,
+      "url": "https://letterboxd.com/naaanda/film/obsession-2025/",
+      "id": "letterboxd-review-1364446387",
+      "tmdbId": 1339713,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-600-0-900-crop.jpg?v=cff6fc00b6",
+      "review": "Had to look away for about 25 mins of the last 45 mins. The acting is insane. The lighting is inventive. The themes though initially trite will have you flicking back through your history of relationships. Watch it if you want to feel like an exposed nerve ending."
+    },
+    {
+      "title": "Nirvanna the Band the Show the Movie",
+      "watchedDate": "2026-05-29",
+      "year": 2025,
+      "rating": 4,
+      "url": "https://letterboxd.com/naaanda/film/nirvanna-the-band-the-show-the-movie/",
+      "id": "letterboxd-review-1664964909",
+      "tmdbId": 1154538,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/4/1/0/1/2/1041012-nirvanna-the-band-the-show-the-movie-0-600-0-900-crop.jpg?v=4d80f82f8a",
+      "review": "Okay howwww"
+    },
+    {
+      "title": "Dances with Wolves",
+      "watchedDate": "2026-05-18",
+      "year": 1990,
+      "rating": 5,
+      "url": "https://letterboxd.com/naaanda/film/dances-with-wolves/",
+      "id": "letterboxd-review-1320773754",
+      "tmdbId": 581,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/5/3/9/51539-dances-with-wolves-0-600-0-900-crop.jpg?v=655e740f9b",
+      "review": "Beautiful landscapes and cinematography, brutal scenes and it’s a fast three hours that keeps you on the edge of your seat"
+    }
+  ],
   "watchlistSource": "Public watchlist snapshot · 31 Dec 2026",
   "diarySource": "Letterboxd RSS; full export not yet imported"
 }
