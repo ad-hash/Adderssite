@@ -39,8 +39,8 @@ function makeCover(f,sharp=false){
  img.onerror=()=>{img.remove();cover.classList.add('failed');const title=cover.parentElement?.querySelector('.filmname');if(title)title.style.display='block'};
  img.src=src;cover.append(img);return cover
 }
-const retroTitles=['Digger','Your Mother Your Mother Your Mother','I Play Rocky','Perfect Days','The Thinking Game','I Am: Celine Dion','Obsession','Sentimental Value','Nirvanna the Band the Show the Movie','Dances with Wolves'].map(normalize);
-function retroIndex(f){return retroTitles.indexOf(normalize(f.title))}
+const retroTitles=[['Digger',2026],['Your Mother Your Mother Your Mother',2026],['I Play Rocky',2026],['Perfect Days',2023],['The Thinking Game',2024],['I Am: Celine Dion',2024],['Obsession',2025],['Sentimental Value',2025],['Nirvanna the Band the Show the Movie',2025],['Dances with Wolves',1990]].map(([title,year])=>filmKey({title,year}));
+function retroIndex(f){return retroTitles.indexOf(filmKey(f))}
 function meta(f){return [f.year,typeof f.rating==='number'&&f.rating>0?'★ '+f.rating:null].filter(Boolean).join(' · ')}
 function getPool(){
  switch($('#source').value){
@@ -59,14 +59,15 @@ function render(){
  else link.classList.add('noart');
  const title=element('h2','filmname',f.title);link.append(title,element('span','meta',meta(f)));stage.append(link);
 }
-function step(n){if(busy)return;index+=n;render()}
+function arrive(){const stage=$('#film');stage.classList.remove('arrived');void stage.offsetWidth;stage.classList.add('arrived')}
+function step(n){if(busy)return;index+=n;render();arrive()}
 function spin(){
  const list=getPool();if(busy||!list.length)return;
  let next=Math.floor(Math.random()*list.length);if(list.length>1)next=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
  busy=true;$('#spin').disabled=$('#prev').disabled=$('#next').disabled=$('#source').disabled=true;
- const stage=$('#film');stage.classList.add('shuffle');
- const finish=()=>{stage.classList.remove('shuffle');index=next;busy=false;$('#source').disabled=false;render()};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,230);
+ const stage=$('#film'),machine=$('#machine');stage.classList.remove('arrived');stage.classList.add('shuffle');machine.classList.remove('burst');machine.classList.add('rolling');
+ const finish=()=>{stage.classList.remove('shuffle');machine.classList.remove('rolling');index=next;busy=false;$('#source').disabled=false;render();arrive();void machine.offsetWidth;machine.classList.add('burst')};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,270);
 }
 $('#home').onclick=()=>{if(busy)return;$('#source').value='retro';index=0;render()};
 $('#source').onchange=()=>{index=0;render()};
