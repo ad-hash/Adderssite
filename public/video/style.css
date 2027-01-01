@@ -92,3 +92,21 @@ footer{display:flex;align-items:center;gap:8px;max-width:300px;font-size:8px;col
 .lever:active:not(:disabled) .lever-handle,.store.rolling .lever-handle{transform:translateY(16px)}
 .lever:hover:not(:disabled){background:#fff0d5}
 @media(max-width:350px){.console{grid-template-columns:1fr 94px;gap:6px;padding-left:8px;padding-right:8px}.ratings{gap:6px}.rating-button{flex-basis:58px}}
+
+/* Chunky 5-star rating, filled to half-star precision. */
+.store{--meta-h:24px}
+.meta{display:flex;align-items:center;justify-content:center;gap:9px;line-height:24px;white-space:nowrap}
+.pixel-stars{display:inline-flex;gap:3px;align-items:center}
+.pixel-star{display:block;width:16px;height:16px;background:linear-gradient(to right,#f7d77b var(--fill),#718676 var(--fill));clip-path:polygon(44% 0,56% 0,56% 18%,64% 18%,64% 36%,100% 36%,100% 55%,82% 55%,82% 64%,73% 64%,73% 73%,82% 73%,82% 100%,64% 100%,64% 91%,55% 91%,55% 82%,45% 82%,45% 91%,36% 91%,36% 100%,18% 100%,18% 73%,27% 73%,27% 64%,18% 64%,18% 55%,0 55%,0 36%,36% 36%,36% 18%,44% 18%);flex:none}
+.console{grid-template-columns:1fr 112px;min-height:86px;padding:7px 10px 9px;gap:8px}
+.lever{height:70px;background:transparent;border:0;box-shadow:none;gap:10px;justify-content:center;padding:0 2px}
+.lever-track{height:65px;width:40px;border:0;box-shadow:none;background:none}
+.lever-track:before{content:"";position:absolute;top:11px;bottom:7px;left:16px;width:9px;background:#e9d9b4;border:2px solid var(--machine-ink);box-shadow:2px 0 0 #0002}
+.lever-track:after{content:"";position:absolute;bottom:0;left:2px;width:36px;height:12px;background:var(--machine-ink);box-shadow:inset 0 3px 0 #ffffff25}
+.lever-handle{width:36px;height:27px;left:2px;top:0;background:var(--machine-button);border:3px solid var(--machine-ink);box-shadow:3px 3px 0 var(--machine-ink),inset 0 4px 0 #ffffff45;z-index:2}
+.lever:active:not(:disabled) .lever-handle,.store.rolling .lever-handle{transform:translateY(29px)}
+.lever:hover:not(:disabled){background:transparent}
+.lever:hover:not(:disabled) .lever-handle{filter:brightness(1.13)}
+.lever-label{font:13px/1.05 var(--pixel);text-align:left}
+.lever-label small{font:9px var(--pixel);color:var(--machine-ink)}
+@media(max-width:350px){.console{grid-template-columns:1fr 101px;gap:5px}.lever{gap:5px}}
