@@ -53,7 +53,7 @@ function render(){
  $('#prev').disabled=$('#next').disabled=busy||list.length<2;$('#spin').disabled=busy||!ready||!list.length;
  if(!list.length){stage.append(element('p','quiet','No films'));return}
  index=(index+list.length)%list.length;const f=list[index],art=retroIndex(f);
- const link=element('a','filmcard');link.href=filmUrl(f);link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','Open '+f.title+' on Letterboxd');
+ const link=element('a','filmcard');link.href=filmUrl(f);link.target='_blank';link.rel='noopener';link.title=f.title;link.setAttribute('aria-label','Open '+f.title+' on Letterboxd');
  if(art>=0){const cover=element('div','cover retro-cover');cover.style.backgroundPosition=(art%5)*25+'% '+Math.floor(art/5)*100+'%';cover.setAttribute('role','img');cover.setAttribute('aria-label',f.title+' — original risograph pixel-art illustration');link.append(cover)}
  else if(hasPoster(f))link.append(makeCover(f));
  else link.classList.add('noart');
