@@ -41,7 +41,16 @@ function makeCover(f,sharp=false){
 }
 const retroTitles=[['Digger',2026],['Your Mother Your Mother Your Mother',2026],['I Play Rocky',2026],['Perfect Days',2023],['The Thinking Game',2024],['I Am: Celine Dion',2024],['Obsession',2025],['Sentimental Value',2025],['Nirvanna the Band the Show the Movie',2025],['Dances with Wolves',1990]].map(([title,year])=>filmKey({title,year}));
 function retroIndex(f){return retroTitles.indexOf(filmKey(f))}
-function meta(f){return [f.year,typeof f.rating==='number'&&f.rating>0?'★ '+f.rating:null].filter(Boolean).join(' · ')}
+function ratingDisplay(f){
+ const meta=element('span','meta');
+ if(f.year)meta.append(element('span','film-year',String(f.year)));
+ if(typeof f.rating==='number'&&f.rating>0){
+  const stars=element('span','pixel-stars');stars.setAttribute('role','img');stars.setAttribute('aria-label',f.rating+' out of 5 stars');stars.title=f.rating+' / 5';
+  for(let i=0;i<5;i++){const star=element('span','pixel-star');star.style.setProperty('--fill',Math.max(0,Math.min(1,f.rating-i))*100+'%');star.setAttribute('aria-hidden','true');stars.append(star)}
+  meta.append(stars)
+ }
+ return meta
+}
 function getPool(){
  switch($('#source').value){
  case 'retro':return all.filter(f=>retroIndex(f)>=0).sort((a,b)=>retroIndex(a)-retroIndex(b));
@@ -59,7 +68,7 @@ function render(){
  if(art>=0){const cover=element('div','cover retro-cover');cover.style.backgroundPosition=(art%5)*25+'% '+Math.floor(art/5)*100+'%';cover.setAttribute('role','img');cover.setAttribute('aria-label',f.title+' — original risograph pixel-art illustration');link.append(cover)}
  else if(hasPoster(f))link.append(makeCover(f));
  else {link.classList.add('noart');link.append(element('span','no-cover','No cover yet'))}
- link.append(element('span','meta',meta(f)));stage.append(link);
+ link.append(ratingDisplay(f));stage.append(link);
 }
 function arrive(){const stage=$('#film');stage.classList.remove('arrived');void stage.offsetWidth;stage.classList.add('arrived')}
 function step(n){if(busy)return;index+=n;render();arrive()}
