@@ -17,12 +17,6 @@ main{min-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-c
 .masthead:before{content:"";position:absolute;inset:4px 4px auto;height:3px;background:#fff8;pointer-events:none}
 .identity{width:100%;display:flex;justify-content:center;align-items:center;gap:11px;border:0;background:none;padding:0;color:var(--machine-ink)}
 .identity h1{font:clamp(19px,4.8vw,28px)/1 var(--pixel);letter-spacing:-.06em;margin:0}.exe{font-size:.53em;color:#78582c}
-.tape-icon{width:47px;height:32px;background:var(--machine-button);border:3px solid var(--machine-ink);box-shadow:2px 3px 0 var(--machine-ink);padding:3px;flex:none;position:relative}
-.tape-icon>span{height:13px;background:#fff4d4;border:1px solid var(--machine-ink);display:flex;align-items:center;justify-content:space-around}
-.tape-icon i{width:7px;height:8px;border:2px solid var(--machine-ink);border-radius:0;position:relative;animation:blink 6s infinite}
-.tape-icon>b{display:block;margin:2px auto 0;width:16px;height:3px;background:var(--machine-ink)}
-.tape-icon>em{width:6px;height:3px;position:absolute;bottom:3px;left:4px;background:#fff7;border-radius:0}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.15)}}
 .cabinet{background:var(--cabinet);border:3px solid var(--machine-ink);box-shadow:inset 5px 0 0 #ffffff25,inset -5px 0 0 #0002;position:relative;padding:10px 12px 0;color:var(--machine-ink)}
 .shelf-picker{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
 .shelf-picker select{background:var(--machine-ink);color:#fff0bd;border:2px solid var(--machine-ink);border-radius:0;font-weight:700;font-size:12px;padding:5px 10px;height:36px;max-width:76%;box-shadow:0 2px 0 #fff7}
@@ -48,7 +42,7 @@ main{min-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-c
 .dice i{width:4px;height:4px;background:#18131b}.dice i:nth-child(1){grid-area:1/1}.dice i:nth-child(2){grid-area:1/3}.dice i:nth-child(3){grid-area:2/2}.dice i:nth-child(4){grid-area:3/1}.dice i:nth-child(5){grid-area:3/3}
 .feet{display:flex;justify-content:space-between;padding:0 21px;height:9px}.feet i{background:#211d26;border:2px solid #211d26;width:44px;height:9px;box-shadow:inset 0 -2px #555}
 .quiet{color:#fff1bc;font-size:12px}
-.rolling .tape-icon{animation:wiggle .22s infinite}.rolling .dice{animation:wiggle .15s infinite}.shuffle .cover{animation:eject .27s ease-in-out both}
+.rolling .dice{animation:wiggle .15s infinite}.shuffle .cover{animation:eject .27s ease-in-out both}
 .arrived .cover{animation:arrive .3s cubic-bezier(.18,.89,.32,1.28) both}
 @keyframes wiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes eject{0%{transform:translateY(0)}100%{transform:translateY(110%);opacity:0}}
@@ -59,6 +53,6 @@ main{min-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-c
 @keyframes spark{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
 footer{display:flex;align-items:center;gap:8px;max-width:300px;font-size:8px;color:var(--muted);margin-top:10px}footer img{width:48px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:420px){.cabinet{padding:9px 8px 0}.console{margin:9px -8px 0}.stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px;padding:12px 5px 9px}.cover{width:min(100%,179px,34dvh)}.store{max-width:360px}.masthead{padding:10px 5px}.identity{gap:8px}.tape-icon{width:40px;height:29px}.shelf-picker{gap:8px}}
+@media(max-width:420px){.cabinet{padding:9px 8px 0}.console{margin:9px -8px 0}.stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px;padding:12px 5px 9px}.cover{width:min(100%,179px,34dvh)}.store{max-width:360px}.masthead{padding:10px 5px}.identity{gap:8px}.shelf-picker{gap:8px}}
 @media(max-height:640px){main{padding-top:9px;padding-bottom:8px}.masthead{padding-top:8px;padding-bottom:8px}.stage{min-height:210px;padding-top:9px;padding-bottom:8px}.cover{width:min(100%,151px,29dvh)}#film,.noart{min-height:195px}.filmname{margin-top:8px}.console{padding:10px}.primary{min-height:43px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
