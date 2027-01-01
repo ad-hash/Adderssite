@@ -13,7 +13,8 @@ const filmKey=f=>normalize(f.title)+'|'+(f.year||'');
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function filmUrl(f){if(f.url){try{const u=new URL(f.url);if(u.protocol==='https:'&&['letterboxd.com','boxd.it'].includes(u.hostname))return u.href}catch{}}return 'https://letterboxd.com/search/'+encodeURIComponent(f.title)+'/'}
 function dedupe(list){const films=new Map();for(const f of list){if(!f.title)continue;const k=filmKey(f);films.set(k,{...films.get(k),...f})}return [...films.values()]}
-let watchlist=[],watched=[],recent=[],favourites=[],all=[],index=0,ready=false,busy=false;
+const SHELVES=[{id:'retro',label:'Print collection'},{id:'watchlist',label:'Watchlist'},{id:'rated',label:'Rated'}];
+let watchlist=[],watched=[],recent=[],favourites=[],all=[],index=0,shelfIndex=0,ready=false,busy=false;
 function posterUrl(f){try{const u=new URL(f.poster);if(u.protocol==='https:'&&(/(^|\.)ltrbxd\.com$/.test(u.hostname)||u.hostname==='image.tmdb.org'))return u.href}catch{}return ''}
 function hasPoster(f){return Boolean(posterUrl(f))}
 function makeCover(f,sharp=false){
@@ -52,13 +53,14 @@ function ratingDisplay(f){
  return meta
 }
 function getPool(){
- switch($('#source').value){
+ switch(SHELVES[shelfIndex].id){
  case 'retro':return all.filter(f=>retroIndex(f)>=0).sort((a,b)=>retroIndex(a)-retroIndex(b));
- case 'favourites':return favourites;case 'recent':return recent;case 'watched':return watched;case 'bargain':return watched.filter(f=>f.rating>0&&f.rating<=2);default:return watchlist;
+ case 'rated':return watched.filter(f=>typeof f.rating==='number'&&f.rating>0);default:return watchlist;
  }
 }
 function render(){
  const list=getPool(),stage=$('#film');stage.replaceChildren();
+ $('#shelf-label').textContent=SHELVES[shelfIndex].label;$('#shelf-up').disabled=$('#shelf-down').disabled=busy||!ready;
  $('#prev').disabled=$('#next').disabled=busy||list.length<2;$('#spin').disabled=busy||!ready||!list.length;
  const imdb=$('#imdb'),rt=$('#rt');if(!list.length){imdb.removeAttribute('href');rt.removeAttribute('href');stage.append(element('p','quiet','No films'));return}
  index=(index+list.length)%list.length;const f=list[index],art=retroIndex(f);
@@ -72,18 +74,19 @@ function render(){
 }
 function arrive(){const stage=$('#film');stage.classList.remove('arrived');void stage.offsetWidth;stage.classList.add('arrived')}
 function step(n){if(busy)return;index+=n;render();arrive()}
+function shelfStep(n){if(busy||!ready)return;shelfIndex=(shelfIndex+n+SHELVES.length)%SHELVES.length;index=0;render();arrive()}
 function spin(){
  const list=getPool();if(busy||!list.length)return;
  let next=Math.floor(Math.random()*list.length);if(list.length>1)next=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
- busy=true;$('#spin').disabled=$('#prev').disabled=$('#next').disabled=$('#source').disabled=true;
+ busy=true;$('#spin').disabled=$('#prev').disabled=$('#next').disabled=$('#shelf-up').disabled=$('#shelf-down').disabled=true;
  const stage=$('#film'),machine=$('#machine');stage.classList.remove('arrived');stage.classList.add('shuffle');machine.classList.remove('burst');machine.classList.add('rolling');
- const finish=()=>{stage.classList.remove('shuffle');machine.classList.remove('rolling');index=next;busy=false;$('#source').disabled=false;render();arrive();void machine.offsetWidth;machine.classList.add('burst')};
+ const finish=()=>{stage.classList.remove('shuffle');machine.classList.remove('rolling');index=next;busy=false;render();arrive();void machine.offsetWidth;machine.classList.add('burst')};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else setTimeout(finish,270);
 }
-$('#home').onclick=()=>{if(busy)return;$('#source').value='retro';index=0;render()};
-$('#source').onchange=()=>{index=0;render()};
+$('#home').onclick=()=>{if(busy)return;shelfIndex=0;index=0;render()};
+$('#shelf-up').onclick=()=>shelfStep(-1);$('#shelf-down').onclick=()=>shelfStep(1);
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#spin').onclick=spin;
-document.addEventListener('keydown',e=>{if(e.target?.tagName==='SELECT')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowUp'){e.preventDefault();shelfStep(-1)}if(e.key==='ArrowDown'){e.preventDefault();shelfStep(1)}});
 let startX=0;$('#film').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});$('#film').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)step(dx<0?1:-1)},{passive:true});
 fetch('catalogue.json').then(r=>{if(!r.ok)throw Error('catalogue');return r.json()}).then(data=>{
  watchlist=dedupe(data.watchlist||[]);const diary=[...(data.diary||[])].sort((a,b)=>String(b.watchedDate||'').localeCompare(String(a.watchedDate||'')));
