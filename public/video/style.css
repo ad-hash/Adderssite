@@ -110,3 +110,10 @@ footer{display:flex;align-items:center;gap:8px;max-width:300px;font-size:8px;col
 .lever-label{font:13px/1.05 var(--pixel);text-align:left}
 .lever-label small{font:9px var(--pixel);color:var(--machine-ink)}
 @media(max-width:350px){.console{grid-template-columns:1fr 101px;gap:5px}.lever{gap:5px}}
+
+/* Shelf selection is another pair of arcade controls, not a menu. */
+.shelf-picker{gap:7px}
+.shelf-label{display:grid;place-items:center;width:164px;height:36px;min-width:0;background:var(--machine-ink);color:#fff0bd;border:2px solid var(--machine-ink);font:11px var(--pixel);text-align:center;box-shadow:0 2px 0 #fff7}
+.shelf-arrow{width:38px;height:36px;background:#f3e3c5;border:2px solid var(--machine-ink);box-shadow:0 3px 0 var(--machine-ink),inset 0 -3px 0 #c4ad88;font:20px/1 var(--mono);color:var(--machine-ink);padding:0}
+.shelf-arrow:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--machine-ink)}
+@media(max-width:350px){.shelf-label{width:145px;font-size:10px}.shelf-arrow{width:35px}}
