@@ -1767,6 +1767,39 @@
   ],
   "diary": [
     {
+      "title": "Crows Are White",
+      "watchedDate": "2027-01-01",
+      "year": 2022,
+      "rating": 4.5,
+      "url": "https://letterboxd.com/naaanda/film/crows-are-white/",
+      "id": "letterboxd-review-1672080808",
+      "tmdbId": 934238,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/3/9/1/8/6/839186-crows-are-white-0-600-0-900-crop.jpg?v=a987febe93",
+      "review": "Force your avoidant friend to watch this."
+    },
+    {
+      "title": "Bohemian Rhapsody",
+      "watchedDate": "2027-01-01",
+      "year": 2018,
+      "rating": 1.5,
+      "url": "https://letterboxd.com/naaanda/film/bohemian-rhapsody/",
+      "id": "letterboxd-review-1671760553",
+      "tmdbId": 424694,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/5/8/2/2/2/358222-bohemian-rhapsody-0-600-0-900-crop.jpg?v=e24822a0b4",
+      "review": "Forgettable and likely a massive disservice to the worlds most famous Gujrati"
+    },
+    {
+      "title": "Wasteman",
+      "watchedDate": "2027-01-01",
+      "year": 2025,
+      "rating": 4.0,
+      "url": "https://letterboxd.com/naaanda/film/wasteman/",
+      "id": "letterboxd-review-1671747647",
+      "tmdbId": 1307373,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/9/0/6/1/1189061-wasteman-0-600-0-900-crop.jpg?v=39e5fcc3ac",
+      "review": "Foookin’ ell that’s stressful"
+    },
+    {
       "title": "Digger",
       "year": 2026,
       "url": "https://letterboxd.com/naaanda/film/digger-2026/",
@@ -1774,7 +1807,7 @@
       "tmdbId": 1248832,
       "rating": 2.0,
       "watchedDate": "2026-12-31",
-      "review": "ITS A TRAP. The trap is much sweeter than the bait. It’s a shame that it springs so late. I like that this got made but the tone is so off. The bad acting is just really hard to swallow even if it’s ironic. I know it’s the point but how do you get this many actors to be this bad. There’s so many great things in this movie and when mixed together you get cold porridge.\nProbs worth watching? - in the same way a car crash is worth watching - and the car flips out at the end.",
+      "review": "ITS A TRAP. The trap is much sweeter than the bait. It’s a shame that it springs so late. I like that this got made but the tone is so off. \nThere’s so many great things in this movie and when mixed together you get cold porridge.\nProbs worth watching? - in the same way a car crash is worth watching - and the car flips out at the end.\nThe bad acting is just really hard to swallow even if it’s ironic. I know it’s the point but how do you get this many actors to be two off key.",
       "id": "letterboxd-review-1669764135"
     },
     {
@@ -2092,7 +2125,10 @@
       "title": "Crows Are White",
       "year": 2022,
       "url": "https://boxd.it/zd6A",
-      "rating": 4.5
+      "rating": 4.5,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/3/9/1/8/6/839186-crows-are-white-0-600-0-900-crop.jpg?v=a987febe93",
+      "tmdbId": 934238,
+      "watchedDate": "2027-01-01"
     },
     {
       "title": "Wuthering Heights",
@@ -2116,7 +2152,10 @@
       "title": "Bohemian Rhapsody",
       "year": 2018,
       "url": "https://boxd.it/f1TK",
-      "rating": 3
+      "rating": 1.5,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/5/8/2/2/2/358222-bohemian-rhapsody-0-600-0-900-crop.jpg?v=e24822a0b4",
+      "tmdbId": 424694,
+      "watchedDate": "2027-01-01"
     },
     {
       "title": "A Complete Unknown",
@@ -5115,6 +5154,15 @@
       "year": 2023,
       "url": "https://boxd.it/bCLK",
       "rating": 4
+    },
+    {
+      "title": "Wasteman",
+      "watchedDate": "2027-01-01",
+      "year": 2025,
+      "rating": 4.0,
+      "url": "https://letterboxd.com/naaanda/film/wasteman/",
+      "tmdbId": 1307373,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/9/0/6/1/1189061-wasteman-0-600-0-900-crop.jpg?v=39e5fcc3ac"
     }
   ]
 }
